@@ -394,6 +394,16 @@
       margin: 18px 0 16px;
       max-width: 100%;
     }
+    .support-warn {
+      font-size: 0.8rem;
+      color: #fde68a;
+      margin-top: 6px;
+    }
+    .support-link {
+      display: inline-block;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
 
     /* Non-custodial Tipping Widget Section */
     .tip-shell {
@@ -1052,8 +1062,10 @@
 
         <div class="ca-box support-wallet">
           <div class="ca-meta">
-            <div class="ca-label" data-i18n="sup_wallet_label">Dedicated Support Wallet (Solana · SOL / USDC)</div>
-            <div class="ca-value" id="support-wallet-text">후원_전용_솔라나_지갑_주소_입력</div>
+            <div class="ca-label" data-i18n="sup_wallet_label">Dedicated Support Wallet (Solana Network Only · SOL / USDT / USDC)</div>
+            <div class="ca-value" id="support-wallet-text">54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2</div>
+            <div class="support-warn" data-i18n="sup_wallet_warn">Send SOL, USDT, or USDC on the Solana (SPL) network only. Do not send via ERC-20, TRC-20, BEP-20, or other networks.</div>
+            <a class="support-link" href="https://solscan.io/account/54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2" target="_blank" rel="noopener noreferrer" data-i18n="sup_solscan">Verify wallet on Solscan</a>
           </div>
           <button type="button" class="copy-btn" id="copy-sup-btn" onclick="copySupportWallet()" data-i18n="sup_copy">Copy Address</button>
         </div>
@@ -1207,7 +1219,9 @@
         sup_purpose_p: "Voluntary contributions help build and maintain easy, safe non-custodial tipping tools for creators and aspiring creators worldwide, and support global awareness of the APopPay ($APOPP) protocol.",
         sup_use_t: "Transparent Allocation & Reporting",
         sup_use_p: "Funds are held in a segregated support wallet (separate from LP, reward, and foundation allocations) and used strictly for infrastructure, security, development, specialist services, and promotion. Major expenditures are logged on the Notice board.",
-        sup_wallet_label: "Dedicated Support Wallet (Solana · SOL / USDC)",
+        sup_wallet_label: "Dedicated Support Wallet (Solana Network Only · SOL / USDT / USDC)",
+        sup_wallet_warn: "Send SOL, USDT, or USDC on the Solana (SPL) network only. Do not send via ERC-20, TRC-20, BEP-20, or other networks.",
+        sup_solscan: "Verify wallet on Solscan",
         sup_copy: "Copy Address",
         sup_notice_t: "Non-Investment Notice:",
         sup_notice_b: " Support is purely voluntary and does not constitute an investment, token purchase, or deposit. No tokens, financial returns, or refund obligations are promised or provided in exchange for sponsorship.",
@@ -1333,228 +1347,11 @@
         sup_purpose_p: "본 후원은 창작자와 크리에이터 지망생들이 누구나 쉽고 안전하게 소액 후원을 주고받을 수 있도록 에이팝페이($APOPP)의 비수탁형 도구를 고도화하고 전 세계에 알리기 위한 자발적 응원입니다.",
         sup_use_t: "사용처 및 투명성 원칙",
         sup_use_p: "후원금은 기존 LP·리워드·재단 물량과 분리된 전용 지갑으로 관리되며, 인프라·보안 유지, 개발·전문 용역, 홍보 및 프로젝트 운영에 집행됩니다. 주요 집행 내역은 공지 게시판(/notice/)에 투명하게 공개합니다.",
-        sup_wallet_label: "후원 전용 솔라나 지갑 주소 (SOL / USDC)",
+        sup_wallet_label: "후원 전용 솔라나 지갑 주소 (Solana 네트워크 전용 · SOL / USDT / USDC)",
+        sup_wallet_warn: "Solana(SPL) 네트워크의 SOL, USDT, USDC만 전송해 주세요. ERC-20, TRC-20, BEP-20 등 타 체인 전송 시 복구가 어려울 수 있습니다.",
+        sup_solscan: "Solscan에서 후원 지갑 확인",
         sup_copy: "지갑 주소 복사",
         sup_notice_t: "비투자·대가 없음 안내:",
         sup_notice_b: " 본 후원은 순수 자발적 후원으로 투자·토큰 구매·예치금이 아니며, 후원 시 별도의 토큰 지급·수익 보장·반환 의무는 발생하지 않습니다.",
         disc_title: "면책 고지: ",
-        disc_body: "본 사이트의 정보는 기술 및 프로젝트 설명을 위한 참고 자료이며 투자·법률·세무 자문이나 매수·매도 권유가 아닙니다. APopPay($APOPP)는 비수탁형 유틸리티 프로토콜로 법률상 전자화폐·선불전자지급수단이 아니며, 원화 등 법정화폐 환전 보장, 원금 보전, 바이백, 확정 수익을 제공하지 않습니다. 디지털 자산은 높은 변동성과 기술·규제 위험을 수반하며, 지갑 보안 및 서명 전 내용 확인 책임은 이용자 본인에게 있습니다.",
-        footer_note: "© 2026 APopPay Protocol ($APOPP). 비수탁형 솔라나 유틸리티 프로토콜.",
-        copy_default: "주소 복사",
-        copy_done: "복사됨!"
-      }
-    };
-
-    let currentLang = "en";
-    let currentTipUri = "";
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-      document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
-      document.getElementById("tip-addr").placeholder = translations[lang].tip_ph_addr;
-      document.getElementById("tip-label").placeholder = translations[lang].tip_ph_name;
-      document.getElementById("tip-msg").placeholder = translations[lang].tip_ph_msg;
-      document.getElementById("embed-code").placeholder = translations[lang].tip_ph_embed;
-
-      const wpHref = lang === "ko" ? "whitepaper.html?lang=ko" : "whitepaper.html?lang=en";
-      document.getElementById("nav-wp").href = wpHref;
-      document.getElementById("cta-wp").href = wpHref;
-      document.getElementById("ft-wp").href = wpHref;
-      document.getElementById("copy-btn").textContent = translations[lang].copy_default;
-      document.getElementById("copy-sup-btn").textContent = translations[lang].sup_copy;
-      try { localStorage.setItem("apopp_wp_lang", lang); } catch (e) {}
-      updateTipWidget();
-    }
-
-    function selectPreset(val, btn) {
-      document.getElementById("tip-amt").value = val;
-      clearPresetActive();
-      btn.classList.add("active");
-      updateTipWidget();
-    }
-
-    function clearPresetActive() {
-      document.querySelectorAll("#preset-row .preset-chip").forEach((b) => b.classList.remove("active"));
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderQrSvg(text) {
-      if (typeof qrcode === "function") {
-        const qr = qrcode(0, "M");
-        qr.addData(text);
-        qr.make();
-        const count = qr.getModuleCount();
-        let rects = "";
-        for (let r = 0; r < count; r++) {
-          for (let c = 0; c < count; c++) {
-            if (qr.isDark(r, c)) {
-              rects += '<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="#0a0714"/>';
-            }
-          }
-        }
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + count + ' ' + count + '" shape-rendering="crispEdges" role="img" aria-label="Solana Pay QR Code"><rect width="100%" height="100%" fill="#ffffff"/>' + rects + '</svg>';
-      }
-      const fallbackUrl = "https://api.qrserver.com/v1/create-qr-code/?size=210x210&margin=6&data=" + encodeURIComponent(text);
-      return '<img src="' + fallbackUrl + '" alt="Solana Pay QR Code" />';
-    }
-
-    function updateTipWidget() {
-      const t = translations[currentLang];
-      const addr = document.getElementById("tip-addr").value.trim();
-      const amtRaw = document.getElementById("tip-amt").value.trim();
-      const amtNum = Number(amtRaw);
-      const label = document.getElementById("tip-label").value.trim();
-      const msg = document.getElementById("tip-msg").value.trim();
-
-      const errEl = document.getElementById("tip-err");
-      const qrBox = document.getElementById("qr-box");
-      const uriEl = document.getElementById("uri-preview");
-      const embedEl = document.getElementById("embed-code");
-      const btnUri = document.getElementById("btn-copy-uri");
-      const btnOpen = document.getElementById("btn-open-wallet");
-      const btnEmbed = document.getElementById("btn-copy-embed");
-
-      if (!addr) {
-        errEl.textContent = "";
-        currentTipUri = "";
-        qrBox.className = "qr-box empty";
-        qrBox.innerHTML = '<span>' + escapeHtml(t.tip_qr_empty) + '</span>';
-        uriEl.textContent = "solana:<recipient>?amount=" + (amtRaw || "50000") + "&spl-token=" + APOPP_MINT;
-        embedEl.value = "";
-        btnUri.classList.add("btn-disabled");
-        btnOpen.classList.add("btn-disabled");
-        btnOpen.href = "#";
-        btnEmbed.classList.add("btn-disabled");
-        return;
-      }
-
-      if (!BASE58_RE.test(addr)) {
-        errEl.textContent = t.tip_err_addr;
-        currentTipUri = "";
-        qrBox.className = "qr-box empty";
-        qrBox.innerHTML = '<span>' + escapeHtml(t.tip_qr_empty) + '</span>';
-        embedEl.value = "";
-        btnUri.classList.add("btn-disabled");
-        btnOpen.classList.add("btn-disabled");
-        btnOpen.href = "#";
-        btnEmbed.classList.add("btn-disabled");
-        return;
-      }
-
-      if (!amtRaw || isNaN(amtNum) || amtNum <= 0) {
-        errEl.textContent = t.tip_err_amt;
-        currentTipUri = "";
-        btnUri.classList.add("btn-disabled");
-        btnOpen.classList.add("btn-disabled");
-        btnEmbed.classList.add("btn-disabled");
-        return;
-      }
-
-      errEl.textContent = "";
-      const params = new URLSearchParams();
-      params.set("amount", amtRaw);
-      params.set("spl-token", APOPP_MINT);
-      if (label) params.set("label", label);
-      if (msg) params.set("message", msg);
-
-      const uri = "solana:" + addr + "?" + params.toString();
-      currentTipUri = uri;
-
-      qrBox.className = "qr-box";
-      qrBox.innerHTML = renderQrSvg(uri);
-      uriEl.textContent = uri;
-
-      btnUri.classList.remove("btn-disabled");
-      btnOpen.classList.remove("btn-disabled");
-      btnOpen.href = uri;
-      btnEmbed.classList.remove("btn-disabled");
-
-      const formattedAmt = amtNum.toLocaleString(currentLang === "ko" ? "ko-KR" : "en-US");
-      const btnText = t.tip_btn_label_embed.replace("{amt}", formattedAmt);
-      const snippet =
-        '<div style="margin:16px 0;text-align:center;">\n' +
-        '  <a href="' + escapeHtml(uri) + '" style="display:inline-block;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,#ff2e93,#8b5cf6);color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;font-family:sans-serif;box-shadow:0 6px 20px rgba(255,46,147,0.3);">' +
-        escapeHtml(btnText) +
-        '</a>\n' +
-        '  <div style="margin-top:6px;font-size:12px;color:#64748b;">Non-custodial Solana P2P tip &middot; Powered by <a href="https://apoppay.org" target="_blank" rel="noopener noreferrer" style="color:#0891b2;text-decoration:none;">APopPay ($APOPP)</a></div>\n' +
-        '</div>';
-      embedEl.value = snippet;
-    }
-
-    function copyTextValue(text, btn, defaultLabel) {
-      const done = () => {
-        btn.textContent = translations[currentLang].copy_done;
-        setTimeout(() => { btn.textContent = defaultLabel; }, 1600);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
-    }
-
-    function copyCA() {
-      const text = document.getElementById("ca-text").textContent.trim();
-      const btn = document.getElementById("copy-btn");
-      copyTextValue(text, btn, translations[currentLang].copy_default);
-    }
-
-    function copySupportWallet() {
-      const text = document.getElementById("support-wallet-text").textContent.trim();
-      const btn = document.getElementById("copy-sup-btn");
-      copyTextValue(text, btn, translations[currentLang].sup_copy);
-    }
-
-    function copyTipUri() {
-      if (!currentTipUri) return;
-      const btn = document.getElementById("btn-copy-uri");
-      copyTextValue(currentTipUri, btn, translations[currentLang].tip_btn_uri);
-    }
-
-    function copyEmbedCode() {
-      const code = document.getElementById("embed-code").value;
-      if (!code) return;
-      const btn = document.getElementById("btn-copy-embed");
-      copyTextValue(code, btn, translations[currentLang].tip_btn_embed);
-    }
-
-    function fallbackCopy(text, cb) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      cb();
-    }
-
-    (function initLang() {
-      const params = new URLSearchParams(window.location.search);
-      const q = params.get("lang");
-      if (q === "ko" || q === "en") { setLang(q); return; }
-      try {
-        const saved = localStorage.getItem("apopp_wp_lang");
-        if (saved === "ko" || saved === "en") { setLang(saved); return; }
-      } catch (e) {}
-      setLang("en");
-    })();
-  </script>
-</body>
-</html>
+        disc_body: "본 사이트의 정보는 기술 및 프로젝트 설명을 위한 참고 자료이며 투자
