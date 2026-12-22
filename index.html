@@ -119,7 +119,7 @@
     }
 
     .nav-right { display: flex; align-items: center; gap: 18px; }
-    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; }
+    .nav-links { display: flex; gap: 16px; font-size: 0.9rem; }
     .nav-links a { color: var(--muted); font-weight: 500; transition: color 0.15s ease; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
@@ -382,6 +382,18 @@
     .card:hover { border-color: rgba(34, 211, 238, 0.28); background: var(--card-hover); }
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
     .card p { font-size: 0.92rem; color: #c7c7da; }
+
+    /* Support box */
+    .support-shell {
+      background: var(--card);
+      border: 1px solid var(--border-cyan);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .support-wallet {
+      margin: 18px 0 16px;
+      max-width: 100%;
+    }
 
     /* Non-custodial Tipping Widget Section */
     .tip-shell {
@@ -674,7 +686,7 @@
     @media (max-width: 640px) {
       .hero-logo-wrap { width: 152px; height: 152px; margin-bottom: 20px; }
       .hero-logo { width: 134px; height: 134px; }
-      .tip-shell { padding: 20px 16px; }
+      .tip-shell, .support-shell { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -695,6 +707,7 @@
           <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
           <a href="whitepaper.html" id="nav-wp" data-i18n="nav_whitepaper">Whitepaper</a>
           <a href="/notice/" data-i18n="nav_notice">Notice</a>
+          <a href="#support" data-i18n="nav_support">Support</a>
         </nav>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
@@ -1019,6 +1032,39 @@
       </div>
     </section>
 
+    <!-- Voluntary Project Support -->
+    <section id="support">
+      <div class="sec-head">
+        <h2 data-i18n="sup_title">Voluntary Project Support</h2>
+        <p class="sec-sub" data-i18n="sup_sub">Optional community sponsorship for open non-custodial creator tooling, infrastructure, and global outreach.</p>
+      </div>
+      <div class="support-shell">
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-i18n="sup_purpose_t">Purpose of Support</h3>
+            <p data-i18n="sup_purpose_p">Voluntary contributions help build and maintain easy, safe non-custodial tipping tools for creators and aspiring creators worldwide, and support global awareness of the APopPay ($APOPP) protocol.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="sup_use_t">Transparent Allocation &amp; Reporting</h3>
+            <p data-i18n="sup_use_p">Funds are held in a segregated support wallet (separate from LP, reward, and foundation allocations) and used strictly for infrastructure, security, development, specialist services, and promotion. Major expenditures are logged on the Notice board.</p>
+          </div>
+        </div>
+
+        <div class="ca-box support-wallet">
+          <div class="ca-meta">
+            <div class="ca-label" data-i18n="sup_wallet_label">Dedicated Support Wallet (Solana · SOL / USDC)</div>
+            <div class="ca-value" id="support-wallet-text">후원_전용_솔라나_지갑_주소_입력</div>
+          </div>
+          <button type="button" class="copy-btn" id="copy-sup-btn" onclick="copySupportWallet()" data-i18n="sup_copy">Copy Address</button>
+        </div>
+
+        <div class="notice">
+          <strong data-i18n="sup_notice_t">Non-Investment Notice:</strong>
+          <span data-i18n="sup_notice_b"> Support is purely voluntary and does not constitute an investment, token purchase, or deposit. No tokens, financial returns, or refund obligations are promised or provided in exchange for sponsorship.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Disclaimer -->
     <div class="disclaimer">
       <strong data-i18n="disc_title">Disclaimer: </strong>
@@ -1031,6 +1077,7 @@
       <a href="https://apoppay.org">apoppay.org</a>
       <a href="whitepaper.html" id="ft-wp" data-i18n="nav_whitepaper">Whitepaper</a>
       <a href="/notice/" data-i18n="nav_notice">Notice</a>
+      <a href="#support" data-i18n="nav_support">Support</a>
       <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">@apoppayorg</a>
       <a href="https://explorer.solana.com/address/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solana Explorer</a>
       <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solscan</a>
@@ -1052,6 +1099,7 @@
         nav_roadmap: "Roadmap",
         nav_whitepaper: "Whitepaper",
         nav_notice: "Notice",
+        nav_support: "Support",
         hero_badge: "Solana Mainnet · Non-Custodial Protocol",
         hero_badge_auth: "Mint & Freeze Authorities: (not set)",
         hero_badge_lp: "LP Policy: Raydium Burn & Earn",
@@ -1153,6 +1201,16 @@
         rm4_s: "Phase 4 · Planned",
         rm4_t: "Long-Term Circulation",
         rm4_p: "Recycling trading and widget fees back into the reward pool from Month 49 onward, broader platform integrations, and final metadata immutability (isMutable) governance review.",
+        sup_title: "Voluntary Project Support",
+        sup_sub: "Optional community sponsorship for open non-custodial creator tooling, infrastructure, and global outreach.",
+        sup_purpose_t: "Purpose of Support",
+        sup_purpose_p: "Voluntary contributions help build and maintain easy, safe non-custodial tipping tools for creators and aspiring creators worldwide, and support global awareness of the APopPay ($APOPP) protocol.",
+        sup_use_t: "Transparent Allocation & Reporting",
+        sup_use_p: "Funds are held in a segregated support wallet (separate from LP, reward, and foundation allocations) and used strictly for infrastructure, security, development, specialist services, and promotion. Major expenditures are logged on the Notice board.",
+        sup_wallet_label: "Dedicated Support Wallet (Solana · SOL / USDC)",
+        sup_copy: "Copy Address",
+        sup_notice_t: "Non-Investment Notice:",
+        sup_notice_b: " Support is purely voluntary and does not constitute an investment, token purchase, or deposit. No tokens, financial returns, or refund obligations are promised or provided in exchange for sponsorship.",
         disc_title: "Disclaimer: ",
         disc_body: "Information on this site is provided strictly for technical and informational purposes and does not constitute investment, legal, or tax advice, nor an offer or solicitation to buy or sell any asset. APopPay ($APOPP) is a non-custodial utility protocol—not electronic money or a prepaid payment instrument—and does not promise fiat/KRW conversion, principal protection, buybacks, or financial returns. Digital assets carry substantial market, liquidity, technical, and regulatory risks; users are responsible for securing their own wallets and verifying transaction details before signing.",
         footer_note: "© 2026 APopPay Protocol ($APOPP). Non-custodial Solana utility protocol.",
@@ -1167,6 +1225,7 @@
         nav_roadmap: "로드맵",
         nav_whitepaper: "백서",
         nav_notice: "공지",
+        nav_support: "후원",
         hero_badge: "솔라나 메인넷 · 비수탁형 프로토콜",
         hero_badge_auth: "추가 발행·동결 권한: (not set)",
         hero_badge_lp: "LP 정책: Raydium Burn & Earn 영구 잠금",
@@ -1268,6 +1327,16 @@
         rm4_s: "4단계 · 예정",
         rm4_t: "장기 순환 구조",
         rm4_p: "49개월 차 이후 거래·위젯 수수료의 리워드 풀 재투입 가동, 외부 플랫폼 연동 확대, isMutable 최종 잠금 여부 검토.",
+        sup_title: "프로젝트 자발적 후원",
+        sup_sub: "창작자와 크리에이터 지망생을 위한 비수탁형 도구 개발·인프라 유지·글로벌 홍보를 지원하는 선택적 후원입니다.",
+        sup_purpose_t: "후원 목적",
+        sup_purpose_p: "본 후원은 창작자와 크리에이터 지망생들이 누구나 쉽고 안전하게 소액 후원을 주고받을 수 있도록 에이팝페이($APOPP)의 비수탁형 도구를 고도화하고 전 세계에 알리기 위한 자발적 응원입니다.",
+        sup_use_t: "사용처 및 투명성 원칙",
+        sup_use_p: "후원금은 기존 LP·리워드·재단 물량과 분리된 전용 지갑으로 관리되며, 인프라·보안 유지, 개발·전문 용역, 홍보 및 프로젝트 운영에 집행됩니다. 주요 집행 내역은 공지 게시판(/notice/)에 투명하게 공개합니다.",
+        sup_wallet_label: "후원 전용 솔라나 지갑 주소 (SOL / USDC)",
+        sup_copy: "지갑 주소 복사",
+        sup_notice_t: "비투자·대가 없음 안내:",
+        sup_notice_b: " 본 후원은 순수 자발적 후원으로 투자·토큰 구매·예치금이 아니며, 후원 시 별도의 토큰 지급·수익 보장·반환 의무는 발생하지 않습니다.",
         disc_title: "면책 고지: ",
         disc_body: "본 사이트의 정보는 기술 및 프로젝트 설명을 위한 참고 자료이며 투자·법률·세무 자문이나 매수·매도 권유가 아닙니다. APopPay($APOPP)는 비수탁형 유틸리티 프로토콜로 법률상 전자화폐·선불전자지급수단이 아니며, 원화 등 법정화폐 환전 보장, 원금 보전, 바이백, 확정 수익을 제공하지 않습니다. 디지털 자산은 높은 변동성과 기술·규제 위험을 수반하며, 지갑 보안 및 서명 전 내용 확인 책임은 이용자 본인에게 있습니다.",
         footer_note: "© 2026 APopPay Protocol ($APOPP). 비수탁형 솔라나 유틸리티 프로토콜.",
@@ -1300,6 +1369,7 @@
       document.getElementById("cta-wp").href = wpHref;
       document.getElementById("ft-wp").href = wpHref;
       document.getElementById("copy-btn").textContent = translations[lang].copy_default;
+      document.getElementById("copy-sup-btn").textContent = translations[lang].sup_copy;
       try { localStorage.setItem("apopp_wp_lang", lang); } catch (e) {}
       updateTipWidget();
     }
@@ -1442,6 +1512,12 @@
       const text = document.getElementById("ca-text").textContent.trim();
       const btn = document.getElementById("copy-btn");
       copyTextValue(text, btn, translations[currentLang].copy_default);
+    }
+
+    function copySupportWallet() {
+      const text = document.getElementById("support-wallet-text").textContent.trim();
+      const btn = document.getElementById("copy-sup-btn");
+      copyTextValue(text, btn, translations[currentLang].sup_copy);
     }
 
     function copyTipUri() {
