@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APopPay ($APOPP) Voluntary Support Wallet &amp; Transparency Notice | APopPay Notice</title>
+  <meta name="description" content="Official disclosure of the segregated APopPay ($APOPP) Solana support wallet (54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2), accepted assets (SOL/USDT/USDC), intended fund usage, and non-investment policy." />
+  <link rel="canonical" href="https://apoppay.org/notice/support-wallet-en.html" />
+  <link rel="alternate" hreflang="ko" href="https://apoppay.org/notice/support-wallet.html" />
+  <link rel="alternate" hreflang="en" href="https://apoppay.org/notice/support-wallet-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://apoppay.org/notice/support-wallet-en.html" />
+  <meta property="og:title" content="APopPay ($APOPP) Voluntary Support Wallet &amp; Transparency Notice" />
+  <meta property="og:description" content="Dedicated Solana support wallet segregated from LP, Reward, and Foundation allocations, with transparent on-chain tracking and non-investment guidelines." />
+  <meta property="og:url" content="https://apoppay.org/notice/support-wallet-en.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <style>
+    :root {
+      --bg: #070510;
+      --bg-alt: #100b21;
+      --card: rgba(20, 14, 38, 0.88);
+      --border: rgba(255, 46, 147, 0.3);
+      --border-cyan: rgba(34, 211, 238, 0.35);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --pink: #ff2e93;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --text: #f8fafc;
+      --muted: #a1a1b8;
+      --radius: 18px;
+      --max: 860px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 46, 147, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.16), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 5, 16, 0.88);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; gap: 14px; font-size: 0.86rem; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .lang-switch a {
+      padding: 4px 10px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .lang-switch a.active {
+      background: rgba(255, 46, 147, 0.28);
+      color: #ffffff;
+    }
+
+    main { padding: 36px 0 54px; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #aef4ff;
+    }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      color: #aef4ff;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid var(--border-cyan);
+    }
+
+    h1 {
+      font-size: clamp(1.48rem, 3.6vw, 2.08rem);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #ffffff 20%, #ff86c1 65%, #7eeeff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .summary {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-soft);
+      color: #d7d7e8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.16rem;
+      color: #ffffff;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    p { color: #d2d2e3; margin-bottom: 12px; font-size: 0.95rem; }
+    ul { margin: 0 0 16px 20px; color: #d2d2e3; font-size: 0.94rem; }
+    li { margin-bottom: 8px; }
+    li strong { color: #ffffff; }
+
+    .addr-box {
+      margin: 14px 0 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(10, 7, 22, 0.92);
+      border: 1px solid var(--border-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .addr-box.pink { border-color: var(--border); }
+    .addr-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #7eeeff;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .addr-box.pink .addr-label { color: #ff8bc2; }
+    .addr-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      color: #ffffff;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+    .addr-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .copy-btn {
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.16);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(34, 211, 238, 0.32); }
+    .addr-box.pink .copy-btn {
+      border-color: rgba(255, 46, 147, 0.5);
+      background: rgba(255, 46, 147, 0.18);
+    }
+    .addr-box.pink .copy-btn:hover { background: rgba(255, 46, 147, 0.34); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      background: rgba(12, 9, 26, 0.7);
+      margin-bottom: 18px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      color: #aef4ff;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+    td { color: #d7d7e8; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 10px 0 18px;
+    }
+    .info-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--purple);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .info-card.mint { border-left-color: var(--mint); }
+    .info-card.cyan { border-left-color: var(--cyan); }
+    .info-card.pink { border-left-color: var(--pink); }
+    .info-card h3 {
+      font-size: 0.96rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .info-card p {
+      font-size: 0.88rem;
+      color: #cfd0e4;
+      margin-bottom: 0;
+    }
+
+    .warn-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 46, 147, 0.1);
+      border: 1px solid rgba(255, 46, 147, 0.38);
+      color: #f8d4e6;
+      font-size: 0.88rem;
+    }
+    .warn-box strong { color: #ff8bc2; }
+
+    .hashtags {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      color: #a5b4fc;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 20px 0 42px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      article { padding: 22px 16px; }
+      .nav { height: auto; padding: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" alt="APopPay Logo" />
+        <span>APopPay ($APOPP)</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Notice navigation">
+          <a href="/">Home</a>
+          <a href="/notice/">Notice</a>
+          <a href="/#support">Support</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language switch">
+          <a href="/notice/support-wallet-en.html" class="active">EN</a>
+          <a href="/notice/support-wallet.html">KR</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="/notice/" class="back-link">&larr; Back to Notice Board</a>
+
+    <article>
+      <div class="meta-row">
+        <span class="tag">TRANSPARENCY</span>
+        <span>Published: 2026-12-23</span>
+        <span>APopPay Protocol ($APOPP)</span>
+      </div>
+
+      <h1>APopPay ($APOPP) Voluntary Support Wallet &amp; Fund Usage Transparency Notice</h1>
+
+      <div class="summary">
+        To support ongoing maintenance and open development reporting for APopPay ($APOPP), we have published a <strong>dedicated voluntary support wallet on Solana</strong>, kept separate from existing protocol allocation wallets. Anyone can audit inflows and outflows directly on-chain. Contributions are strictly voluntary and non-investment in nature.
+      </div>
+
+      <h2>1. Official Support Wallet Address</h2>
+      <div class="addr-box">
+        <div>
+          <div class="addr-label">Dedicated Voluntary Support Wallet (Solana Network Only)</div>
+          <div class="addr-value" id="support-val">54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2</div>
+          <div class="addr-sub">Accepted Assets: SOL / USDT / USDC (Solana network only)</div>
+        </div>
+        <button type="button" class="copy-btn" data-copy-target="support-val" data-default="Copy Wallet" data-done="Copied!">Copy Wallet</button>
+      </div>
+
+      <p>The <strong>official $APOPP Mint Address (CA)</strong> below is for swaps and on-chain token verification only. Do not confuse it with the support wallet address.</p>
+      <div class="addr-box pink">
+        <div>
+          <div class="addr-label">Reference: Official $APOPP Mint Address (CA, Not Support Wallet)</div>
+          <div class="addr-value" id="ca-val">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</div>
+        </div>
+        <button type="button" class="copy-btn" data-copy-target="ca-val" data-default="Copy CA" data-done="Copied!">Copy CA</button>
+      </div>
+
+      <h2>2. Segregation from Core Tokenomics Wallets</h2>
+      <p>The voluntary support wallet is managed separately from the fixed 1T $APOPP tokenomics allocations so operational support funds remain distinct from token pool balances.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Allocation / Type</th>
+              <th>Management &amp; Disclosure Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Liquidity Pool (LP)</td>
+              <td>50% (500B APOPP)</td>
+              <td>Raydium CPMM + Burn &amp; Earn permanent lock (principal non-withdrawable)</td>
+            </tr>
+            <tr>
+              <td>Reward Pool (Ecosystem)</td>
+              <td>30% (300B APOPP)</td>
+              <td>Segregated pool with 48-month tapering release schedule</td>
+            </tr>
+            <tr>
+              <td>Foundation Reserve</td>
+              <td>20% (200B APOPP)</td>
+              <td>6-month cliff + 30-month equal vesting (approx. 6.67B APOPP/month)</td>
+            </tr>
+            <tr>
+              <td><strong>Support Wallet</strong></td>
+              <td><strong>Voluntary Support (SOL/USDT/USDC)</strong></td>
+              <td><strong>Publicly auditable on-chain; designated for protocol maintenance &amp; development</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Intended Use of Support Funds</h2>
+      <p>Funds received in the support wallet are intended for the project maintenance categories below rather than market promotion or personal expenses. Exact spending proportions may adjust depending on operational needs and received support volume.</p>
+      <div class="grid-2">
+        <div class="info-card cyan">
+          <h3>Infrastructure &amp; Web Maintenance</h3>
+          <p>Domain and DNS management, static site upkeep, and basic uptime monitoring costs</p>
+        </div>
+        <div class="info-card mint">
+          <h3>Development &amp; Security</h3>
+          <p>Non-custodial widget improvements, verification tools, multisig/hardware wallet security reviews, and metadata storage permanence checks</p>
+        </div>
+        <div class="info-card">
+          <h3>Bilingual Guides &amp; Documentation</h3>
+          <p>Beginner Phantom and Raydium swap guides, Korean/English notice archive updates, and user safety education</p>
+        </div>
+        <div class="info-card pink">
+          <h3>Transparency Reporting</h3>
+          <p>Periodic notice updates summarizing material wallet activity, spending purposes, and public transaction links</p>
+        </div>
+      </div>
+
+      <h2>4. Transfer Guidelines &amp; Non-Investment Policy</h2>
+      <ul>
+        <li><strong>Solana Network Only:</strong> Send only <code>SOL</code>, <code>USDT</code>, or <code>USDC</code> on the Solana network. Assets sent over Ethereum (ERC-20), BNB Chain (BEP-20), Polygon, or other networks cannot be recovered through standard Solana wallet handling.</li>
+        <li><strong>No Reciprocity or Financial Return:</strong> Voluntary support does not grant token allocations, airdrops, discounts, equity, governance rights, buybacks, or any expectation of profit.</li>
+        <li><strong>Non-Refundable On-Chain Transfers:</strong> Confirmed blockchain transactions cannot be reversed. Double-check both the address and network before sending.</li>
+        <li><strong>Public Verification:</strong> Wallet balances and transfer history are openly viewable anytime via Solscan and Solana Explorer below.</li>
+      </ul>
+
+      <h2>5. Official Links &amp; On-Chain Verification</h2>
+      <ul>
+        <li>Support Wallet (Solscan): <a href="https://solscan.io/account/54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2" target="_blank" rel="noopener noreferrer">View 54wBW...DxEJ2</a></li>
+        <li>Support Wallet (Solana Explorer): <a href="https://explorer.solana.com/address/54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2" target="_blank" rel="noopener noreferrer">View Address</a></li>
+        <li>Website Support Section: <a href="https://apoppay.org/#support">https://apoppay.org/#support</a></li>
+        <li>Notice Board: <a href="https://apoppay.org/notice/">https://apoppay.org/notice/</a></li>
+        <li>Official $APOPP Token (Solscan): <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">View Token</a></li>
+        <li>Official X: <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">https://x.com/apoppayorg</a></li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>Security &amp; Disclaimer Notice:</strong> APopPay team members never DM first and will never ask for your seed phrase, private key, remote screen access, or transfers to unannounced personal wallets. Always confirm the official domain (<code>apoppay.org</code>) and watch out for lookalike domains (such as <code>apoppay.com</code>). APopPay ($APOPP) is a non-custodial utility protocol, not electronic money or an investment product.
+      </div>
+
+      <div class="hashtags">#APopPay #APOPP #Solana #Transparency #Web3</div>
+    </article>
+  </main>
+
+  <footer class="container">
+    © 2026 APopPay Protocol ($APOPP). Non-custodial Solana utility protocol.
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-copy-target");
+          var el = document.getElementById(targetId);
+          if (!el) return;
+          var text = el.textContent.trim();
+          var defaultLabel = btn.getAttribute("data-default") || "Copy";
+          var doneLabel = btn.getAttribute("data-done") || "Copied!";
+          var done = function () {
+            btn.textContent = doneLabel;
+            setTimeout(function () { btn.textContent = defaultLabel; }, 1600);
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done).catch(done);
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
