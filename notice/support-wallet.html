@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>에이팝페이($APOPP) 후원 전용 지갑 공개 및 사용처 투명성 안내 | APopPay Notice</title>
+  <meta name="description" content="에이팝페이($APOPP) 자발적 후원 전용 솔라나 지갑(54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2) 공개, 기존 프로젝트 물량과의 분리 운영 원칙, 사용처 및 비투자 유의사항을 안내합니다." />
+  <link rel="canonical" href="https://apoppay.org/notice/support-wallet.html" />
+  <link rel="alternate" hreflang="ko" href="https://apoppay.org/notice/support-wallet.html" />
+  <link rel="alternate" hreflang="en" href="https://apoppay.org/notice/support-wallet-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://apoppay.org/notice/support-wallet-en.html" />
+  <meta property="og:title" content="에이팝페이($APOPP) 후원 전용 지갑 공개 및 사용처 투명성 안내" />
+  <meta property="og:description" content="기존 LP·리워드·재단 물량과 분리된 후원 전용 솔라나 지갑 주소, 지원 자산(SOL/USDT/USDC), 사용처 원칙 및 온체인 확인 링크를 공개합니다." />
+  <meta property="og:url" content="https://apoppay.org/notice/support-wallet.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <style>
+    :root {
+      --bg: #070510;
+      --bg-alt: #100b21;
+      --card: rgba(20, 14, 38, 0.88);
+      --border: rgba(255, 46, 147, 0.3);
+      --border-cyan: rgba(34, 211, 238, 0.35);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --pink: #ff2e93;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --text: #f8fafc;
+      --muted: #a1a1b8;
+      --radius: 18px;
+      --max: 860px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 46, 147, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.16), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 5, 16, 0.88);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; gap: 14px; font-size: 0.86rem; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .lang-switch a {
+      padding: 4px 10px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .lang-switch a.active {
+      background: rgba(255, 46, 147, 0.28);
+      color: #ffffff;
+    }
+
+    main { padding: 36px 0 54px; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #aef4ff;
+    }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      color: #aef4ff;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid var(--border-cyan);
+    }
+
+    h1 {
+      font-size: clamp(1.48rem, 3.6vw, 2.08rem);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #ffffff 20%, #ff86c1 65%, #7eeeff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .summary {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-soft);
+      color: #d7d7e8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.16rem;
+      color: #ffffff;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    p { color: #d2d2e3; margin-bottom: 12px; font-size: 0.95rem; }
+    ul { margin: 0 0 16px 20px; color: #d2d2e3; font-size: 0.94rem; }
+    li { margin-bottom: 8px; }
+    li strong { color: #ffffff; }
+
+    .addr-box {
+      margin: 14px 0 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(10, 7, 22, 0.92);
+      border: 1px solid var(--border-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .addr-box.pink { border-color: var(--border); }
+    .addr-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #7eeeff;
+      letter-spacing: 0.04em;
+    }
+    .addr-box.pink .addr-label { color: #ff8bc2; }
+    .addr-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      color: #ffffff;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+    .addr-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .copy-btn {
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.16);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(34, 211, 238, 0.32); }
+    .addr-box.pink .copy-btn {
+      border-color: rgba(255, 46, 147, 0.5);
+      background: rgba(255, 46, 147, 0.18);
+    }
+    .addr-box.pink .copy-btn:hover { background: rgba(255, 46, 147, 0.34); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      background: rgba(12, 9, 26, 0.7);
+      margin-bottom: 18px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      color: #aef4ff;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+    td { color: #d7d7e8; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 10px 0 18px;
+    }
+    .info-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--purple);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .info-card.mint { border-left-color: var(--mint); }
+    .info-card.cyan { border-left-color: var(--cyan); }
+    .info-card.pink { border-left-color: var(--pink); }
+    .info-card h3 {
+      font-size: 0.96rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .info-card p {
+      font-size: 0.88rem;
+      color: #cfd0e4;
+      margin-bottom: 0;
+    }
+
+    .warn-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 46, 147, 0.1);
+      border: 1px solid rgba(255, 46, 147, 0.38);
+      color: #f8d4e6;
+      font-size: 0.88rem;
+    }
+    .warn-box strong { color: #ff8bc2; }
+
+    .hashtags {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      color: #a5b4fc;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 20px 0 42px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      article { padding: 22px 16px; }
+      .nav { height: auto; padding: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" alt="APopPay Logo" />
+        <span>APopPay ($APOPP)</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Notice navigation">
+          <a href="/">홈</a>
+          <a href="/notice/">공지</a>
+          <a href="/#support">후원</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language switch">
+          <a href="/notice/support-wallet-en.html">EN</a>
+          <a href="/notice/support-wallet.html" class="active">KR</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="/notice/" class="back-link">&larr; 공지 목록으로 돌아가기</a>
+
+    <article>
+      <div class="meta-row">
+        <span class="tag">TRANSPARENCY · 투명성</span>
+        <span>발행일: 2026-12-23</span>
+        <span>APopPay Protocol ($APOPP)</span>
+      </div>
+
+      <h1>에이팝페이($APOPP) 후원 전용 지갑 공개 및 사용처 투명성 안내</h1>
+
+      <div class="summary">
+        에이팝페이($APOPP)의 지속 가능한 운영과 개발 현황 기록을 위해, 기존 프로젝트 물량과 분리된 <strong>자발적 후원 전용 솔라나 지갑</strong>을 공개합니다. 본 지갑의 입출금 내역은 솔라나 온체인 탐색기에서 누구나 직접 확인할 수 있으며, 본 후원은 투자나 토큰 구매가 아닌 프로젝트 유지·발전을 응원하기 위한 비대가성 지원입니다.
+      </div>
+
+      <h2>1. 공식 후원 전용 지갑 주소</h2>
+      <div class="addr-box">
+        <div>
+          <div class="addr-label">자발적 후원 전용 지갑 (Solana 네트워크 전용)</div>
+          <div class="addr-value" id="support-val">54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2</div>
+          <div class="addr-sub">지원 자산: SOL / USDT / USDC (Solana 체인만 지원)</div>
+        </div>
+        <button type="button" class="copy-btn" data-copy-target="support-val" data-default="주소 복사" data-done="복사됨!">주소 복사</button>
+      </div>
+
+      <p>아래 <strong>공식 토큰 민트 주소(CA)</strong>는 스왑·온체인 확인용 주소이므로 후원 송금 주소와 혼동하지 않도록 주의해 주세요.</p>
+      <div class="addr-box pink">
+        <div>
+          <div class="addr-label">참고: 공식 $APOPP 토큰 민트 주소 (CA · 후원 주소 아님)</div>
+          <div class="addr-value" id="ca-val">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</div>
+        </div>
+        <button type="button" class="copy-btn" data-copy-target="ca-val" data-default="CA 복사" data-done="복사됨!">CA 복사</button>
+      </div>
+
+      <h2>2. 기존 토크노믹스 물량과의 분리 운영 원칙</h2>
+      <p>후원 전용 지갑은 $APOPP 총 발행량(1조 개) 배분 지갑들과 별도로 관리되며, 자금 성격과 회계 기록이 섞이지 않도록 구분합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>배분·성격</th>
+              <th>관리 및 공개 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>유동성 풀 (LP)</td>
+              <td>50% (5,000억 APOPP)</td>
+              <td>Raydium CPMM 및 Burn &amp; Earn 영구 잠금(원금 회수 불가)</td>
+            </tr>
+            <tr>
+              <td>리워드 풀 (생태계)</td>
+              <td>30% (3,000억 APOPP)</td>
+              <td>48개월 점감 방출 기준의 생태계·기여 보상용 분리 물량</td>
+            </tr>
+            <tr>
+              <td>재단 예비비</td>
+              <td>20% (2,000억 APOPP)</td>
+              <td>6개월 Cliff + 30개월 균등 해제(월 약 66.67억 APOPP) 일정 적용</td>
+            </tr>
+            <tr>
+              <td><strong>후원 전용 지갑</strong></td>
+              <td><strong>별도 자발적 후원 (SOL/USDT/USDC)</strong></td>
+              <td><strong>온체인 상시 공개 · 프로젝트 유지·개발 비용 한정 사용 원칙</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. 후원금 사용처 원칙</h2>
+      <p>후원 지갑으로 들어온 자산은 단기 시세 부양이나 개인 목적 대신 아래 프로젝트 유지·확장 항목에 우선 배정할 예정이며, 실제 집행 비율은 운영 단계와 수신 규모에 따라 조정될 수 있습니다.</p>
+      <div class="grid-2">
+        <div class="info-card cyan">
+          <h3>인프라 및 웹사이트 유지</h3>
+          <p>도메인·DNS 관리, 정적 웹사이트 운영 및 모니터링 환경 유지 등 기본 서비스 가동 비용</p>
+        </div>
+        <div class="info-card mint">
+          <h3>개발 및 보안 고도화</h3>
+          <p>비수탁 결제·위젯 개선, 온체인 검증 도구 정비, 하드웨어 지갑·멀티시그 보안 검토, 메타데이터 영구 저장 정비</p>
+        </div>
+        <div class="info-card">
+          <h3>한영 가이드 및 자료 정비</h3>
+          <p>초보자용 팬텀·Raydium 스왑 가이드, 국문·영문 공지 아카이브 제작 및 이용자 보안 안내 콘텐츠 유지</p>
+        </div>
+        <div class="info-card pink">
+          <h3>투명성 리포트 및 검증 기록</h3>
+          <p>유의미한 입출금·집행 내역 발생 시 주요 사용 목적과 트랜잭션 링크를 공지 게시판에 주기적으로 기록</p>
+        </div>
+      </div>
+
+      <h2>4. 전송 전 필수 확인 사항 및 비투자 고지</h2>
+      <ul>
+        <li><strong>Solana 네트워크 전용:</strong> 반드시 솔라나 체인의 <code>SOL</code>, <code>USDT</code>, <code>USDC</code>만 전송하세요. 이더리움(ERC-20), BNB(BEP-20), 폴리곤 등 다른 네트워크로 잘못 보낸 자산은 일반적인 방법으로 복구하기 어렵습니다.</li>
+        <li><strong>대가·수익 약속 없음:</strong> 본 후원은 자발적 지원으로, 토큰 배분·에어드랍·할인·수익률·지분·의결권·바이백 등 어떠한 금전적·비금전적 반대급부도 제공하지 않습니다.</li>
+        <li><strong>환불 불가:</strong> 블록체인 특성상 한 번 확정된 온체인 전송은 취소하거나 되돌릴 수 없으므로 전송 전 지갑 주소와 네트워크를 다시 확인하세요.</li>
+        <li><strong>투명성 확인 방법:</strong> 지갑 잔액과 입출금 기록은 아래 Solscan 및 Solana Explorer 링크를 통해 누구나 실시간으로 조회할 수 있습니다.</li>
+      </ul>
+
+      <h2>5. 공식 링크 및 온체인 확인</h2>
+      <ul>
+        <li>후원 지갑 Solscan: <a href="https://solscan.io/account/54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2" target="_blank" rel="noopener noreferrer">54wBW...DxEJ2 조회</a></li>
+        <li>후원 지갑 Solana Explorer: <a href="https://explorer.solana.com/address/54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2" target="_blank" rel="noopener noreferrer">주소 확인</a></li>
+        <li>공식 웹사이트 및 후원 섹션: <a href="https://apoppay.org/#support">https://apoppay.org/#support</a></li>
+        <li>공지 게시판: <a href="https://apoppay.org/notice/">https://apoppay.org/notice/</a></li>
+        <li>공식 $APOPP 토큰 (Solscan): <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">토큰 확인</a></li>
+        <li>공식 X: <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">https://x.com/apoppayorg</a></li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>보안 및 면책 안내:</strong> 에이팝페이 운영진은 먼저 DM을 보내지 않으며, 어떤 경우에도 복구 구문(시드), 비밀키, 원격 화면 공유, 별도 개인 지갑 송금을 요구하지 않습니다. 반드시 공식 도메인(<code>apoppay.org</code>)과 본 공지의 후원 지갑 주소를 확인하고, 유사 도메인(<code>apoppay.com</code> 등)에 주의하세요. APopPay($APOPP)는 비수탁형 유틸리티 프로토콜이며 전자화폐, 원금 보전 상품 또는 투자 상품이 아닙니다.
+      </div>
+
+      <div class="hashtags">#APopPay #APOPP #Solana #투명성 #후원지갑</div>
+    </article>
+  </main>
+
+  <footer class="container">
+    © 2026 APopPay Protocol ($APOPP). Non-custodial Solana utility protocol.
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-copy-target");
+          var el = document.getElementById(targetId);
+          if (!el) return;
+          var text = el.textContent.trim();
+          var defaultLabel = btn.getAttribute("data-default") || "Copy";
+          var doneLabel = btn.getAttribute("data-done") || "Copied!";
+          var done = function () {
+            btn.textContent = doneLabel;
+            setTimeout(function () { btn.textContent = defaultLabel; }, 1600);
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done).catch(done);
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
