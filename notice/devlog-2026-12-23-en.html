@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Devlog #1] APopPay ($APOPP) Present &amp; Future: Dec 22 Work Log &amp; Roadmap | APopPay Notice</title>
+  <meta name="description" content="APopPay ($APOPP) daily devlog for December 23, 2026: completed Dec 22 updates (support wallet, QR, swap guide, EN/KR fix, Search Console verification) and phased upcoming plans." />
+  <link rel="canonical" href="https://apoppay.org/notice/devlog-2026-12-23-en.html" />
+  <link rel="alternate" hreflang="ko" href="https://apoppay.org/notice/devlog-2026-12-23.html" />
+  <link rel="alternate" hreflang="en" href="https://apoppay.org/notice/devlog-2026-12-23-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://apoppay.org/notice/devlog-2026-12-23-en.html" />
+  <meta property="og:title" content="[Devlog #1] APopPay ($APOPP) Present &amp; Future" />
+  <meta property="og:description" content="Transparent record of Dec 22 completed milestones and upcoming on-chain verification, free listings, security upgrades, and utility pilots." />
+  <meta property="og:url" content="https://apoppay.org/notice/devlog-2026-12-23-en.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <style>
+    :root {
+      --bg: #070510;
+      --bg-alt: #100b21;
+      --card: rgba(20, 14, 38, 0.88);
+      --border: rgba(255, 46, 147, 0.3);
+      --border-cyan: rgba(34, 211, 238, 0.3);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --pink: #ff2e93;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --text: #f8fafc;
+      --muted: #a1a1b8;
+      --radius: 18px;
+      --max: 860px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 46, 147, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.16), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 5, 16, 0.88);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; gap: 14px; font-size: 0.86rem; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .lang-switch a {
+      padding: 4px 10px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .lang-switch a.active {
+      background: rgba(255, 46, 147, 0.28);
+      color: #ffffff;
+    }
+
+    main { padding: 36px 0 54px; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #aef4ff;
+    }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      color: #ff99ca;
+      background: rgba(255, 46, 147, 0.14);
+      border: 1px solid rgba(255, 46, 147, 0.38);
+    }
+
+    h1 {
+      font-size: clamp(1.48rem, 3.6vw, 2.08rem);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #ffffff 20%, #ff86c1 65%, #7eeeff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .summary {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-soft);
+      color: #d7d7e8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.16rem;
+      color: #ffffff;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    p { color: #d2d2e3; margin-bottom: 12px; font-size: 0.95rem; }
+    ul { margin: 0 0 14px 20px; color: #d2d2e3; font-size: 0.94rem; }
+    li { margin-bottom: 7px; }
+    li strong { color: #ffffff; }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .log-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .log-card.done { border-left: 4px solid var(--mint); }
+    .log-card.next { border-left: 4px solid var(--cyan); }
+    .log-card.mid { border-left: 4px solid var(--purple); }
+    .log-card.long { border-left: 4px solid var(--pink); }
+
+    .log-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-sm {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+    .pill-sm.cyan {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.4);
+      color: #aef4ff;
+    }
+    .pill-sm.purple {
+      background: rgba(139, 92, 246, 0.16);
+      border-color: rgba(139, 92, 246, 0.44);
+      color: #ddd6fe;
+    }
+    .pill-sm.pink {
+      background: rgba(255, 46, 147, 0.14);
+      border-color: rgba(255, 46, 147, 0.42);
+      color: #ff99ca;
+    }
+    .log-card ul { margin-bottom: 0; }
+
+    .ca-box {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(10, 7, 22, 0.92);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ca-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ff8bc2;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .ca-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #ffffff;
+      word-break: break-all;
+      margin-top: 2px;
+    }
+    .copy-btn {
+      border: 1px solid rgba(255, 46, 147, 0.5);
+      background: rgba(255, 46, 147, 0.18);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(255, 46, 147, 0.34); }
+
+    .warn-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 46, 147, 0.1);
+      border: 1px solid rgba(255, 46, 147, 0.38);
+      color: #f8d4e6;
+      font-size: 0.88rem;
+    }
+    .warn-box strong { color: #ff8bc2; }
+
+    .hashtags {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      color: #a5b4fc;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 20px 0 42px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      article { padding: 22px 16px; }
+      .nav { height: auto; padding: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" alt="APopPay Logo" />
+        <span>APopPay ($APOPP)</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Notice navigation">
+          <a href="/">Home</a>
+          <a href="/notice/">Notice</a>
+          <a href="/#support">Support</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language switch">
+          <a href="/notice/devlog-2026-12-23-en.html" class="active">EN</a>
+          <a href="/notice/devlog-2026-12-23.html">KR</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="/notice/" class="back-link">&larr; Back to Notice Board</a>
+
+    <article>
+      <div class="meta-row">
+        <span class="tag">DEVLOG</span>
+        <span>Published: 2026-12-23</span>
+        <span>APopPay Protocol ($APOPP)</span>
+      </div>
+
+      <h1>[Devlog #1] APopPay ($APOPP) Present &amp; Future: Dec 22 Work Log &amp; Next Steps</h1>
+
+      <div class="summary">
+        APopPay ($APOPP) prioritizes transparent progress tracking and open operational records. This devlog documents website upgrades and guide work completed yesterday (2026-12-22), alongside the phased plan for verification, platform listings, security upgrades, and real-world utility pilots.
+      </div>
+
+      <h2>1. Completed Yesterday (2026-12-22)</h2>
+      <div class="status-grid">
+        <div class="log-card done">
+          <div class="log-title"><span class="pill-sm">DONE</span> Website Upgrades &amp; Voluntary Support System</div>
+          <ul>
+            <li><strong>Voluntary Support Section:</strong> Published a segregated Solana support wallet (<code>54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2</code>) separated from core project allocations, noting <code>SOL / USDT / USDC (Solana network only)</code> and non-investment disclaimers.</li>
+            <li><strong>Mobile Accessibility &amp; QR Codes:</strong> Added a sticky mobile header support button, hero support jump link, scannable QR code, and direct wallet-app launch links.</li>
+            <li><strong>Language Toggle Stability:</strong> Fixed <code>EN / KR</code> toggle edge cases and improved mobile responsive layout behavior.</li>
+          </ul>
+        </div>
+
+        <div class="log-card done">
+          <div class="log-title"><span class="pill-sm">DONE</span> Static Notice System &amp; Beginner Swap Guide</div>
+          <ul>
+            <li><strong>Beginner Swap Guide:</strong> Created the English Phantom and Raydium swap guide page (<code>notice/swap-guide.html</code>).</li>
+            <li><strong>Notice Archive Integration:</strong> Linked the swap guide at the top of <code>notice/index.html</code> and standardized future announcements as static HTML files.</li>
+            <li><strong>Search Indexing Setup:</strong> Completed domain ownership verification for <code>apoppay.org</code> in Google Search Console.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>2. Current On-Chain Foundation</h2>
+      <ul>
+        <li><strong>Token Standard &amp; Supply:</strong> Solana SPL standard (6 decimals), fixed total supply of 1,000,000,000,000 APOPP</li>
+        <li><strong>Authorities:</strong> Mint and Freeze authorities revoked (not set)</li>
+        <li><strong>Liquidity Policy:</strong> Raydium Standard AMM (CPMM) with initial LP permanent lock via Burn &amp; Earn and 0% transfer tax</li>
+        <li><strong>Tokenomics Allocation:</strong> Liquidity Pool (LP) 50% (500B), Reward Pool 30% (300B), Foundation Reserve 20% (200B, 6-month cliff + 30-month equal monthly vesting)</li>
+        <li><strong>Custody Model:</strong> Non-custodial P2P transfer structure (no custody of user funds or private keys)</li>
+      </ul>
+
+      <div class="ca-box">
+        <div>
+          <div class="ca-label">Official $APOPP Solana Mint Address (CA)</div>
+          <div class="ca-value" id="ca-val">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</div>
+        </div>
+        <button type="button" class="copy-btn" id="copy-ca">Copy CA</button>
+      </div>
+
+      <h2>3. Upcoming Work (Phased Roadmap)</h2>
+      <div class="status-grid">
+        <div class="log-card next">
+          <div class="log-title"><span class="pill-sm cyan">SHORT-TERM</span> Verification Sync &amp; Search Indexing</div>
+          <ul>
+            <li>Sync the on-chain verification table and roadmap text on <code>apoppay.org</code> with current status (LP lock status, fee policy, and unified 50/30/20% allocation)</li>
+            <li>Add a direct Raydium swap button and beginner onboarding flow to the main page</li>
+            <li>Submit updated <code>robots.txt</code> and <code>sitemap.xml</code> (including <code>swap-guide.html</code> and devlogs) and request indexing in Google Search Console</li>
+            <li>Publish the dedicated voluntary support wallet disclosure and fund usage transparency notice</li>
+          </ul>
+        </div>
+
+        <div class="log-card mid">
+          <div class="log-title"><span class="pill-sm purple">MID-TERM · Within 1 Week</span> Free Platform Listings &amp; Channel Split</div>
+          <ul>
+            <li><strong>Free Solscan Token Update:</strong> Submit official website (<code>apoppay.org</code>), <code>@apoppayorg</code>, and logo metadata updates</li>
+            <li><strong>Free GeckoTerminal Listing:</strong> Organize official logo and links on the chart platform</li>
+            <li><strong>Open Telegram Channel:</strong> Separate X for public announcements and Telegram for holder Q&amp;A and update records</li>
+          </ul>
+        </div>
+
+        <div class="log-card long">
+          <div class="log-title"><span class="pill-sm pink">LONG-TERM · 2-4 Weeks &amp; Ongoing</span> Security, Vesting &amp; Utility Pilots</div>
+          <ul>
+            <li><strong>Foundation On-Chain Vesting Lock:</strong> Review applying an on-chain vesting contract (such as Streamflow PDA) to the 20% Foundation Reserve (200B APOPP)</li>
+            <li><strong>Metadata Immutability &amp; Custody Security:</strong> Check permanent storage (Arweave/IPFS) before reviewing Update Authority locking, and evaluate hardware wallet or Squads multisig custody</li>
+            <li><strong>Utility Pilot Integration:</strong> Start with small-scale reward and point circulation pilots across owned channels</li>
+            <li><strong>Regular Operational Reports:</strong> Publish weekly progress logs alongside support wallet and LP fee usage records on the Notice board</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>4. Official Links</h2>
+      <ul>
+        <li>Official Website: <a href="https://apoppay.org">https://apoppay.org</a></li>
+        <li>Notice Board: <a href="https://apoppay.org/notice/">https://apoppay.org/notice/</a></li>
+        <li>Beginner Swap Guide (EN): <a href="https://apoppay.org/notice/swap-guide.html">https://apoppay.org/notice/swap-guide.html</a></li>
+        <li>Official X: <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">https://x.com/apoppayorg</a></li>
+        <li>Raydium Swap: <a href="https://raydium.io/swap" target="_blank" rel="noopener noreferrer">https://raydium.io/swap</a></li>
+        <li>Solana Explorer: <a href="https://explorer.solana.com/address/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">View Token</a></li>
+        <li>Solscan: <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">View Token</a></li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>Security &amp; Disclaimer Notice:</strong> APopPay team members never DM first and will never ask for your seed phrase, private key, or remote screen access. Always verify the official domain (<code>apoppay.org</code>) and watch out for lookalike domains (such as <code>apoppay.com</code>). APopPay ($APOPP) is a non-custodial utility protocol, not electronic money, principal-protected product, or investment product. Schedules may adjust depending on development progress and reviews.
+      </div>
+
+      <div class="hashtags">#APopPay #APOPP #Solana #Raydium #Devlog</div>
+    </article>
+  </main>
+
+  <footer class="container">
+    © 2026 APopPay Protocol ($APOPP). Non-custodial Solana utility protocol.
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("copy-ca");
+      const val = document.getElementById("ca-val");
+      if (!btn || !val) return;
+      btn.addEventListener("click", function () {
+        const text = val.textContent.trim();
+        const done = function () {
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy CA"; }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
