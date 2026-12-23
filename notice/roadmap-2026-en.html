@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APopPay ($APOPP) 4-Phase Roadmap &amp; Mid-to-Long-Term Direction | APopPay Notice</title>
+  <meta name="description" content="Official APopPay ($APOPP) 4-phase roadmap covering on-chain transparency, 3-wallet asset protection with 20% Foundation vesting, reward and point utility expansion, and long-term technical scalability." />
+  <link rel="canonical" href="https://apoppay.org/notice/roadmap-2026-en.html" />
+  <link rel="alternate" hreflang="ko" href="https://apoppay.org/notice/roadmap-2026.html" />
+  <link rel="alternate" hreflang="en" href="https://apoppay.org/notice/roadmap-2026-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://apoppay.org/notice/roadmap-2026-en.html" />
+  <meta property="og:title" content="APopPay ($APOPP) 4-Phase Roadmap &amp; Long-Term Direction" />
+  <meta property="og:description" content="Phased execution plan: transparency foundation, 3-wallet security and vesting, rewards and real-world utility pilots, and technical scalability." />
+  <meta property="og:url" content="https://apoppay.org/notice/roadmap-2026-en.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <style>
+    :root {
+      --bg: #070510;
+      --bg-alt: #100b21;
+      --card: rgba(20, 14, 38, 0.88);
+      --border: rgba(255, 46, 147, 0.3);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --pink: #ff2e93;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --text: #f8fafc;
+      --muted: #a1a1b8;
+      --radius: 18px;
+      --max: 860px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 46, 147, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.16), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 5, 16, 0.88);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; gap: 14px; font-size: 0.86rem; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .lang-switch a {
+      padding: 4px 10px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .lang-switch a.active {
+      background: rgba(255, 46, 147, 0.28);
+      color: #ffffff;
+    }
+
+    main { padding: 36px 0 54px; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #aef4ff;
+    }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      color: #ddd6fe;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.44);
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3.6vw, 2.12rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #ffffff 20%, #ff86c1 65%, #7eeeff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .summary {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-soft);
+      color: #d7d7e8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.16rem;
+      color: #ffffff;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    p { color: #d2d2e3; margin-bottom: 12px; font-size: 0.95rem; }
+    ul { margin: 0 0 14px 20px; color: #d2d2e3; font-size: 0.94rem; }
+    li { margin-bottom: 7px; }
+    li strong { color: #ffffff; }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .phase-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .phase-card.p1 { border-left: 4px solid var(--mint); }
+    .phase-card.p2 { border-left: 4px solid var(--cyan); }
+    .phase-card.p3 { border-left: 4px solid var(--purple); }
+    .phase-card.p4 { border-left: 4px solid var(--pink); }
+
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .pill.mint { background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7; }
+    .pill.cyan { background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.4); color: #aef4ff; }
+    .pill.purple { background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.44); color: #ddd6fe; }
+    .pill.pink { background: rgba(255, 46, 147, 0.14); border: 1px solid rgba(255, 46, 147, 0.42); color: #ff99ca; }
+    .phase-card ul { margin-bottom: 0; }
+
+    .alloc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      background: rgba(12, 9, 26, 0.7);
+      margin-bottom: 18px;
+    }
+    .alloc-table th, .alloc-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    .alloc-table tr:last-child td { border-bottom: none; }
+    .alloc-table th { color: #aef4ff; background: rgba(255, 255, 255, 0.03); }
+    .alloc-table td { color: #d7d7e8; }
+
+    .ca-box {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(10, 7, 22, 0.92);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ca-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ff8bc2;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .ca-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #ffffff;
+      word-break: break-all;
+      margin-top: 2px;
+    }
+    .copy-btn {
+      border: 1px solid rgba(255, 46, 147, 0.5);
+      background: rgba(255, 46, 147, 0.18);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(255, 46, 147, 0.34); }
+
+    .warn-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 46, 147, 0.1);
+      border: 1px solid rgba(255, 46, 147, 0.38);
+      color: #f8d4e6;
+      font-size: 0.88rem;
+    }
+    .warn-box strong { color: #ff8bc2; }
+
+    .hashtags {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      color: #a5b4fc;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 20px 0 42px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      article { padding: 22px 16px; }
+      .nav { height: auto; padding: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" alt="APopPay Logo" />
+        <span>APopPay ($APOPP)</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Notice navigation">
+          <a href="/">Home</a>
+          <a href="/notice/">Notice</a>
+          <a href="/#support">Support</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language switch">
+          <a href="/notice/roadmap-2026-en.html" class="active">EN</a>
+          <a href="/notice/roadmap-2026.html">KR</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="/notice/" class="back-link">&larr; Back to Notice Board</a>
+
+    <article>
+      <div class="meta-row">
+        <span class="tag">ROADMAP</span>
+        <span>Published: 2026-12-23</span>
+        <span>APopPay Protocol ($APOPP)</span>
+      </div>
+
+      <h1>APopPay ($APOPP) 4-Phase Roadmap &amp; Mid-to-Long-Term Operational Direction</h1>
+
+      <div class="summary">
+        APopPay ($APOPP) prioritizes verifiable transparency, asset security, and practical non-custodial utility over short-term hype. Below is the 4-phase roadmap guiding liquidity protection, 3-wallet segregation, reward and point utility pilots, and long-term technical scalability.
+      </div>
+
+      <div class="ca-box">
+        <div>
+          <div class="ca-label">Official $APOPP Solana Mint Address (CA)</div>
+          <div class="ca-value" id="ca-val">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</div>
+        </div>
+        <button type="button" class="copy-btn" id="copy-ca">Copy CA</button>
+      </div>
+
+      <h2>1. Four-Phase Execution Roadmap</h2>
+      <div class="phase-grid">
+        <div class="phase-card p1">
+          <div class="phase-head"><span class="pill mint">Phase 1 · In Progress</span> Transparency &amp; On-Chain Foundation</div>
+          <ul>
+            <li>Mainnet SPL launch (1T fixed supply, 6 decimals, 0% transfer tax) with Mint and Freeze authorities permanently revoked (not set).</li>
+            <li>On-chain metadata registration, official logo sync, Raydium CPMM pool launch, and Burn &amp; Earn permanent lock (50,000 LP locked).</li>
+            <li>Launch of <strong>apoppay.org</strong>, bilingual static notice archive, Google Search Console indexing, and beginner Phantom/Raydium swap documentation.</li>
+            <li>Free metadata submissions on Solscan and GeckoTerminal, plus role separation between X (public announcements) and Telegram (holder Q&amp;A and updates).</li>
+          </ul>
+        </div>
+
+        <div class="phase-card p2">
+          <div class="phase-head"><span class="pill cyan">Phase 2 · Security</span> 3-Wallet Asset Protection &amp; On-Chain Vesting</div>
+          <ul>
+            <li>Operational separation across LP/Fee Key wallet, Ecosystem Reward wallet, and Foundation Reserve wallet (plus segregated voluntary support wallet).</li>
+            <li>Apply an on-chain vesting lock (e.g., Streamflow PDA contract) to the <strong>Foundation Reserve (20%, 200B APOPP)</strong> following the 6-month cliff + 30-month equal monthly release schedule.</li>
+            <li>Review hardware wallet or Squads multisig custody for critical wallets (Fee Key NFT and Foundation Reserve) to reduce single-device compromise risk.</li>
+            <li>Confirm permanent storage (Arweave/IPFS) for token logo and JSON metadata prior to reviewing metadata immutability (<code>isMutable: 0</code>).</li>
+          </ul>
+        </div>
+
+        <div class="phase-card p3">
+          <div class="phase-head"><span class="pill purple">Phase 3 · Utility</span> Creator Tooling, Rewards &amp; Real-World Pilots</div>
+          <ul>
+            <li>Expand the live non-custodial Solana Pay QR and HTML blog tipping widget preview on apoppay.org with clearer multilingual onboarding guides.</li>
+            <li>Launch small-scale pilot reward and point-loop integrations across owned community channels before expanding to broader payment flows.</li>
+            <li>Develop automated reward accounting, anti-abuse filtering standards, and public on-chain tracking for the 48-month tapering release schedule.</li>
+            <li>Maintain weekly operational updates logging progress and fee usage (reviewed once accumulated LP swap fees reach 0.2 to 0.5 SOL equivalent).</li>
+          </ul>
+        </div>
+
+        <div class="phase-card p4">
+          <div class="phase-head"><span class="pill pink">Phase 4 · Scalability</span> Technical Expansion &amp; Long-Term Circulation</div>
+          <ul>
+            <li>Explore Solana Blinks-compatible action links and lightweight widgets for frictionless social tipping across external platforms.</li>
+            <li>Transition toward long-term sustainability from Month 49+ by recycling protocol and widget fees back into the Ecosystem Reward Pool.</li>
+            <li>Evaluate broader third-party creator platform integrations and finalize metadata immutability governance review.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>2. Unified Tokenomics Schedule (1T Fixed Supply)</h2>
+      <div class="table-wrap">
+        <table class="alloc-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Share</th>
+              <th>Allocation (APOPP)</th>
+              <th>Release &amp; Lock Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Liquidity Pool (LP)</td>
+              <td><strong>50%</strong></td>
+              <td>500,000,000,000</td>
+              <td>Raydium CPMM + Burn &amp; Earn permanent lock (principal non-withdrawable)</td>
+            </tr>
+            <tr>
+              <td>Reward Pool (Ecosystem)</td>
+              <td><strong>30%</strong></td>
+              <td>300,000,000,000</td>
+              <td>48-month tapering release based on usage/contribution; Month 49+ fee recycling</td>
+            </tr>
+            <tr>
+              <td>Foundation Reserve</td>
+              <td><strong>20%</strong></td>
+              <td>200,000,000,000</td>
+              <td>6-month full cliff + 30-month equal monthly vesting (Months 7-36, approx. 6.67B/month)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Official Links</h2>
+      <ul>
+        <li>Website: <a href="https://apoppay.org">https://apoppay.org</a></li>
+        <li>Notice Board: <a href="https://apoppay.org/notice/">https://apoppay.org/notice/</a></li>
+        <li>Raydium Verification Notice (EN): <a href="https://apoppay.org/notice/raydium-listing-en.html">https://apoppay.org/notice/raydium-listing-en.html</a></li>
+        <li>Official X: <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">https://x.com/apoppayorg</a></li>
+        <li>Solana Explorer: <a href="https://explorer.solana.com/address/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">View Mint</a></li>
+        <li>Solscan Token: <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">View on Solscan</a></li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>Security &amp; Disclaimer Notice:</strong> APopPay team members never DM first and will never ask for your seed phrase, private key, or remote screen access. Roadmap priorities and timelines may adjust based on development progress, security audits, and regulatory reviews. APopPay ($APOPP) is a non-custodial utility protocol, not electronic money or an investment product, and does not promise financial returns or buybacks.
+      </div>
+
+      <div class="hashtags">#APopPay #APOPP #Solana #Web3 #Roadmap</div>
+    </article>
+  </main>
+
+  <footer class="container">
+    © 2026 APopPay Protocol ($APOPP). Non-custodial Solana utility protocol.
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("copy-ca");
+      const val = document.getElementById("ca-val");
+      if (!btn || !val) return;
+      btn.addEventListener("click", function () {
+        const text = val.textContent.trim();
+        const done = function () {
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy CA"; }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
