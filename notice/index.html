@@ -1,92 +1,1900 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notice | 에이팝페이($APOPP) 공식 공지 게시판</title>
-  <meta name="description" content="에이팝페이($APOPP) 공식 공지, Raydium 상장 안내, 온체인 검증 기록 및 로드맵 업데이트 게시판입니다." />
+  <title>APopPay ($APOPP) — Solana Micro-Payment Protocol</title>
+  <meta name="description" content="AI-designed non-custodial micro-payment protocol on Solana ($APOPP). Fixed 1T supply (Mint &amp; Freeze revoked), 0% transfer tax, 50,000 LP permanently locked via Raydium Burn &amp; Earn. Official domain: apoppay.org" />
+  <link rel="canonical" href="https://apoppay.org/" />
+  <meta property="og:title" content="APopPay ($APOPP)" />
+  <meta property="og:description" content="AI-designed non-custodial micro-payment protocol on Solana. Fixed 1T supply, 0% transfer tax, Mint &amp; Freeze revoked, and 50,000 LP locked via Raydium Burn &amp; Earn." />
+  <meta property="og:url" content="https://apoppay.org/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
   <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: #ffffff;
-      color: #0f172a;
-      line-height: 1.6;
+    :root {
+      --bg: #070510;
+      --bg-alt: #100b21;
+      --card: rgba(20, 14, 38, 0.86);
+      --card-hover: rgba(28, 19, 52, 0.94);
+      --border: rgba(255, 46, 147, 0.3);
+      --border-cyan: rgba(34, 211, 238, 0.3);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --pink: #ff2e93;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --text: #f8fafc;
+      --muted: #a1a1b8;
+      --warn-bg: rgba(255, 46, 147, 0.1);
+      --radius: 18px;
+      --max: 1080px;
     }
-    .wrap { max-width: 840px; margin: 0 auto; padding: 32px 20px 64px; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .top a { color: #0f766e; text-decoration: none; font-weight: 600; }
-    h1 { margin: 0 0 8px; font-size: 26px; }
-    .sub { color: #475569; margin: 0 0 24px; }
-    .post-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid #e2e8f0; }
-    .post-item { border-bottom: 1px solid #e2e8f0; padding: 18px 4px; }
-    .meta { font-size: 13px; color: #64748b; margin-bottom: 4px; }
-    .post-item a { font-size: 18px; font-weight: 700; color: #0f172a; text-decoration: none; }
-    .post-item a:hover { color: #0f766e; text-decoration: underline; }
-    .desc { margin: 6px 0 0; color: #475569; font-size: 14px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 46, 147, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(34, 211, 238, 0.18), transparent 34%),
+        radial-gradient(circle at 50% 78%, rgba(139, 92, 246, 0.16), transparent 44%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle futuristic cyber grid overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 46, 147, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 15%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 15%, transparent 80%);
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 5, 16, 0.88);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      box-shadow: 0 0 14px rgba(255, 46, 147, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 46, 147, 0.16);
+      color: #ff8bc2;
+      border: 1px solid rgba(255, 46, 147, 0.35);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 60;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Mobile header quick support button */
+    .mobile-support-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #aef4ff;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      white-space: nowrap;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+    .mobile-support-btn:hover { text-decoration: none; background: rgba(34, 211, 238, 0.22); }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 65;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero { padding: 66px 0 42px; text-align: center; }
+
+    .hero-logo-wrap {
+      position: relative;
+      width: 204px;
+      height: 204px;
+      margin: 0 auto 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 2px;
+      background: conic-gradient(from 0deg, var(--pink), var(--purple), var(--cyan), var(--pink));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.85;
+      animation: spinHalo 14s linear infinite;
+    }
+    .hero-logo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 46, 147, 0.28) 0%, rgba(34, 211, 238, 0.16) 45%, transparent 72%);
+      filter: blur(10px);
+      z-index: -1;
+    }
+    @keyframes spinHalo {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-logo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 0 42px rgba(255, 46, 147, 0.42),
+        0 0 72px rgba(34, 211, 238, 0.22);
+      background: var(--bg-alt);
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #7eeeff;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+    }
+    .pill-verified {
+      color: #6ee7b7;
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .pill-burn {
+      color: #ff99ca;
+      background: rgba(255, 46, 147, 0.12);
+      border-color: rgba(255, 46, 147, 0.38);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 850;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #ffffff 18%, #ff86c1 58%, #7eeeff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      color: #d4d4e6;
+      font-size: 1.05rem;
+    }
+
+    /* Contract box */
+    .ca-box {
+      max-width: 660px;
+      margin: 0 auto 26px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(13, 9, 26, 0.92);
+      border: 1px solid var(--border);
+      box-shadow: 0 0 28px rgba(255, 46, 147, 0.1);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ca-meta { flex: 1; min-width: 220px; }
+    .ca-label { font-size: 0.74rem; color: #ff8bc2; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .ca-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: var(--text);
+      word-break: break-all;
+      margin-top: 2px;
+    }
+
+    .copy-btn {
+      border: 1px solid rgba(255, 46, 147, 0.5);
+      background: rgba(255, 46, 147, 0.18);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+      touch-action: manipulation;
+    }
+    .copy-btn:hover { background: rgba(255, 46, 147, 0.34); }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border: 0;
+      touch-action: manipulation;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(255, 46, 147, 0.34);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(139, 92, 246, 0.24));
+      color: #aef4ff;
+      border: 1px solid rgba(34, 211, 238, 0.42);
+    }
+    .btn-cyan:hover { border-color: rgba(34, 211, 238, 0.75); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+    }
+    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.26); }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .stat-card:hover { border-color: var(--border); transform: translateY(-2px); }
+    .stat-val { font-size: 1.24rem; font-weight: 800; color: #fff; }
+    .stat-val.ok { color: #6ee7b7; }
+    .stat-val.neon { color: #ff8bc2; }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    /* Swap Quick Box */
+    .swap-guide-box {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid var(--border-cyan);
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 0.89rem;
+      color: #d7f7ff;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .swap-guide-box strong { color: #7eeeff; }
+    .swap-guide-inline {
+      display: inline-block;
+      margin-left: 8px;
+      font-weight: 700;
+      color: #ff99ca;
+    }
+
+    /* Official notice */
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid rgba(255, 46, 147, 0.38);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: #f8d4e6;
+      text-align: left;
+    }
+    .notice strong { color: #ff8bc2; }
+
+    /* Sections */
+    section { padding: 58px 0 0; scroll-margin-top: 76px; }
+    .sec-head { margin-bottom: 22px; }
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .sec-sub { color: var(--muted); font-size: 0.96rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .card:hover { border-color: rgba(34, 211, 238, 0.28); background: var(--card-hover); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 0.92rem; color: #c7c7da; }
+
+    /* Support box + QR */
+    .support-shell {
+      background: var(--card);
+      border: 1px solid var(--border-cyan);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .support-wallet-grid {
+      margin: 18px 0 16px;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(13, 9, 26, 0.92);
+      border: 1px solid var(--border);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      gap: 20px;
+      align-items: center;
+    }
+    .support-wallet-info { min-width: 0; }
+    .support-wallet-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--text);
+      word-break: break-all;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0 10px;
+    }
+    .support-warn {
+      font-size: 0.82rem;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+    .support-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .support-qr-panel {
+      text-align: center;
+    }
+    .support-qr-box {
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 8px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.2);
+    }
+    .support-qr-box svg,
+    .support-qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .support-qr-caption {
+      font-size: 0.74rem;
+      color: #aef4ff;
+      font-weight: 700;
+    }
+
+    /* Non-custodial Tipping Widget Section */
+    .tip-shell {
+      background:
+        linear-gradient(145deg, rgba(255, 46, 147, 0.09), rgba(139, 92, 246, 0.08) 45%, rgba(34, 211, 238, 0.08)),
+        var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .tip-guard {
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-left: 4px solid var(--mint);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      color: #d1fae5;
+      margin-bottom: 22px;
+    }
+    .tip-guard strong { color: #6ee7b7; }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 6, 20, 0.86);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .field input:focus { border-color: var(--cyan); }
+    .field-hint { font-size: 0.77rem; color: var(--muted); margin-top: 5px; }
+    .field-error { font-size: 0.8rem; color: #fda4af; margin-top: 6px; min-height: 18px; }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .preset-chip {
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      background: rgba(34, 211, 238, 0.08);
+      color: #aef4ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .preset-chip:hover, .preset-chip.active {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .tip-preview-panel {
+      background: rgba(9, 6, 20, 0.78);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .qr-box {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.18);
+    }
+    .qr-box.empty {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 18px;
+      box-shadow: none;
+    }
+    .qr-box svg, .qr-box img { width: 100%; height: 100%; display: block; }
+
+    .uri-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      word-break: break-all;
+      text-align: left;
+      margin-bottom: 12px;
+      max-height: 76px;
+      overflow-y: auto;
+    }
+
+    .tip-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-sm {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .btn-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .embed-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .embed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .embed-head strong { font-size: 0.85rem; color: #ff99ca; }
+    .embed-code {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(7, 5, 16, 0.9);
+      color: #a5f3fc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      resize: vertical;
+    }
+
+    /* Tokenomics bar */
+    .alloc-bar {
+      display: flex;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .seg-lp { width: 50%; background: linear-gradient(90deg, #ff2e93, #d946ef); }
+    .seg-rw { width: 30%; background: linear-gradient(90deg, #8b5cf6, #3b82f6); }
+    .seg-fd { width: 20%; background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #d4d4e3;
+      margin-bottom: 20px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      vertical-align: top;
+    }
+    th {
+      color: #ff99ca;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+    .link-group a { margin-right: 12px; display: inline-block; }
+
+    .badge-ok {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #6ee7b7;
+      margin-right: 6px;
+    }
+
+    .note-box { margin-top: 14px; font-size: 0.86rem; color: var(--muted); }
+
+    /* Roadmap */
+    .status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #c7c7da;
+    }
+    .status.active {
+      background: rgba(255, 46, 147, 0.18);
+      border-color: rgba(255, 46, 147, 0.45);
+      color: #ff99ca;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      margin-top: 54px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .disclaimer strong { color: #e2e8f0; }
+
+    footer {
+      padding: 32px 0 44px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-contact {
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: #d4d4e6;
+    }
+    .footer-contact a { font-weight: 700; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .mobile-support-btn { display: inline-flex; }
+    }
+    @media (max-width: 860px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .tip-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 44px; }
+    }
+    @media (max-width: 760px) {
+      .support-wallet-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .support-actions { justify-content: center; }
+      .support-qr-box { width: 196px; height: 196px; }
+    }
+    @media (max-width: 640px) {
+      .hero-logo-wrap { width: 152px; height: 152px; margin-bottom: 20px; }
+      .hero-logo { width: 134px; height: 134px; }
+      .tip-shell, .support-shell { padding: 20px 16px; }
+    }
+    @media (max-width: 480px) {
+      .brand-tag { display: none; }
+      .brand img { width: 32px; height: 32px; }
+      .brand { font-size: 0.98rem; gap: 7px; }
+      .nav-right { gap: 8px; }
+      .lang-btn { padding: 5px 10px; font-size: 0.74rem; }
+      .mobile-support-btn { padding: 5px 9px; font-size: 0.74rem; }
+      .support-wallet-grid { padding: 16px 14px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <a href="/">← 홈으로 돌아가기</a>
-      <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">@apoppayorg</a>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" alt="APopPay Logo" />
+        <span>APopPay</span>
+        <span class="brand-tag">$APOPP</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#overview" data-i18n="nav_overview">Overview</a>
+          <a href="#tipping" data-i18n="nav_tipping">Tipping</a>
+          <a href="#tokenomics" data-i18n="nav_tokenomics">Tokenomics</a>
+          <a href="#onchain" data-i18n="nav_onchain">On-Chain</a>
+          <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
+          <a href="whitepaper.html" id="nav-wp" data-i18n="nav_whitepaper">Whitepaper</a>
+          <a href="/notice/" data-i18n="nav_notice">Notice</a>
+          <a href="#support" data-i18n="nav_support">Support</a>
+        </nav>
+        <a href="#support" class="mobile-support-btn" id="mobile-sup-btn" data-i18n="nav_support_short">Support</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="btn-en" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btn-ko" data-lang="ko">KR</button>
+        </div>
+      </div>
     </div>
-    <h1>공지사항 (Notice)</h1>
-    <p class="sub">운영자 전용 공식 업데이트 아카이브입니다. 새 공지 발행 시 X와 함께 기록됩니다.</p>
+  </header>
 
-    <ul class="post-list">
-      <li class="post-item">
-        <div class="meta">2026-12-23 · Transparency (EN)</div>
-        <a href="/notice/support-wallet-en.html">APopPay ($APOPP) Voluntary Support Wallet &amp; Transparency Notice</a>
-        <p class="desc">Dedicated Solana support wallet (54wBW...DxEJ2), accepted assets, intended usage, and non-investment rules.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-23 · 투명성·후원</div>
-        <a href="/notice/support-wallet.html">에이팝페이($APOPP) 후원 전용 지갑 공개 및 사용처 투명성 안내</a>
-        <p class="desc">기존 물량과 분리된 솔라나 후원 전용 지갑(54wBW...DxEJ2), 지원 자산 및 사용처 원칙 안내.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-23 · Devlog (EN)</div>
-        <a href="/notice/devlog-2026-12-23-en.html">[Devlog #1] APopPay ($APOPP) Present &amp; Future: Dec 22 Work Log &amp; Next Steps</a>
-        <p class="desc">Completed Dec 22 updates (support wallet, QR, swap guide) and phased short/mid/long-term roadmap.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-23 · 운영일지</div>
-        <a href="/notice/devlog-2026-12-23.html">[운영일지 #1] 에이팝페이($APOPP)의 현재와 미래: 12/22 완료 작업과 향후 계획</a>
-        <p class="desc">후원 지갑·QR·스왑 가이드 반영 현황 및 단기·중장기 실행 로드맵 기록.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-23 · Verification (EN)</div>
-        <a href="/notice/raydium-listing-en.html">APopPay ($APOPP) Raydium Launch &amp; On-Chain Verification Table</a>
-        <p class="desc">Verified Solana SPL parameters, 50,000 LP Burn &amp; Earn lock policy, 0% transfer tax, and LP fee rules.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-23 · 검증·상장</div>
-        <a href="/notice/raydium-listing.html">에이팝페이($APOPP) Raydium 거래 개시 및 온체인 검증표 공개</a>
-        <p class="desc">50,000 LP 영구 잠금, Mint/Freeze 해제, 전송세 0%, LP 수수료 운영 원칙 안내.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-23 · Roadmap (EN)</div>
-        <a href="/notice/roadmap-2026-en.html">APopPay ($APOPP) 4-Phase Roadmap &amp; Long-Term Direction</a>
-        <p class="desc">Transparency base, 3-wallet security with 20% Foundation vesting, reward utility pilots, and scalability.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-23 · 로드맵</div>
-        <a href="/notice/roadmap-2026.html">에이팝페이($APOPP) 4단계 로드맵 및 중장기 운영 방향</a>
-        <p class="desc">투명성 구축, 3지갑 자산 보호, 리워드·포인트 실사용처 확장, 기술 확장성 계획.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-23 · 가이드</div>
-        <a href="/notice/swap-guide-ko.html">초보자용 팬텀(Phantom) 지갑 Raydium $APOPP 스왑 가이드</a>
-        <p class="desc">팬텀 지갑 연결부터 공식 CA 확인, 가격 충격 점검, 거래소 오입금 방지까지 단계별 안내.</p>
-      </li>
-      <li class="post-item">
-        <div class="meta">2026-12-22 · Guide (EN)</div>
-        <a href="/notice/swap-guide.html">Beginner's Guide to Swapping $APOPP on Raydium with Phantom Wallet</a>
-        <p class="desc">초보자용 팬텀(Phantom) 지갑 · Raydium $APOPP 스왑 영문 가이드 (공식 CA 및 주의사항 포함).</p>
-      </li>
-    </ul>
-  </div>
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" src="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" alt="APopPay Token Logo" />
+      </div>
+      <div class="pill-row">
+        <span class="pill" data-i18n="hero_badge">Solana Mainnet · Non-Custodial Protocol</span>
+        <span class="pill pill-verified" data-i18n="hero_badge_auth">Mint &amp; Freeze: (not set) · 0% Tax</span>
+        <span class="pill pill-burn" data-i18n="hero_badge_lp">Raydium Live · 50,000 LP Burn &amp; Earn Locked</span>
+      </div>
+      <h1 data-i18n="hero_title">Micro-Payments Built for Blogs &amp; Social Media</h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        APopPay ($APOPP) is an AI-designed Solana micro-payment protocol focused on near-instant, non-custodial tipping and peer-to-peer digital transfers across content platforms.
+      </p>
+
+      <div class="ca-box">
+        <div class="ca-meta">
+          <div class="ca-label" data-i18n="ca_label">Official Solana Mint Address (CA)</div>
+          <div class="ca-value" id="ca-text">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</div>
+        </div>
+        <button type="button" class="copy-btn" id="copy-btn" data-i18n="copy_default">Copy CA</button>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer" data-i18n="cta_raydium">Swap on Raydium</a>
+        <a class="btn btn-cyan" id="cta-swap-guide" href="/notice/swap-guide.html" data-i18n="cta_guide">Beginner Swap Guide</a>
+        <a class="btn btn-secondary" id="cta-wp" href="whitepaper.html" data-i18n="cta_wp">Read Whitepaper v1.2.1</a>
+        <a class="btn btn-secondary" href="/notice/" data-i18n="nav_notice">Notice</a>
+        <a class="btn btn-secondary" href="#tipping" data-i18n="cta_tip">Creator Tipping Widget</a>
+        <a class="btn btn-secondary" href="#support" data-i18n="cta_support">Support Project</a>
+        <a class="btn btn-secondary" href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer" data-i18n="cta_solscan">View on Solscan</a>
+        <a class="btn btn-secondary" href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer" data-i18n="cta_x">Official X (@apoppayorg)</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-val">1T</div>
+          <div class="stat-lbl" data-i18n="stat_supply_label">Fixed Supply (APOPP)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val ok" data-i18n="stat_auth_val">Revoked</div>
+          <div class="stat-lbl" data-i18n="stat_auth_label">Mint &amp; Freeze Authority</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val neon">50,000 LP</div>
+          <div class="stat-lbl" data-i18n="stat_lp_label">Burn &amp; Earn Permanent Lock</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0% Tax</div>
+          <div class="stat-lbl" data-i18n="stat_std_label">Standard SPL · 6 Decimals</div>
+        </div>
+      </div>
+
+      <div class="swap-guide-box">
+        <strong data-i18n="swap_tip_t">Raydium Swap Quick Tip:</strong>
+        <span data-i18n="swap_tip_b"> On mobile, open raydium.io/swap inside the Phantom app's built-in browser, keep at least 0.01 SOL for network fees, and verify the CA (2iJd6...ZUGWd). Never send $APOPP directly to unlisted exchange deposit addresses.</span>
+        <a class="swap-guide-inline" id="swap-guide-inline" href="/notice/swap-guide.html" data-i18n="swap_tip_link">Step-by-step guide &rarr;</a>
+      </div>
+
+      <div class="notice">
+        <strong data-i18n="notice_title">Official Channel &amp; Anti-Scam Notice:</strong>
+        <span data-i18n="notice_body"> The sole official website is apoppay.org, official X is @apoppayorg, and official contact email is apoppay7@gmail.com. We never DM first and never ask for seed phrases or private keys. Watch out for lookalike domains such as apoppay.com.</span>
+      </div>
+    </div>
+
+    <!-- Overview -->
+    <section id="overview">
+      <div class="sec-head">
+        <h2 data-i18n="about_title">Why APopPay?</h2>
+        <p class="sec-sub" data-i18n="about_sub">Designed to reduce friction and custody risk in everyday online tipping.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="card1_t">Non-Custodial P2P Settlement</h3>
+          <p data-i18n="card1_p">Tips move directly from supporter wallets to creator wallets on Solana. APopPay is not electronic money or a prepaid balance service and never holds user deposits or private keys.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="card2_t">Fast Blog &amp; SNS Tipping</h3>
+          <p data-i18n="card2_p">Targeting a near-instant (~0.2s experience) flow using Solana Pay QR links, Blinks-compatible URLs, and lightweight HTML buttons for blogs and social feeds. Actual confirmation time depends on network conditions.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="card3_t">Fixed Supply &amp; Permanent LP Lock</h3>
+          <p data-i18n="card3_p">Built with standard SPL token format (Token Extensions: FALSE), 6 decimals, 0% transfer tax, Mint/Freeze authorities revoked (not set), and 50,000 LP permanently locked on Raydium via Burn &amp; Earn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non-Custodial Tipping Widget & Creator Code Generator -->
+    <section id="tipping">
+      <div class="sec-head">
+        <h2 data-i18n="tip_title">Non-Custodial Creator Tipping Tool (Solana Pay)</h2>
+        <p class="sec-sub" data-i18n="tip_sub">Generate a Solana Pay QR code and blog embed button to receive $APOPP directly into your own wallet.</p>
+      </div>
+
+      <div class="tip-shell">
+        <div class="tip-guard">
+          <strong data-i18n="tip_guard_t">Non-Custodial P2P Notice:</strong>
+          <span data-i18n="tip_guard_b"> This tool generates client-side Solana Pay transfer links only. APopPay does NOT provide electronic money, fiat deposits, or custodial balances; all transfers occur directly wallet-to-wallet on Solana.</span>
+        </div>
+
+        <div class="tip-grid">
+          <div>
+            <div class="field">
+              <label for="tip-addr" data-i18n="tip_lbl_addr">Creator Solana Wallet Address (Recipient)</label>
+              <input type="text" id="tip-addr" autocomplete="off" spellcheck="false" placeholder="Enter your Solana wallet address (e.g. Phantom)" />
+              <div class="field-hint" data-i18n="tip_hint_addr">Enter your own Solana public address. Never paste a private key or seed phrase.</div>
+              <div class="field-error" id="tip-err"></div>
+            </div>
+
+            <div class="field">
+              <label for="tip-amt" data-i18n="tip_lbl_amt">Tip Amount ($APOPP)</label>
+              <div class="preset-row" id="preset-row">
+                <button type="button" class="preset-chip" data-amt="10000">10,000</button>
+                <button type="button" class="preset-chip active" data-amt="50000">50,000</button>
+                <button type="button" class="preset-chip" data-amt="100000">100,000</button>
+                <button type="button" class="preset-chip" data-amt="500000">500,000</button>
+                <button type="button" class="preset-chip" data-amt="1000000">1,000,000</button>
+              </div>
+              <input type="number" id="tip-amt" value="50000" min="0.000001" step="any" />
+            </div>
+
+            <div class="grid-2" style="gap: 12px;">
+              <div class="field" style="margin-bottom: 0;">
+                <label for="tip-label" data-i18n="tip_lbl_name">Creator / Blog Name (Optional)</label>
+                <input type="text" id="tip-label" maxlength="40" placeholder="e.g. My Blog" />
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label for="tip-msg" data-i18n="tip_lbl_msg">Message (Optional)</label>
+                <input type="text" id="tip-msg" maxlength="60" placeholder="e.g. Thanks for the post!" />
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-preview-panel">
+            <div class="qr-box empty" id="qr-box">
+              <span data-i18n="tip_qr_empty">Enter a valid Solana wallet address to generate your Solana Pay QR code.</span>
+            </div>
+            <div class="uri-preview" id="uri-preview">solana:&lt;recipient&gt;?amount=50000&amp;spl-token=2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</div>
+            <div class="tip-actions">
+              <button type="button" class="btn btn-primary btn-sm btn-disabled" id="btn-copy-uri" data-i18n="tip_btn_uri">Copy Solana Pay Link</button>
+              <a class="btn btn-cyan btn-sm btn-disabled" id="btn-open-wallet" href="#" data-i18n="tip_btn_open">Open in Wallet App</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-box">
+          <div class="embed-head">
+            <strong data-i18n="tip_embed_t">Blog / Tistory HTML Tipping Button Code</strong>
+            <button type="button" class="copy-btn btn-disabled" id="btn-copy-embed" data-i18n="tip_btn_embed">Copy HTML Snippet</button>
+          </div>
+          <textarea class="embed-code" id="embed-code" readonly placeholder="HTML embed code will appear here once a valid Solana wallet address is entered."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tokenomics -->
+    <section id="tokenomics">
+      <div class="sec-head">
+        <h2 data-i18n="tok_title">Tokenomics</h2>
+        <p class="sec-sub" data-i18n="tok_sub">Fixed total supply: 1,000,000,000,000 APOPP. Mint authority permanently revoked (not set) as of 2026-12-20.</p>
+      </div>
+
+      <div class="alloc-bar" aria-hidden="true">
+        <div class="seg-lp"></div>
+        <div class="seg-rw"></div>
+        <div class="seg-fd"></div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#ff2e93;"></i><span data-i18n="leg_lp">50% LP (Burn &amp; Earn Permanent Lock)</span></span>
+        <span><i class="dot" style="background:#8b5cf6;"></i><span data-i18n="leg_rw">30% Rewards (48m Tapering)</span></span>
+        <span><i class="dot" style="background:#22d3ee;"></i><span data-i18n="leg_fd">20% Foundation Reserve (6m Cliff + 30m)</span></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="tok_th_cat">Category</th>
+              <th data-i18n="tok_th_share">Share</th>
+              <th data-i18n="tok_th_amt">Allocation (APOPP)</th>
+              <th data-i18n="tok_th_desc">Lockup &amp; Release Plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+            <td>Foundation Reserve Vesting (20%)</td>
+           <td>
+           <strong>199.6207B APOPP</strong> locked (~19.962% of supply; Streamflow fee 0.19% = 379.2793M APOPP).
+           Immutable (cancel/transfer: Neither, auto-claim: OFF).
+          Cliff until 2027-07-01 09:00 KST, then 30m monthly linear until                   2029-12-29.
+          </td>
+        <td>
+         <a href="https://app.streamflow.finance/contract/solana/mainnet/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Streamflow</a> |
+    <a href="https://solscan.io/account/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Solscan</a>
+  </td>
+</tr>
+            <tr>
+              <td data-i18n="tok_r1_c">Liquidity Pool (LP)</td>
+              <td><strong>50%</strong></td>
+              <td>500,000,000,000</td>
+              <td data-i18n="tok_r1_d">Raydium Standard AMM (CPMM) APOPP-SOL pool; initial LP permanently locked via Burn &amp; Earn (50,000 LP locked, principal non-withdrawable). Only swap fee yields (0.21% LP share) claimed via Fee Key NFT may support infrastructure and non-custodial ecosystem/user gas sponsorship.</td>
+            </tr>
+            <tr>
+              <td data-i18n="tok_r2_c">Reward Pool (Ecosystem)</td>
+              <td><strong>30%</strong></td>
+              <td>300,000,000,000</td>
+              <td data-i18n="tok_r2_d">Tapering release over 48 months based on usage and contribution. From Month 49+, protocol/widget fees recycle into rewards.</td>
+            </tr>
+            <tr>
+              <td data-i18n="tok_r3_c">Foundation Reserve</td>
+              <td><strong>20%</strong></td>
+              <td>200,000,000,000</td>
+              <td data-i18n="tok_r3_d">6-month full cliff (zero release), followed by equal monthly vesting over 30 months (Months 7-36, approx. 6.67B APOPP/month).</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="tok_rt_c">Total</strong></td>
+              <td><strong>100%</strong></td>
+              <td><strong>1,000,000,000,000</strong></td>
+              <td data-i18n="tok_rt_d">Fixed supply cap enforced (Mint authority: (not set)).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-box" data-i18n="tok_note">* Core LP principal is permanently non-withdrawable under Burn &amp; Earn. Detailed tapering rates for the 48-month reward schedule, widget fee ratios, and Foundation on-chain vesting links will be published on /notice/ as each milestone completes.</p>
+    </section>
+
+    <!-- On-chain -->
+    <section id="onchain">
+      <div class="sec-head">
+        <h2 data-i18n="chain_title">On-Chain Verification</h2>
+        <p class="sec-sub" data-i18n="chain_sub">Verified Solana Mainnet metadata, live authority status, and Raydium Burn &amp; Earn LP policy (updated 2026-12-23).</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="ch_th_item">Parameter</th>
+              <th data-i18n="ch_th_val">Registered Value / Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="ch_mint">Mint Address (CA)</td>
+              <td class="mono">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_prog">Token Program</td>
+              <td class="mono">TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_pda">Metadata PDA</td>
+              <td class="mono">EugXrR4D3WKbyFstw3ktcisSiGHTgnANkvDYvUJrD1H5</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_auth">Issuer / Update Authority</td>
+              <td class="mono">HDh6uojznPYfabpGWXQP1xNKpeEGwcCCft5LzwRhrchE</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_tx">Metadata Registration Tx</td>
+              <td class="mono">3fYpEPWmhfMiFNsdpZuYsSo7eo1eZ6UYQtshtzPL2whKvFX1S5QQb2CgKdtFHc5jcsxFPyoyevjTvq6VYBPFGcEs</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_std">Standard</td>
+              <td>SPL Token (Token Extensions: FALSE) · Metaplex Fungible (key: 4, tokenStandard: 2)</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_supply">Supply / Decimals</td>
+              <td>1,000,000,000,000 APOPP · Decimals: 6 (10<sup>18</sup> base units)</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_mint_auth">Mint Authority</td>
+              <td><span class="badge-ok">(not set)</span><span data-i18n="ch_mint_auth_v">Permanently revoked (confirmed via spl-token display on 2026-12-20)</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_freeze">Freeze Authority</td>
+              <td><span class="badge-ok">(not set)</span><span data-i18n="ch_freeze_v">Disabled (confirmed via spl-token display on 2026-12-20)</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_tax">Token Transfer Tax</td>
+              <td><span class="badge-ok">0%</span><span data-i18n="ch_tax_v">Standard SPL token with no transfer fee extension (Token Extensions: FALSE)</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_lp_policy">LP Lock Mechanism</td>
+              <td><span class="badge-ok">Locked</span><span data-i18n="ch_lp_policy_v">Raydium Standard AMM (CPMM) + Burn &amp; Earn permanent lock (50,000 LP locked; principal non-withdrawable)</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_lp_fee">LP Swap Fee Policy</td>
+              <td data-i18n="ch_lp_fee_v">Raydium CPMM 0.25% tier (0.21% LP / 0.03% protocol / 0.01% fund). Claimable LP fees (0.21%) support infrastructure, security, and non-custodial ecosystem/user gas sponsorship; harvested once ~0.2-0.5 SOL accumulates and logged on /notice/.</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_mut">Metadata Mutability (isMutable)</td>
+              <td data-i18n="ch_mut_v">1 (Mutable) | Lock review planned after permanent storage (Arweave/IPFS) verification</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_logo">Logo Asset</td>
+              <td data-i18n="ch_logo_v">512x512 PNG (408 KB) | Verified on Solana Explorer; free profile submissions queued on GeckoTerminal &amp; Solscan</td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_contact">Official Contact Email</td>
+              <td><a href="mailto:apoppay7@gmail.com">apoppay7@gmail.com</a></td>
+            </tr>
+            <tr>
+              <td data-i18n="ch_links">Verification Links</td>
+              <td class="link-group">
+                <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Raydium Swap</a>
+                <a href="https://explorer.solana.com/address/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solana Explorer</a>
+                <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solscan Token</a>
+                <a href="https://solscan.io/tx/3fYpEPWmhfMiFNsdpZuYsSo7eo1eZ6UYQtshtzPL2whKvFX1S5QQb2CgKdtFHc5jcsxFPyoyevjTvq6VYBPFGcEs" target="_blank" rel="noopener noreferrer">Metadata Tx</a>
+                <a href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/metadata.json" target="_blank" rel="noopener noreferrer">metadata.json</a>
+                <a id="ch-notice-link" href="/notice/raydium-listing-en.html" data-i18n="ch_notice_link">Full Verification Notice</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+      <div class="sec-head">
+        <h2 data-i18n="rm_title">Roadmap</h2>
+        <p class="sec-sub" data-i18n="rm_sub">Phased execution plan. Timelines may adjust based on development progress and regulatory review.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="status active" data-i18n="rm1_s">Phase 1 · In Progress</span>
+          <h3 data-i18n="rm1_t">Core Foundation &amp; Transparency</h3>
+          <p data-i18n="rm1_p">Completed: Mainnet SPL launch (1T fixed, 0% tax), Mint/Freeze revocation, on-chain metadata and logo sync, Raydium CPMM launch with Burn &amp; Earn permanent lock (50,000 LP), bilingual notice archive, beginner swap guides, and Google Search Console verification. Next: free GeckoTerminal &amp; Solscan profile updates and Foundation 20% on-chain vesting lock (Streamflow PDA).</p>
+        </div>
+        <div class="card">
+          <span class="status" data-i18n="rm2_s">Phase 2 · Preview Live</span>
+          <h3 data-i18n="rm2_t">Security &amp; Creator Tooling</h3>
+          <p data-i18n="rm2_p">Live preview: Non-custodial Solana Pay QR &amp; HTML blog tipping button generator on apoppay.org. Upcoming: hardware wallet / Squads multisig review for critical wallets, permanent storage check before metadata lock review, and Solana Blinks-compatible action links.</p>
+        </div>
+        <div class="card">
+          <span class="status" data-i18n="rm3_s">Phase 3 · Planned</span>
+          <h3 data-i18n="rm3_t">Utility Pilots &amp; Reward Automation</h3>
+          <p data-i18n="rm3_p">Small-scale reward and point-loop pilots across owned channels, usage- and contribution-based reward accounting, transparent on-chain tracking for the 48-month tapering release, and anti-abuse filtering standards.</p>
+        </div>
+        <div class="card">
+          <span class="status" data-i18n="rm4_s">Phase 4 · Planned</span>
+          <h3 data-i18n="rm4_t">Long-Term Circulation</h3>
+          <p data-i18n="rm4_p">Recycling trading and widget fees back into the reward pool from Month 49 onward, broader third-party creator integrations, and final metadata immutability (isMutable) governance review.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voluntary Project Support -->
+    <section id="support">
+      <div class="sec-head">
+        <h2 data-i18n="sup_title">Voluntary Project Support</h2>
+        <p class="sec-sub" data-i18n="sup_sub">Optional community sponsorship for open non-custodial creator tooling, infrastructure, and global outreach.</p>
+      </div>
+      <div class="support-shell">
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-i18n="sup_purpose_t">Purpose of Support</h3>
+            <p data-i18n="sup_purpose_p">Voluntary contributions help build and maintain easy, safe non-custodial tipping tools for creators and aspiring creators worldwide, and support global awareness of the APopPay ($APOPP) protocol.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="sup_use_t">Transparent Allocation &amp; Reporting</h3>
+            <p data-i18n="sup_use_p">Funds are held in a segregated support wallet (separate from LP, reward, and foundation allocations) and used strictly for infrastructure, security, development, specialist services, and promotion. Major expenditures are logged on the Notice board.</p>
+          </div>
+        </div>
+
+        <div class="support-wallet-grid">
+          <div class="support-wallet-info">
+            <div class="ca-label" data-i18n="sup_wallet_label">Dedicated Support Wallet (Solana Network Only · SOL / USDT / USDC)</div>
+            <div class="support-wallet-addr" id="support-wallet-text">54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2</div>
+            <div class="support-warn" data-i18n="sup_wallet_warn">Send SOL, USDT, or USDC on the Solana (SPL) network only. Do not send via ERC-20, TRC-20, BEP-20, or other networks.</div>
+            <div class="support-actions">
+              <button type="button" class="copy-btn" id="copy-sup-btn" data-i18n="sup_copy">Copy Address</button>
+              <a class="btn btn-cyan btn-sm" id="sup-open-wallet" href="solana:54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2" data-i18n="sup_open_wallet">Open Phantom App</a>
+              <a class="btn btn-secondary btn-sm" href="https://solscan.io/account/54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2" target="_blank" rel="noopener noreferrer" data-i18n="sup_solscan">Verify on Solscan</a>
+              <a class="btn btn-secondary btn-sm" id="sup-notice-link" href="/notice/support-wallet-en.html" data-i18n="sup_notice_btn">Transparency Notice</a>
+            </div>
+          </div>
+          <div class="support-qr-panel">
+            <div class="support-qr-box" id="support-qr-box">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;margin=6&amp;data=54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2" alt="APopPay Support Wallet QR Code" />
+            </div>
+            <div class="support-qr-caption" data-i18n="sup_qr_caption">Scan for SOL · USDT · USDC (Solana Only)</div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong data-i18n="sup_notice_t">Non-Investment Notice:</strong>
+          <span data-i18n="sup_notice_b"> Support is purely voluntary and does not constitute an investment, token purchase, or deposit. No tokens, financial returns, or refund obligations are promised or provided in exchange for sponsorship.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <strong data-i18n="disc_title">Disclaimer: </strong>
+      <span data-i18n="disc_body">Information on this site is provided strictly for technical and informational purposes and does not constitute investment, legal, or tax advice, nor an offer or solicitation to buy or sell any asset. APopPay ($APOPP) is a non-custodial utility protocol, not electronic money or a prepaid payment instrument, and does not promise fiat/KRW conversion, principal protection, buybacks, or financial returns. Digital assets carry substantial market, liquidity, technical, and regulatory risks; users are responsible for securing their own wallets and verifying transaction details before signing.</span>
+    </div>
+  </main>
+
+  <footer class="container">
+    <div class="footer-links">
+      <a href="https://apoppay.org">apoppay.org</a>
+      <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Raydium Swap</a>
+      <a href="/notice/swap-guide.html" id="ft-swap-guide" data-i18n="cta_guide">Beginner Swap Guide</a>
+      <a href="whitepaper.html" id="ft-wp" data-i18n="nav_whitepaper">Whitepaper</a>
+      <a href="/notice/" data-i18n="nav_notice">Notice</a>
+      <a href="#support" data-i18n="nav_support">Support</a>
+      <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">@apoppayorg</a>
+      <a href="https://explorer.solana.com/address/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solana Explorer</a>
+      <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solscan</a>
+      <a href="https://github.com/phtea7777/apopp-assets" target="_blank" rel="noopener noreferrer">GitHub Assets</a>
+    </div>
+    <div class="footer-contact">
+      <span data-i18n="footer_contact_label">Official Contact:</span>
+      <a href="mailto:apoppay7@gmail.com">apoppay7@gmail.com</a>
+    </div>
+    <div data-i18n="footer_note">© 2026 APopPay Protocol ($APOPP). Non-custodial Solana utility protocol.</div>
+  </footer>
+
+  <script>
+    (function () {
+      const APOPP_MINT = "2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd";
+      const SUPPORT_WALLET = "54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2";
+      const BASE58_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+
+      const translations = {
+        en: {
+          nav_overview: "Overview",
+          nav_tipping: "Tipping",
+          nav_tokenomics: "Tokenomics",
+          nav_onchain: "On-Chain",
+          nav_roadmap: "Roadmap",
+          nav_whitepaper: "Whitepaper",
+          nav_notice: "Notice",
+          nav_support: "Support",
+          nav_support_short: "Support",
+          hero_badge: "Solana Mainnet · Non-Custodial Protocol",
+          hero_badge_auth: "Mint & Freeze: (not set) · 0% Tax",
+          hero_badge_lp: "Raydium Live · 50,000 LP Burn & Earn Locked",
+          hero_title: "Micro-Payments Built for Blogs & Social Media",
+          hero_desc: "APopPay ($APOPP) is an AI-designed Solana micro-payment protocol focused on near-instant, non-custodial tipping and peer-to-peer digital transfers across content platforms.",
+          ca_label: "Official Solana Mint Address (CA)",
+          cta_raydium: "Swap on Raydium",
+          cta_guide: "Beginner Swap Guide",
+          cta_wp: "Read Whitepaper v1.2.1",
+          cta_tip: "Creator Tipping Widget",
+          cta_support: "Support Project",
+          cta_solscan: "View on Solscan",
+          cta_x: "Official X (@apoppayorg)",
+          stat_supply_label: "Fixed Supply (APOPP)",
+          stat_auth_val: "Revoked",
+          stat_auth_label: "Mint & Freeze Authority",
+          stat_lp_label: "Burn & Earn Permanent Lock",
+          stat_std_label: "Standard SPL · 6 Decimals",
+          swap_tip_t: "Raydium Swap Quick Tip:",
+          swap_tip_b: " On mobile, open raydium.io/swap inside the Phantom app's built-in browser, keep at least 0.01 SOL for network fees, and verify the CA (2iJd6...ZUGWd). Never send $APOPP directly to unlisted exchange deposit addresses.",
+          swap_tip_link: "Step-by-step guide ->",
+          notice_title: "Official Channel & Anti-Scam Notice:",
+          notice_body: " The sole official website is apoppay.org, official X is @apoppayorg, and official contact email is apoppay7@gmail.com. We never DM first and never ask for seed phrases or private keys. Watch out for lookalike domains such as apoppay.com.",
+          about_title: "Why APopPay?",
+          about_sub: "Designed to reduce friction and custody risk in everyday online tipping.",
+          card1_t: "Non-Custodial P2P Settlement",
+          card1_p: "Tips move directly from supporter wallets to creator wallets on Solana. APopPay is not electronic money or a prepaid balance service and never holds user deposits or private keys.",
+          card2_t: "Fast Blog & SNS Tipping",
+          card2_p: "Targeting a near-instant (~0.2s experience) flow using Solana Pay QR links, Blinks-compatible URLs, and lightweight HTML buttons for blogs and social feeds. Actual confirmation time depends on network conditions.",
+          card3_t: "Fixed Supply & Permanent LP Lock",
+          card3_p: "Built with standard SPL token format (Token Extensions: FALSE), 6 decimals, 0% transfer tax, Mint/Freeze authorities revoked (not set), and 50,000 LP permanently locked on Raydium via Burn & Earn.",
+          tip_title: "Non-Custodial Creator Tipping Tool (Solana Pay)",
+          tip_sub: "Generate a Solana Pay QR code and blog embed button to receive $APOPP directly into your own wallet.",
+          tip_guard_t: "Non-Custodial P2P Notice:",
+          tip_guard_b: " This tool generates client-side Solana Pay transfer links only. APopPay does NOT provide electronic money, fiat deposits, or custodial balances; all transfers occur directly wallet-to-wallet on Solana.",
+          tip_lbl_addr: "Creator Solana Wallet Address (Recipient)",
+          tip_hint_addr: "Enter your own Solana public address. Never paste a private key or seed phrase.",
+          tip_lbl_amt: "Tip Amount ($APOPP)",
+          tip_lbl_name: "Creator / Blog Name (Optional)",
+          tip_lbl_msg: "Message (Optional)",
+          tip_qr_empty: "Enter a valid Solana wallet address to generate your Solana Pay QR code.",
+          tip_btn_uri: "Copy Solana Pay Link",
+          tip_btn_open: "Open in Wallet App",
+          tip_embed_t: "Blog / Tistory HTML Tipping Button Code",
+          tip_btn_embed: "Copy HTML Snippet",
+          tip_ph_addr: "Enter your Solana wallet address (e.g. Phantom)",
+          tip_ph_name: "e.g. My Blog",
+          tip_ph_msg: "e.g. Thanks for the post!",
+          tip_ph_embed: "HTML embed code will appear here once a valid Solana wallet address is entered.",
+          tip_err_addr: "Please enter a valid Solana public address (32-44 Base58 characters).",
+          tip_err_amt: "Please enter a tip amount greater than 0.",
+          tip_btn_label_embed: "Tip {amt} $APOPP via Solana Pay",
+          leg_lp: "50% LP (Burn & Earn Permanent Lock)",
+          leg_rw: "30% Rewards (48m Tapering)",
+          leg_fd: "20% Foundation Reserve (6m Cliff + 30m)",
+          tok_title: "Tokenomics",
+          tok_sub: "Fixed total supply: 1,000,000,000,000 APOPP. Mint authority permanently revoked (not set) as of 2026-12-20.",
+          tok_th_cat: "Category",
+          tok_th_share: "Share",
+          tok_th_amt: "Allocation (APOPP)",
+          tok_th_desc: "Lockup & Release Plan",
+          tok_r1_c: "Liquidity Pool (LP)",
+          tok_r1_d: "Raydium Standard AMM (CPMM) APOPP-SOL pool; initial LP permanently locked via Burn & Earn (50,000 LP locked, principal non-withdrawable). Only swap fee yields (0.21% LP share) claimed via Fee Key NFT may support infrastructure and non-custodial ecosystem/user gas sponsorship.",
+          tok_r2_c: "Reward Pool (Ecosystem)",
+          tok_r2_d: "Tapering release over 48 months based on usage and contribution. From Month 49+, protocol/widget fees recycle into rewards.",
+          tok_r3_c: "Foundation Reserve",
+          tok_r3_d: "6-month full cliff (zero release), followed by equal monthly vesting over 30 months (Months 7-36, approx. 6.67B APOPP/month).",
+          tok_rt_c: "Total",
+          tok_rt_d: "Fixed supply cap enforced (Mint authority: (not set)).",
+          tok_note: "* Core LP principal is permanently non-withdrawable under Burn & Earn. Detailed tapering rates for the 48-month reward schedule, widget fee ratios, and Foundation on-chain vesting links will be published on /notice/ as each milestone completes.",
+          chain_title: "On-Chain Verification",
+          chain_sub: "Verified Solana Mainnet metadata, live authority status, and Raydium Burn & Earn LP policy (updated 2026-12-23).",
+          ch_th_item: "Parameter",
+          ch_th_val: "Registered Value / Status",
+          ch_mint: "Mint Address (CA)",
+          ch_prog: "Token Program",
+          ch_pda: "Metadata PDA",
+          ch_auth: "Issuer / Update Authority",
+          ch_tx: "Metadata Registration Tx",
+          ch_std: "Standard",
+          ch_supply: "Supply / Decimals",
+          ch_mint_auth: "Mint Authority",
+          ch_mint_auth_v: "Permanently revoked (confirmed via spl-token display on 2026-12-20)",
+          ch_freeze: "Freeze Authority",
+          ch_freeze_v: "Disabled (confirmed via spl-token display on 2026-12-20)",
+          ch_tax: "Token Transfer Tax",
+          ch_tax_v: "Standard SPL token with no transfer fee extension (Token Extensions: FALSE)",
+          ch_lp_policy: "LP Lock Mechanism",
+          ch_lp_policy_v: "Raydium Standard AMM (CPMM) + Burn & Earn permanent lock (50,000 LP locked; principal non-withdrawable)",
+          ch_lp_fee: "LP Swap Fee Policy",
+          ch_lp_fee_v: "Raydium CPMM 0.25% tier (0.21% LP / 0.03% protocol / 0.01% fund). Claimable LP fees (0.21%) support infrastructure, security, and non-custodial ecosystem/user gas sponsorship; harvested once ~0.2-0.5 SOL accumulates and logged on /notice/.",
+          ch_mut: "Metadata Mutability (isMutable)",
+          ch_mut_v: "1 (Mutable) | Lock review planned after permanent storage (Arweave/IPFS) verification",
+          ch_logo: "Logo Asset",
+          ch_logo_v: "512x512 PNG (408 KB) | Verified on Solana Explorer; free profile submissions queued on GeckoTerminal & Solscan",
+          ch_contact: "Official Contact Email",
+          ch_links: "Verification Links",
+          ch_notice_link: "Full Verification Notice",
+          rm_title: "Roadmap",
+          rm_sub: "Phased execution plan. Timelines may adjust based on development progress and regulatory review.",
+          rm1_s: "Phase 1 · In Progress",
+          rm1_t: "Core Foundation & Transparency",
+          rm1_p: "Completed: Mainnet SPL launch (1T fixed, 0% tax), Mint/Freeze revocation, on-chain metadata and logo sync, Raydium CPMM launch with Burn & Earn permanent lock (50,000 LP), bilingual notice archive, beginner swap guides, and Google Search Console verification. Next: free GeckoTerminal & Solscan profile updates and Foundation 20% on-chain vesting lock (Streamflow PDA).",
+          rm2_s: "Phase 2 · Preview Live",
+          rm2_t: "Security & Creator Tooling",
+          rm2_p: "Live preview: Non-custodial Solana Pay QR & HTML blog tipping button generator on apoppay.org. Upcoming: hardware wallet / Squads multisig review for critical wallets, permanent storage check before metadata lock review, and Solana Blinks-compatible action links.",
+          rm3_s: "Phase 3 · Planned",
+          rm3_t: "Utility Pilots & Reward Automation",
+          rm3_p: "Small-scale reward and point-loop pilots across owned channels, usage- and contribution-based reward accounting, transparent on-chain tracking for the 48-month tapering release, and anti-abuse filtering standards.",
+          rm4_s: "Phase 4 · Planned",
+          rm4_t: "Long-Term Circulation",
+          rm4_p: "Recycling trading and widget fees back into the reward pool from Month 49 onward, broader third-party creator integrations, and final metadata immutability (isMutable) governance review.",
+          sup_title: "Voluntary Project Support",
+          sup_sub: "Optional community sponsorship for open non-custodial creator tooling, infrastructure, and global outreach.",
+          sup_purpose_t: "Purpose of Support",
+          sup_purpose_p: "Voluntary contributions help build and maintain easy, safe non-custodial tipping tools for creators and aspiring creators worldwide, and support global awareness of the APopPay ($APOPP) protocol.",
+          sup_use_t: "Transparent Allocation & Reporting",
+          sup_use_p: "Funds are held in a segregated support wallet (separate from LP, reward, and foundation allocations) and used strictly for infrastructure, security, development, specialist services, and promotion. Major expenditures are logged on the Notice board.",
+          sup_wallet_label: "Dedicated Support Wallet (Solana Network Only · SOL / USDT / USDC)",
+          sup_wallet_warn: "Send SOL, USDT, or USDC on the Solana (SPL) network only. Do not send via ERC-20, TRC-20, BEP-20, or other networks.",
+          sup_solscan: "Verify on Solscan",
+          sup_copy: "Copy Address",
+          sup_open_wallet: "Open Phantom App",
+          sup_notice_btn: "Transparency Notice",
+          sup_qr_caption: "Scan for SOL · USDT · USDC (Solana Only)",
+          sup_notice_t: "Non-Investment Notice:",
+          sup_notice_b: " Support is purely voluntary and does not constitute an investment, token purchase, or deposit. No tokens, financial returns, or refund obligations are promised or provided in exchange for sponsorship.",
+          disc_title: "Disclaimer: ",
+          disc_body: "Information on this site is provided strictly for technical and informational purposes and does not constitute investment, legal, or tax advice, nor an offer or solicitation to buy or sell any asset. APopPay ($APOPP) is a non-custodial utility protocol, not electronic money or a prepaid payment instrument, and does not promise fiat/KRW conversion, principal protection, buybacks, or financial returns. Digital assets carry substantial market, liquidity, technical, and regulatory risks; users are responsible for securing their own wallets and verifying transaction details before signing.",
+          footer_contact_label: "Official Contact:",
+          footer_note: "© 2026 APopPay Protocol ($APOPP). Non-custodial Solana utility protocol.",
+          copy_default: "Copy CA",
+          copy_done: "Copied!"
+        },
+        ko: {
+          nav_overview: "개요",
+          nav_tipping: "후원 위젯",
+          nav_tokenomics: "토크노믹스",
+          nav_onchain: "온체인 검증",
+          nav_roadmap: "로드맵",
+          nav_whitepaper: "백서",
+          nav_notice: "공지",
+          nav_support: "후원",
+          nav_support_short: "후원",
+          hero_badge: "솔라나 메인넷 · 비수탁형 프로토콜",
+          hero_badge_auth: "추가 발행·동결: (not set) · 전송세 0%",
+          hero_badge_lp: "Raydium 거래 개시 · 50,000 LP 영구 잠금",
+          hero_title: "블로그·SNS를 위한 초소액 마이크로 결제 프로토콜",
+          hero_desc: "APopPay($APOPP)는 AI 설계 기반의 솔라나 비수탁형 마이크로 페이먼트 프로토콜로, 블로그와 소셜 네트워크에서 빠르고 간편한 지갑 간(P2P) 소액 후원을 지향합니다.",
+          ca_label: "공식 솔라나 토큰 주소 (CA)",
+          cta_raydium: "Raydium 바로 스왑",
+          cta_guide: "초보자 스왑 가이드",
+          cta_wp: "백서 v1.2.1 읽기",
+          cta_tip: "비수탁 후원 위젯",
+          cta_support: "프로젝트 후원",
+          cta_solscan: "Solscan에서 보기",
+          cta_x: "공식 X (@apoppayorg)",
+          stat_supply_label: "고정 총 발행량 (APOPP)",
+          stat_auth_val: "폐기 완료",
+          stat_auth_label: "추가 발행·동결 권한",
+          stat_lp_label: "Burn & Earn 영구 잠금",
+          stat_std_label: "표준 SPL · 소수점 6자리",
+          swap_tip_t: "Raydium 스왑 핵심 안내:",
+          swap_tip_b: " 모바일에서는 팬텀(Phantom) 앱 하단 내장 브라우저에서 raydium.io/swap에 접속하고, 수수료용 0.01 SOL 이상을 남긴 뒤 공식 CA(2iJd6...ZUGWd)를 확인하세요. 미상장 거래소 입금 주소로 $APOPP를 직접 보내지 마세요.",
+          swap_tip_link: "단계별 스왑 가이드 보기 ->",
+          notice_title: "공식 채널 및 사칭 주의 안내:",
+          notice_body: " 공식 웹사이트는 apoppay.org, 공식 X는 @apoppayorg, 공식 문의 이메일은 apoppay7@gmail.com 입니다. 운영진은 먼저 DM을 보내지 않으며 복구 구문이나 비밀키를 요구하지 않습니다. 유사 도메인(apoppay.com 등)에 주의하세요.",
+          about_title: "APopPay의 핵심 구조",
+          about_sub: "일상적인 온라인 팁핑의 수수료 부담과 수탁 리스크를 줄이도록 설계되었습니다.",
+          card1_t: "비수탁형 P2P 직접 정산",
+          card1_p: "후원금은 후원자 지갑에서 창작자 지갑으로 직접 전송됩니다. APopPay는 전자화폐나 선불충전 서비스가 아니며, 이용자 자금·비밀키·복구 구문을 보관하거나 요구하지 않습니다.",
+          card2_t: "블로그·SNS 빠른 팁핑",
+          card2_p: "Solana Pay QR, Blinks 호환 링크, 경량 HTML 버튼을 통해 약 0.2초대 수준의 체감 즉각 반응 경험을 지향합니다(실제 온체인 확정 시간은 네트워크 상황에 따라 달라집니다).",
+          card3_t: "고정 발행량 및 LP 영구 잠금",
+          card3_p: "일반 SPL 표준(Token Extensions: FALSE), 소수점 6자리, 전송세 0%, Mint·Freeze 권한 폐기((not set))에 더해 Raydium Burn & Earn으로 50,000 LP 원금을 영구 잠금 완료했습니다.",
+          tip_title: "비수탁형 크리에이터 후원 위젯 생성기 (Solana Pay)",
+          tip_sub: "본인의 솔라나 지갑 주소를 입력하면 $APOPP를 지갑으로 직접 받을 수 있는 Solana Pay QR과 블로그용 후원 버튼 코드를 즉시 만들어 줍니다.",
+          tip_guard_t: "비수탁 P2P 안내:",
+          tip_guard_b: " 본 도구는 브라우저에서 Solana Pay 송금 링크와 QR만 생성합니다. APopPay는 전자화폐·원화 충전·잔액 보관을 제공하지 않으며, 모든 전송은 솔라나 온체인 지갑 간(P2P)으로 직접 이루어집니다.",
+          tip_lbl_addr: "크리에이터 솔라나 지갑 주소 (수신 주소)",
+          tip_hint_addr: "후원을 받을 본인의 솔라나 공개 주소(예: Phantom)를 입력하세요. 비밀키나 복구 구문은 절대 입력하지 마세요.",
+          tip_lbl_amt: "후원 수량 ($APOPP)",
+          tip_lbl_name: "크리에이터 / 블로그명 (선택)",
+          tip_lbl_msg: "메시지 (선택)",
+          tip_qr_empty: "유효한 솔라나 지갑 주소를 입력하면 Solana Pay QR 코드가 생성됩니다.",
+          tip_btn_uri: "Solana Pay 링크 복사",
+          tip_btn_open: "지갑 앱에서 열기",
+          tip_embed_t: "블로그 · 티스토리 HTML 후원 버튼 코드",
+          tip_btn_embed: "HTML 코드 복사",
+          tip_ph_addr: "솔라나 공개 지갑 주소 입력 (예: Phantom)",
+          tip_ph_name: "예: 내 블로그",
+          tip_ph_msg: "예: 좋은 글 감사합니다!",
+          tip_ph_embed: "유효한 솔라나 지갑 주소를 입력하면 블로그에 바로 붙여 넣을 HTML 버튼 코드가 생성됩니다.",
+          tip_err_addr: "올바른 솔라나 공개 주소(Base58 32~44자)를 입력해 주세요.",
+          tip_err_amt: "후원 수량은 0보다 큰 숫자로 입력해 주세요.",
+          tip_btn_label_embed: "$APOPP {amt}개 후원하기 (Solana Pay)",
+          leg_lp: "50% 유동성 풀 (Burn & Earn 영구 잠금)",
+          leg_rw: "30% 리워드 풀 (48개월 점감)",
+          leg_fd: "20% 재단 예비비 (6개월 Cliff + 30개월)",
+          tok_title: "토크노믹스",
+          tok_sub: "고정 총 발행량: 1,000,000,000,000 APOPP. 2026-12-20 기준 Mint authority 영구 폐기 완료(not set).",
+          tok_th_cat: "구분",
+          tok_th_share: "비중",
+          tok_th_amt: "배정 수량 (APOPP)",
+          tok_th_desc: "잠금 및 해제 계획",
+          tok_r1_c: "유동성 풀 (LP)",
+          tok_r1_d: "Raydium Standard AMM(CPMM) APOPP-SOL 풀에 Burn & Earn으로 초기 LP 영구 잠금 완료(50,000 LP, 원금 회수 불가). Fee Key NFT로 정산되는 LP 거래 수수료(0.21%)만 인프라 유지 및 비수탁 생태계·유저 가스비 보조 재원으로 활용합니다.",
+          tok_r2_c: "리워드 풀 (생태계)",
+          tok_r2_d: "실사용·기여 기반으로 48개월간 점감 방출하며, 49개월 차부터는 거래·위젯 수수료를 리워드 풀에 재투입하는 순환 구조를 지향합니다.",
+          tok_r3_c: "재단 예비비 (운영)",
+          tok_r3_d: "6개월간 완전 잠금(Cliff, 해제량 0) 이후 7~36개월 차(30개월간) 매달 균등 해제됩니다(월 약 66.67억 APOPP).",
+          tok_rt_c: "합계",
+          tok_rt_d: "발행량 상한 고정 완료 (Mint authority: (not set)).",
+          tok_note: "* Burn & Earn 구조상 LP 원금은 영구 회수 불가합니다. 리워드 풀 48개월 세부 감쇄율, 위젯 수수료율, 재단 20% 온체인 잠금 링크는 각 단계 완료 시 /notice/에 공개합니다.",
+          chain_title: "온체인 검증 정보",
+          chain_sub: "솔라나 메인넷 실제 메타데이터, 권한 상태 및 Raydium Burn & Earn LP 운영 원칙 (2026-12-23 동기화)",
+          ch_th_item: "항목",
+          ch_th_val: "등록 값 및 현재 상태",
+          ch_mint: "Mint 주소 (CA)",
+          ch_prog: "토큰 프로그램",
+          ch_pda: "Metadata PDA",
+          ch_auth: "발행 / Update Authority",
+          ch_tx: "메타데이터 등록 Tx",
+          ch_std: "토큰 표준",
+          ch_supply: "발행량 / 소수점",
+          ch_mint_auth: "Mint Authority (추가 발행)",
+          ch_mint_auth_v: "영구 폐기 완료 (2026-12-20 spl-token display 확인)",
+          ch_freeze: "Freeze Authority (계정 동결)",
+          ch_freeze_v: "미설정 (2026-12-20 spl-token display 확인)",
+          ch_tax: "토큰 전송세 (Transfer Tax)",
+          ch_tax_v: "전송세 확장 기능 없는 기본 SPL 표준 (Token Extensions: FALSE)",
+          ch_lp_policy: "LP 잠금 방식",
+          ch_lp_policy_v: "Raydium Standard AMM(CPMM) + Burn & Earn 영구 잠금 완료 (50,000 LP 잠금 · 원금 회수 불가)",
+          ch_lp_fee: "LP 거래 수수료 원칙",
+          ch_lp_fee_v: "Raydium CPMM 기본 0.25% 중 LP 몫 0.21%(프로토콜 0.03% · 펀드 0.01%). 정산 수익은 인프라·보안 및 비수탁 생태계·유저 가스비 보조에 활용하며, 약 0.2~0.5 SOL 누적 시 수확 후 /notice/에 내역을 기록합니다.",
+          ch_mut: "메타데이터 수정 가능 여부 (isMutable)",
+          ch_mut_v: "1 (수정 가능) | 영구 스토리지(Arweave/IPFS) 확인 후 고정 전환 검토 예정",
+          ch_logo: "로고 자산",
+          ch_logo_v: "512x512 PNG (408 KB) | Solana Explorer 정상 표시 확인 · GeckoTerminal 및 Solscan 무료 프로필 등록 진행",
+          ch_contact: "공식 문의 이메일",
+          ch_links: "검증 링크",
+          ch_notice_link: "상세 검증 공지 보기",
+          rm_title: "로드맵",
+          rm_sub: "단계별 추진 계획이며 개발 진척도 및 법규 검토 결과에 따라 조정될 수 있습니다.",
+          rm1_s: "1단계 · 진행 중",
+          rm1_t: "기초 구축 및 투명성 확보",
+          rm1_p: "완료: 메인넷 SPL 발행(1조 고정 · 전송세 0%), Mint·Freeze 폐기, 메타데이터 및 로고 동기화, Raydium CPMM 개설 및 Burn & Earn 영구 잠금(50,000 LP), 한영 공지 아카이브 및 초보자 스왑 가이드 구축, Google Search Console 인증. 다음: GeckoTerminal·Solscan 무료 프로필 등록 및 재단 20% 온체인 베스팅 잠금(Streamflow PDA).",
+          rm2_s: "2단계 · 프리뷰 공개",
+          rm2_t: "자산 보안 및 크리에이터 도구",
+          rm2_p: "프리뷰 공개: apoppay.org 내 비수탁 Solana Pay QR 및 블로그 HTML 후원 버튼 생성기. 예정: 핵심 지갑 하드웨어 월렛·Squads 멀티시그 보안 검토, 메타데이터 영구 저장 확인 후 고정 검토, Blinks 호환 액션 링크 정비.",
+          rm3_s: "3단계 · 예정",
+          rm3_t: "실사용 파일럿 및 리워드 자동화",
+          rm3_p: "자체 운영 채널 소규모 리워드·포인트 순환 파일럿 연동, 실사용·기여 지표 기반 보상 정산 자동화, 48개월 점감 방출 온체인 추적 및 어뷰징 필터링 기준 정립.",
+          rm4_s: "4단계 · 예정",
+          rm4_t: "장기 순환 구조",
+          rm4_p: "49개월 차 이후 거래·위젯 수수료의 리워드 풀 재투입 가동, 외부 크리에이터 플랫폼 연동 확대, isMutable 최종 잠금 여부 검토.",
+          sup_title: "프로젝트 자발적 후원",
+          sup_sub: "창작자와 크리에이터 지망생을 위한 비수탁형 도구 개발·인프라 유지·글로벌 홍보를 지원하는 선택적 후원입니다.",
+          sup_purpose_t: "후원 목적",
+          sup_purpose_p: "본 후원은 창작자와 크리에이터 지망생들이 누구나 쉽고 안전하게 소액 후원을 주고받을 수 있도록 에이팝페이($APOPP)의 비수탁형 도구를 고도화하고 전 세계에 알리기 위한 자발적 응원입니다.",
+          sup_use_t: "사용처 및 투명성 원칙",
+          sup_use_p: "후원금은 기존 LP·리워드·재단 물량과 분리된 전용 지갑으로 관리되며, 인프라·보안 유지, 개발·전문 용역, 홍보 및 프로젝트 운영에 집행됩니다. 주요 집행 내역은 공지 게시판(/notice/)에 투명하게 공개합니다.",
+          sup_wallet_label: "후원 전용 솔라나 지갑 주소 (Solana 네트워크 전용 · SOL / USDT / USDC)",
+          sup_wallet_warn: "Solana(SPL) 네트워크의 SOL, USDT, USDC만 전송해 주세요. ERC-20, TRC-20, BEP-20 등 타 체인 전송 시 복구가 어려울 수 있습니다.",
+          sup_solscan: "Solscan 확인",
+          sup_copy: "지갑 주소 복사",
+          sup_open_wallet: "팬텀 지갑 앱 열기",
+          sup_notice_btn: "후원 투명성 공지",
+          sup_qr_caption: "SOL · USDT · USDC 공용 (Solana 전용)",
+          sup_notice_t: "비투자·대가 없음 안내:",
+          sup_notice_b: " 본 후원은 순수 자발적 후원으로 투자·토큰 구매·예치금이 아니며, 후원 시 별도의 토큰 지급·수익 보장·반환 의무는 발생하지 않습니다.",
+          disc_title: "면책 고지: ",
+          disc_body: "본 사이트의 정보는 기술 및 프로젝트 설명을 위한 참고 자료이며 투자·법률·세무 자문이나 매수·매도 권유가 아닙니다. APopPay($APOPP)는 비수탁형 유틸리티 프로토콜로 법률상 전자화폐·선불전자지급수단이 아니며, 원화 등 법정화폐 환전 보장, 원금 보전, 바이백, 확정 수익을 제공하지 않습니다. 디지털 자산은 높은 변동성과 기술·규제 위험을 수반하며, 지갑 보안 및 서명 전 내용 확인 책임은 이용자 본인에게 있습니다.",
+          footer_contact_label: "공식 문의 이메일:",
+          footer_note: "© 2026 APopPay Protocol ($APOPP). 비수탁형 솔라나 유틸리티 프로토콜.",
+          copy_default: "주소 복사",
+          copy_done: "복사됨!"
+        }
+      };
+
+      let currentLang = "en";
+      let currentTipUri = "";
+
+      function byId(id) { return document.getElementById(id); }
+
+      function setText(id, val) {
+        const el = byId(id);
+        if (el && val !== undefined) el.textContent = val;
+      }
+
+      function setPlaceholder(id, val) {
+        const el = byId(id);
+        if (el && val !== undefined) el.placeholder = val;
+      }
+
+      function setHref(id, val) {
+        const el = byId(id);
+        if (el && val !== undefined) el.href = val;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildQrSvg(text, label) {
+        if (typeof window.qrcode !== "function") return null;
+        try {
+          const qr = window.qrcode(0, "M");
+          qr.addData(text);
+          qr.make();
+          const count = qr.getModuleCount();
+          let rects = "";
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                rects += '<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="#0a0714"/>';
+              }
+            }
+          }
+          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + count + ' ' + count + '" shape-rendering="crispEdges" role="img" aria-label="' + escapeHtml(label) + '"><rect width="100%" height="100%" fill="#ffffff"/>' + rects + '</svg>';
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function renderQrInto(el, text, label) {
+        if (!el) return;
+        const svg = buildQrSvg(text, label);
+        if (svg) {
+          el.innerHTML = svg;
+          el.dataset.qrMode = "svg";
+          return;
+        }
+        if (el.dataset.qrMode !== "img") {
+          const fallbackUrl = "https://api.qrserver.com/v1/create-qr-code/?size=210x210&margin=6&data=" + encodeURIComponent(text);
+          el.innerHTML = '<img src="' + fallbackUrl + '" alt="' + escapeHtml(label) + '" />';
+          el.dataset.qrMode = "img";
+        }
+      }
+
+      function renderSupportQr() {
+        const box = byId("support-qr-box");
+        if (!box || box.dataset.qrMode === "svg") return;
+        renderQrInto(box, SUPPORT_WALLET, "APopPay Support Wallet QR Code");
+      }
+
+      function setLang(lang) {
+        const safeLang = lang === "ko" ? "ko" : "en";
+        const dict = translations[safeLang];
+        currentLang = safeLang;
+        document.documentElement.lang = safeLang;
+
+       const btnEn = byId("btn-en");
+        const btnKo = byId("btn-ko");
+        if (btnEn) btnEn.classList.toggle("active", safeLang === "en");
+        if (btnKo) btnKo.classList.toggle("active", safeLang === "ko");
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (key && dict[key]) el.textContent = dict[key];
+        });
+
+        setPlaceholder("tip-addr", dict.tip_ph_addr);
+        setPlaceholder("tip-label", dict.tip_ph_name);
+        setPlaceholder("tip-msg", dict.tip_ph_msg);
+        setPlaceholder("embed-code", dict.tip_ph_embed);
+
+        const wpHref = safeLang === "ko" ? "whitepaper.html?lang=ko" : "whitepaper.html?lang=en";
+        const guideHref = safeLang === "ko" ? "/notice/swap-guide-ko.html" : "/notice/swap-guide.html";
+        const verifyNoticeHref = safeLang === "ko" ? "/notice/raydium-listing.html" : "/notice/raydium-listing-en.html";
+        const supportNoticeHref = safeLang === "ko" ? "/notice/support-wallet.html" : "/notice/support-wallet-en.html";
+
+        setHref("nav-wp", wpHref);
+        setHref("cta-wp", wpHref);
+        setHref("ft-wp", wpHref);
+        setHref("cta-swap-guide", guideHref);
+        setHref("ft-swap-guide", guideHref);
+        setHref("swap-guide-inline", guideHref);
+        setHref("ch-notice-link", verifyNoticeHref);
+        setHref("sup-notice-link", supportNoticeHref);
+
+        setText("copy-btn", dict.copy_default);
+        setText("copy-sup-btn", dict.sup_copy);
+
+        try { localStorage.setItem("apopp_wp_lang", safeLang); } catch (e) {}
+        try { updateTipWidget(); } catch (e) {}
+      }
+
+      function clearPresetActive() {
+        document.querySelectorAll("#preset-row .preset-chip").forEach(function (b) {
+          b.classList.remove("active");
+        });
+      }
+
+      function updateTipWidget() {
+        const t = translations[currentLang];
+        const addrEl = byId("tip-addr");
+        const amtEl = byId("tip-amt");
+        const labelEl = byId("tip-label");
+        const msgEl = byId("tip-msg");
+        const errEl = byId("tip-err");
+        const qrBox = byId("qr-box");
+        const uriEl = byId("uri-preview");
+        const embedEl = byId("embed-code");
+        const btnUri = byId("btn-copy-uri");
+        const btnOpen = byId("btn-open-wallet");
+        const btnEmbed = byId("btn-copy-embed");
+
+        if (!addrEl || !amtEl || !qrBox || !uriEl || !embedEl) return;
+
+        const addr = addrEl.value.trim();
+        const amtRaw = amtEl.value.trim();
+        const amtNum = Number(amtRaw);
+        const label = labelEl ? labelEl.value.trim() : "";
+        const msg = msgEl ? msgEl.value.trim() : "";
+
+        if (!addr) {
+          if (errEl) errEl.textContent = "";
+          currentTipUri = "";
+          qrBox.className = "qr-box empty";
+          qrBox.dataset.qrMode = "";
+          qrBox.innerHTML = '<span>' + escapeHtml(t.tip_qr_empty) + '</span>';
+          uriEl.textContent = "solana:<recipient>?amount=" + (amtRaw || "50000") + "&spl-token=" + APOPP_MINT;
+          embedEl.value = "";
+          if (btnUri) btnUri.classList.add("btn-disabled");
+          if (btnOpen) { btnOpen.classList.add("btn-disabled"); btnOpen.href = "#"; }
+          if (btnEmbed) btnEmbed.classList.add("btn-disabled");
+          return;
+        }
+
+        if (!BASE58_RE.test(addr)) {
+          if (errEl) errEl.textContent = t.tip_err_addr;
+          currentTipUri = "";
+          qrBox.className = "qr-box empty";
+          qrBox.dataset.qrMode = "";
+          qrBox.innerHTML = '<span>' + escapeHtml(t.tip_qr_empty) + '</span>';
+          embedEl.value = "";
+          if (btnUri) btnUri.classList.add("btn-disabled");
+          if (btnOpen) { btnOpen.classList.add("btn-disabled"); btnOpen.href = "#"; }
+          if (btnEmbed) btnEmbed.classList.add("btn-disabled");
+          return;
+        }
+
+        if (!amtRaw || isNaN(amtNum) || amtNum <= 0) {
+          if (errEl) errEl.textContent = t.tip_err_amt;
+          currentTipUri = "";
+          if (btnUri) btnUri.classList.add("btn-disabled");
+          if (btnOpen) { btnOpen.classList.add("btn-disabled"); btnOpen.href = "#"; }
+          if (btnEmbed) btnEmbed.classList.add("btn-disabled");
+          return;
+        }
+
+        if (errEl) errEl.textContent = "";
+        const params = new URLSearchParams();
+        params.set("amount", amtRaw);
+        params.set("spl-token", APOPP_MINT);
+        if (label) params.set("label", label);
+        if (msg) params.set("message", msg);
+
+        const uri = "solana:" + addr + "?" + params.toString();
+        currentTipUri = uri;
+
+        qrBox.className = "qr-box";
+        qrBox.dataset.qrMode = "";
+        renderQrInto(qrBox, uri, "Solana Pay QR Code");
+        uriEl.textContent = uri;
+
+        if (btnUri) btnUri.classList.remove("btn-disabled");
+        if (btnOpen) { btnOpen.classList.remove("btn-disabled"); btnOpen.href = uri; }
+        if (btnEmbed) btnEmbed.classList.remove("btn-disabled");
+
+        const formattedAmt = amtNum.toLocaleString(currentLang === "ko" ? "ko-KR" : "en-US");
+        const btnText = t.tip_btn_label_embed.replace("{amt}", formattedAmt);
+        const snippet =
+          '<div style="margin:16px 0;text-align:center;">\n' +
+          '  <a href="' + escapeHtml(uri) + '" style="display:inline-block;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,#ff2e93,#8b5cf6);color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;font-family:sans-serif;box-shadow:0 6px 20px rgba(255,46,147,0.3);">' +
+          escapeHtml(btnText) +
+          '</a>\n' +
+          '  <div style="margin-top:6px;font-size:12px;color:#64748b;">Non-custodial Solana P2P tip &middot; Powered by <a href="https://apoppay.org" target="_blank" rel="noopener noreferrer" style="color:#0891b2;text-decoration:none;">APopPay ($APOPP)</a></div>\n' +
+          '</div>';
+        embedEl.value = snippet;
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      function copyTextValue(text, btn, labelKey) {
+        if (!btn || !text) return;
+        const done = function () {
+          btn.textContent = translations[currentLang].copy_done;
+          setTimeout(function () {
+            btn.textContent = translations[currentLang][labelKey] || "";
+          }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text, done);
+          });
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function bindEvents() {
+        const btnEn = byId("btn-en");
+        const btnKo = byId("btn-ko");
+        if (btnEn) btnEn.addEventListener("click", function () { setLang("en"); });
+        if (btnKo) btnKo.addEventListener("click", function () { setLang("ko"); });
+
+        const copyBtn = byId("copy-btn");
+        if (copyBtn) copyBtn.addEventListener("click", function () {
+          const caEl = byId("ca-text");
+          if (caEl) copyTextValue(caEl.textContent.trim(), copyBtn, "copy_default");
+        });
+
+        const copySupBtn = byId("copy-sup-btn");
+        if (copySupBtn) copySupBtn.addEventListener("click", function () {
+          const supEl = byId("support-wallet-text");
+          if (supEl) copyTextValue(supEl.textContent.trim(), copySupBtn, "sup_copy");
+        });
+
+        const btnUri = byId("btn-copy-uri");
+        if (btnUri) btnUri.addEventListener("click", function () {
+          if (currentTipUri) copyTextValue(currentTipUri, btnUri, "tip_btn_uri");
+        });
+
+        const btnEmbed = byId("btn-copy-embed");
+        if (btnEmbed) btnEmbed.addEventListener("click", function () {
+          const embedEl = byId("embed-code");
+          if (embedEl && embedEl.value) copyTextValue(embedEl.value, btnEmbed, "tip_btn_embed");
+        });
+
+        ["tip-addr", "tip-label", "tip-msg"].forEach(function (id) {
+          const el = byId(id);
+          if (el) el.addEventListener("input", updateTipWidget);
+        });
+
+        const tipAmt = byId("tip-amt");
+        if (tipAmt) tipAmt.addEventListener("input", function () {
+          clearPresetActive();
+          updateTipWidget();
+        });
+
+        document.querySelectorAll("#preset-row .preset-chip").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            const amt = chip.getAttribute("data-amt");
+            if (tipAmt && amt) tipAmt.value = amt;
+            clearPresetActive();
+            chip.classList.add("active");
+            updateTipWidget();
+          });
+        });
+      }
+
+      function initLang() {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get("lang");
+        if (q === "ko" || q === "en") { setLang(q); return; }
+        try {
+          const saved = localStorage.getItem("apopp_wp_lang");
+          if (saved === "ko" || saved === "en") { setLang(saved); return; }
+        } catch (e) {}
+        setLang("en");
+      }
+
+      window.setLang = setLang;
+      bindEvents();
+      initLang();
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderSupportQr);
+      } else {
+        renderSupportQr();
+      }
+      window.addEventListener("load", renderSupportQr);
+    })();
+  </script>
 </body>
 </html>
