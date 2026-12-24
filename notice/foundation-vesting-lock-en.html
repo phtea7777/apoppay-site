@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APopPay ($APOPP) Foundation Reserve Locked On-Chain via Streamflow | APopPay</title>
+  <meta name="description" content="APopPay ($APOPP) has locked 199.6207B APOPP (after the 0.19% Streamflow token fee) of its 20% Foundation Reserve in an immutable, non-cancelable Streamflow vesting contract." />
+  <link rel="canonical" href="https://apoppay.org/notice/foundation-vesting-lock-en.html" />
+  <link rel="alternate" hreflang="ko" href="https://apoppay.org/notice/foundation-vesting-lock.html" />
+  <link rel="alternate" hreflang="en" href="https://apoppay.org/notice/foundation-vesting-lock-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://apoppay.org/notice/foundation-vesting-lock-en.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="APopPay ($APOPP) Foundation Reserve Locked On-Chain via Streamflow" />
+  <meta property="og:description" content="199.6207B APOPP locked on-chain with a cliff to Jul 1, 2027 and 30-month equal monthly vesting. Immutable, non-cancelable, and non-transferable." />
+  <meta property="og:url" content="https://apoppay.org/notice/foundation-vesting-lock-en.html" />
+  <meta property="og:image" content="https://apoppay.org/logo.png" />
+  <link rel="icon" type="image/png" href="https://apoppay.org/logo.png" />
+  <style>
+    :root {
+      --bg: #070510;
+      --surface: #110d20;
+      --surface-2: #18132d;
+      --border: rgba(139, 92, 246, 0.28);
+      --text: #f3f1ff;
+      --muted: #b6add6;
+      --pink: #ff2e93;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, rgba(255,46,147,0.12), transparent 38%),
+                  radial-gradient(circle at top left, rgba(34,211,238,0.10), transparent 34%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 5, 16, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 920px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; color: #fff; }
+    .brand span { color: var(--pink); }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .lang-switch {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .lang-switch a { padding: 4px 10px; font-size: 0.8rem; color: var(--muted); }
+    .lang-switch a.active { background: var(--purple); color: #fff; font-weight: 700; }
+    main { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    .back-link { display: inline-block; margin-bottom: 20px; font-size: 0.9rem; color: var(--muted); }
+    .meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: rgba(255,46,147,0.16); color: #ff8bc2; border: 1px solid rgba(255,46,147,0.45);
+    }
+    .date { color: var(--muted); font-size: 0.88rem; }
+    h1 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); line-height: 1.3; margin-bottom: 20px; color: #fff; }
+    .summary {
+      background: linear-gradient(135deg, rgba(139,92,246,0.16), rgba(34,211,238,0.08));
+      border: 1px solid var(--border); border-left: 4px solid var(--pink);
+      border-radius: 12px; padding: 18px 20px; margin-bottom: 28px;
+    }
+    .summary strong { color: #fff; }
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin-bottom: 22px;
+    }
+    h2 { font-size: 1.18rem; color: var(--cyan); margin-bottom: 14px; }
+    p + p { margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.94rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(139,92,246,0.2); text-align: left; vertical-align: top; }
+    th { color: var(--muted); width: 34%; font-weight: 600; }
+    td { color: #fff; word-break: break-word; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    .ca-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      margin-top: 10px;
+    }
+    .ca-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: var(--cyan); word-break: break-all; }
+    .btn {
+      background: linear-gradient(90deg, var(--pink), var(--purple)); color: #fff;
+      border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .links-grid { display: flex; flex-direction: column; gap: 10px; }
+    .warning {
+      background: rgba(255,46,147,0.08); border: 1px solid rgba(255,46,147,0.4);
+      border-radius: 12px; padding: 18px 20px; font-size: 0.92rem; color: #f8d4e6;
+    }
+    .warning h2 { color: #ff8bc2; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tag {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.82rem;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    footer {
+      max-width: 920px; margin: 0 auto; padding: 20px; text-align: center;
+      color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(139,92,246,0.2);
+    }
+    @media (max-width: 640px) {
+      th, td { display: block; width: 100%; padding: 6px 0; }
+      th { border-bottom: none; padding-top: 12px; }
+      td { padding-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Primary Navigation">
+      <a class="brand" href="/">APop<span>Pay</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/notice/">Notice</a>
+        <a href="/#support">Support</a>
+        <div class="lang-switch" aria-label="Language Switch">
+          <a class="active" href="/notice/foundation-vesting-lock-en.html">EN</a>
+          <a href="/notice/foundation-vesting-lock.html">KR</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back-link" href="/notice/">&larr; Back to Notices</a>
+
+    <div class="meta-row">
+      <span class="badge">On-Chain Verification</span>
+      <span class="date">Published: 2026-12-24</span>
+    </div>
+
+    <h1>APopPay ($APOPP) Foundation Reserve Locked On-Chain via Streamflow</h1>
+
+    <div class="summary">
+      <strong>Summary:</strong> APopPay ($APOPP) has deposited its 20% Foundation Reserve allocation into a Streamflow vesting contract on Solana Mainnet. After the 0.19% protocol token fee (379.2793M APOPP), <strong>199.6207B APOPP</strong> is locked at 0% unlocked until July 1, 2027, followed by 30-month equal monthly linear vesting. The contract is permanently <strong>immutable, non-cancelable, and non-transferable</strong>.
+    </div>
+
+    <section>
+      <h2>On-Chain Vesting Contract Details</h2>
+      <table>
+        <tbody>
+          <tr><th>Platform / Network</th><td>Streamflow / Solana Mainnet</td></tr>
+          <tr><th>Contract ID</th><td><code>ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3</code></td></tr>
+          <tr><th>Actual Locked Amount</th><td>199,620,720,629.803373 APOPP (199.6207B APOPP, ~19.962% of total supply)</td></tr>
+          <tr><th>Streamflow Token Fee</th><td>379.2793M APOPP (0.19% of locked amount, ~0.038% of total supply)</td></tr>
+          <tr><th>Contract Creation Fee</th><td>0.21 SOL service fee + ~0.01 SOL estimated network fee</td></tr>
+          <tr><th>Current Unlock Status</th><td>Unlocked: 0% (0 APOPP)</td></tr>
+          <tr><th>Cliff / Vesting Start</th><td>Jul 1, 2027, 09:00 KST (00:00 UTC)</td></tr>
+          <tr><th>End Date / Schedule</th><td>Dec 29, 2029, 20:57 KST (11:57 UTC) / 30-month Monthly Linear</td></tr>
+          <tr><th>Estimated Monthly Unlock</th><td>~6,654,024,021 APOPP (~6.654B APOPP per month over 30 steps)</td></tr>
+          <tr><th>Recipient Wallet</th><td><code>BTDy1...5M5R6</code> (locked, cannot be changed)</td></tr>
+          <tr><th>Permissions</th><td>Cancelable: Neither / Change Recipient: Neither / Auto-claim: Disabled / Listed for sale: No</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px; color:var(--muted); font-size:0.88rem;">
+        Note: Streamflow rounds a year to 365 days, so the displayed end timestamp lands on December 29, 2029 rather than January 1, 2030.
+      </p>
+    </section>
+
+    <section>
+      <h2>Unified Tokenomics Allocation</h2>
+      <p>APopPay ($APOPP) follows a consistent token allocation structure verifiable on-chain:</p>
+      <table>
+        <tbody>
+          <tr><th>Liquidity Pool (LP)</th><td>50%</td></tr>
+          <tr><th>Rewards &amp; Ecosystem</th><td>30%</td></tr>
+          <tr><th>Foundation Reserve</th><td>20% (6-month cliff + 30-month equal vesting, including the 0.19% protocol vesting fee)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Official Contract Address (CA)</h2>
+      <p>Always verify the official Solana SPL contract address below before interacting with any token.</p>
+      <div class="ca-box">
+        <span class="ca-text" id="caAddress">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</span>
+        <button class="btn" type="button" onclick="copyCA(this)">Copy CA</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Official Verification Links</h2>
+      <div class="links-grid">
+        <a href="https://app.streamflow.finance/contract/solana/mainnet/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Verify on Streamflow &rarr;</a>
+        <a href="https://solscan.io/account/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">View Contract Account on Solscan &rarr;</a>
+        <a href="https://apoppay.org" target="_blank" rel="noopener noreferrer">Official Website (apoppay.org) &rarr;</a>
+        <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">Official X (@apoppayorg) &rarr;</a>
+        <a href="mailto:apoppay7@gmail.com">Official Support Email (apoppay7@gmail.com)</a>
+      </div>
+    </section>
+
+    <section class="warning">
+      <h2>Security Notice &amp; Disclaimer</h2>
+      <p>The APopPay team never sends direct messages first (we never DM first) and never asks for seed phrases, private keys, direct transfers, or brokerage/agency purchases.</p>
+      <p>This notice is published strictly for on-chain transparency and does not constitute financial advice or price promises. Always interact directly through your own self-custody wallet.</p>
+    </section>
+
+    <div class="tags" aria-label="Hashtags">
+      <span class="tag">#APOPP</span>
+      <span class="tag">#ApopPay</span>
+      <span class="tag">#Solana</span>
+      <span class="tag">#Streamflow</span>
+      <span class="tag">#OnChain</span>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 APopPay. All rights reserved. | <a href="https://apoppay.org">apoppay.org</a>
+  </footer>
+
+  <script>
+    function copyCA(btn) {
+      const text = document.getElementById("caAddress").textContent.trim();
+      navigator.clipboard.writeText(text).then(function () {
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = prev; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
