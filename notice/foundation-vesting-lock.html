@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APopPay($APOPP) 재단 물량 온체인 베스팅 락업 완료 안내 | APopPay</title>
+  <meta name="description" content="APopPay($APOPP) 재단 물량 20% 배분 중 199.6207B APOPP(Streamflow 수수료 0.19% 제외 실락업)에 대해 취소 및 양도 불가 조건의 온체인 베스팅 락업이 완료되었습니다." />
+  <link rel="canonical" href="https://apoppay.org/notice/foundation-vesting-lock.html" />
+  <link rel="alternate" hreflang="ko" href="https://apoppay.org/notice/foundation-vesting-lock.html" />
+  <link rel="alternate" hreflang="en" href="https://apoppay.org/notice/foundation-vesting-lock-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://apoppay.org/notice/foundation-vesting-lock-en.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="APopPay($APOPP) 재단 물량 온체인 베스팅 락업 완료 안내" />
+  <meta property="og:description" content="199.6207B APOPP 온체인 락업(2027-07-01까지 완전 잠금 후 30개월 월간 균등 해제, 취소/양도 불가) 공개 검증 정보." />
+  <meta property="og:url" content="https://apoppay.org/notice/foundation-vesting-lock.html" />
+  <meta property="og:image" content="https://apoppay.org/logo.png" />
+  <link rel="icon" type="image/png" href="https://apoppay.org/logo.png" />
+  <style>
+    :root {
+      --bg: #070510;
+      --surface: #110d20;
+      --surface-2: #18132d;
+      --border: rgba(139, 92, 246, 0.28);
+      --text: #f3f1ff;
+      --muted: #b6add6;
+      --pink: #ff2e93;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, rgba(255,46,147,0.12), transparent 38%),
+                  radial-gradient(circle at top left, rgba(34,211,238,0.10), transparent 34%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", Roboto, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 5, 16, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 920px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; color: #fff; }
+    .brand span { color: var(--pink); }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .lang-switch {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .lang-switch a { padding: 4px 10px; font-size: 0.8rem; color: var(--muted); }
+    .lang-switch a.active { background: var(--purple); color: #fff; font-weight: 700; }
+    main { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    .back-link { display: inline-block; margin-bottom: 20px; font-size: 0.9rem; color: var(--muted); }
+    .meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: rgba(255,46,147,0.16); color: #ff8bc2; border: 1px solid rgba(255,46,147,0.45);
+    }
+    .date { color: var(--muted); font-size: 0.88rem; }
+    h1 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); line-height: 1.3; margin-bottom: 20px; color: #fff; }
+    .summary {
+      background: linear-gradient(135deg, rgba(139,92,246,0.16), rgba(34,211,238,0.08));
+      border: 1px solid var(--border); border-left: 4px solid var(--pink);
+      border-radius: 12px; padding: 18px 20px; margin-bottom: 28px;
+    }
+    .summary strong { color: #fff; }
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin-bottom: 22px;
+    }
+    h2 { font-size: 1.18rem; color: var(--cyan); margin-bottom: 14px; }
+    p + p { margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.94rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(139,92,246,0.2); text-align: left; vertical-align: top; }
+    th { color: var(--muted); width: 34%; font-weight: 600; }
+    td { color: #fff; word-break: break-word; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    .ca-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      margin-top: 10px;
+    }
+    .ca-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: var(--cyan); word-break: break-all; }
+    .btn {
+      background: linear-gradient(90deg, var(--pink), var(--purple)); color: #fff;
+      border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .links-grid { display: flex; flex-direction: column; gap: 10px; }
+    .warning {
+      background: rgba(255,46,147,0.08); border: 1px solid rgba(255,46,147,0.4);
+      border-radius: 12px; padding: 18px 20px; font-size: 0.92rem; color: #f8d4e6;
+    }
+    .warning h2 { color: #ff8bc2; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tag {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.82rem;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    footer {
+      max-width: 920px; margin: 0 auto; padding: 20px; text-align: center;
+      color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(139,92,246,0.2);
+    }
+    @media (max-width: 640px) {
+      th, td { display: block; width: 100%; padding: 6px 0; }
+      th { border-bottom: none; padding-top: 12px; }
+      td { padding-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Primary Navigation">
+      <a class="brand" href="/">APop<span>Pay</span></a>
+      <div class="nav-links">
+        <a href="/">홈</a>
+        <a href="/notice/">공지사항</a>
+        <a href="/#support">문의</a>
+        <div class="lang-switch" aria-label="Language Switch">
+          <a href="/notice/foundation-vesting-lock-en.html">EN</a>
+          <a class="active" href="/notice/foundation-vesting-lock.html">KR</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back-link" href="/notice/">&larr; 공지 목록으로 돌아가기</a>
+
+    <div class="meta-row">
+      <span class="badge">온체인 검증</span>
+      <span class="date">게시일: 2026-12-24</span>
+    </div>
+
+    <h1>APopPay($APOPP) 재단 물량 온체인 베스팅 락업 완료 안내</h1>
+
+    <div class="summary">
+      <strong>핵심 요약:</strong> APopPay($APOPP)의 재단 배분 물량(총발행량의 20%)을 Streamflow 온체인 베스팅 컨트랙트에 예치 완료했습니다. 프로토콜 수수료(0.19%, 379.2793M APOPP)를 제외한 실락업 수량 <strong>199.6207B APOPP</strong>가 2027년 7월 1일까지 완전 잠금(현재 해제율 0%)되며, 이후 30개월간 월간 균등 해제됩니다. 본 계약은 <strong>취소 불가, 수령인 변경 불가, 양도 불가</strong> 조건으로 영구 고정되었습니다.
+    </div>
+
+    <section>
+      <h2>온체인 베스팅 계약 상세 정보</h2>
+      <table>
+        <tbody>
+          <tr><th>플랫폼 / 네트워크</th><td>Streamflow / Solana Mainnet</td></tr>
+          <tr><th>컨트랙트 ID</th><td><code>ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3</code></td></tr>
+          <tr><th>실락업 수량</th><td>199,620,720,629.803373 APOPP (199.6207B APOPP, 총발행량 대비 약 19.962%)</td></tr>
+          <tr><th>Streamflow 토큰 수수료</th><td>379.2793M APOPP (실락업 수량의 0.19%, 총발행량 대비 약 0.038%)</td></tr>
+          <tr><th>예상 계약 생성 비용</th><td>계약 생성 수수료 0.21 SOL + 추정 네트워크 수수료 약 0.01 SOL</td></tr>
+          <tr><th>현재 해제 상태</th><td>Unlocked: 0% (0 APOPP)</td></tr>
+          <tr><th>완전 잠금(Cliff) 기준</th><td>2027-07-01 09:00 KST (2027-07-01 00:00 UTC) 시작</td></tr>
+          <tr><th>종료 시점 및 주기</th><td>2029-12-29 20:57 KST (2029-12-29 11:57 UTC) / 30개월 월간(Monthly) 균등 해제</td></tr>
+          <tr><th>예상 월간 해제량</th><td>약 6,654,024,021 APOPP (약 66.54억 개, 30회 분할)</td></tr>
+          <tr><th>수령 지갑</th><td><code>BTDy1...5M5R6</code> (변경 불가)</td></tr>
+          <tr><th>보안 권한 설정</th><td>취소 가능: Neither(불가) / 수령인 변경: Neither(불가) / 자동 출금(Auto-claim): Disabled / 2차 판매 등록: No</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px; color:var(--muted); font-size:0.88rem;">
+        ※ Streamflow는 1년을 365일로 반올림 계산하므로 최종 종료일이 달력상 2030년 1월 1일보다 약 2~3일 앞선 2029년 12월 29일로 표기됩니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>통일 토크노믹스 배분 기준</h2>
+      <p>APopPay($APOPP)는 투명한 온체인 배분 원칙에 따라 전체 물량을 아래와 같이 운영합니다.</p>
+      <table>
+        <tbody>
+          <tr><th>유동성 공급 (LP)</th><td>50%</td></tr>
+          <tr><th>리워드 및 생태계 (Rewards)</th><td>30%</td></tr>
+          <tr><th>재단 배분 (Foundation)</th><td>20% (6개월 Cliff + 30개월 균등 해제 적용, 본 락업 및 프로토콜 수수료 0.19% 포함)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>공식 컨트랙트 주소 (CA)</h2>
+      <p>사칭 토큰을 방지하기 위해 반드시 아래 공식 CA 주소로 직접 확인하시기 바랍니다.</p>
+      <div class="ca-box">
+        <span class="ca-text" id="caAddress">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</span>
+        <button class="btn" type="button" onclick="copyCA(this)">CA 복사</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>공식 검증 및 바로가기</h2>
+      <div class="links-grid">
+        <a href="https://app.streamflow.finance/contract/solana/mainnet/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Streamflow 온체인 베스팅 검증 페이지 &rarr;</a>
+        <a href="https://solscan.io/account/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Solscan 컨트랙트 계정 조회 &rarr;</a>
+        <a href="https://apoppay.org" target="_blank" rel="noopener noreferrer">APopPay 공식 웹사이트 (apoppay.org) &rarr;</a>
+        <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">공식 X 계정 (@apoppayorg) &rarr;</a>
+        <a href="mailto:apoppay7@gmail.com">공식 문의 이메일 (apoppay7@gmail.com)</a>
+      </div>
+    </section>
+
+    <section class="warning">
+      <h2>보안 유의사항 및 안내</h2>
+      <p>APopPay 운영팀은 어떠한 경우에도 먼저 DM(다이렉트 메시지)을 보내지 않으며, 시드 구문, 개인키, 송금, 구매대행을 요청하지 않습니다.</p>
+      <p>본 공지는 온체인 상태 공개를 위한 투명성 기록이며 투자 권유나 가격 수익을 보장하는 내용이 아닙니다. 모든 블록체인 이용은 이용자 본인의 지갑과 판단으로 진행하시기 바랍니다.</p>
+    </section>
+
+    <div class="tags" aria-label="Hashtags">
+      <span class="tag">#APOPP</span>
+      <span class="tag">#에이팝페이</span>
+      <span class="tag">#Solana</span>
+      <span class="tag">#Streamflow</span>
+      <span class="tag">#온체인검증</span>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 APopPay. All rights reserved. | <a href="https://apoppay.org">apoppay.org</a>
+  </footer>
+
+  <script>
+    function copyCA(btn) {
+      const text = document.getElementById("caAddress").textContent.trim();
+      navigator.clipboard.writeText(text).then(function () {
+        const prev = btn.textContent;
+        btn.textContent = "복사 완료";
+        setTimeout(function () { btn.textContent = prev; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
