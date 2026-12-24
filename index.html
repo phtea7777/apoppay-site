@@ -770,10 +770,16 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #c7c7da;
     }
-    .status.active {
+   .status.active {
       background: rgba(255, 46, 147, 0.18);
       border-color: rgba(255, 46, 147, 0.45);
       color: #ff99ca;
+    }
+
+    .status.done {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
     }
 
     /* Disclaimer */
@@ -1204,12 +1210,12 @@
       </div>
       <div class="grid-2">
         <div class="card">
-          <span class="status active" data-i18n="rm1_s">Phase 1 · In Progress</span>
+          <span class="status done" data-i18n="rm1_s">Phase 1 · Completed</span>
           <h3 data-i18n="rm1_t">Core Foundation &amp; Transparency</h3>
-          <p data-i18n="rm1_p">Completed: Mainnet SPL launch (1T fixed, 0% tax), Mint/Freeze revocation, on-chain metadata and logo sync, Raydium CPMM launch with Burn &amp; Earn permanent lock (50,000 LP), bilingual notice archive, beginner swap guides, and Google Search Console verification. Next: free GeckoTerminal &amp; Solscan profile updates and Foundation 20% on-chain vesting lock (Streamflow PDA).</p>
+          <p data-i18n="rm1_p">Completed: Mainnet SPL launch (1T fixed, 0% tax), Mint/Freeze revocation, on-chain metadata and logo sync, Raydium CPMM launch with Burn &amp; Earn permanent lock (50,000 LP), Foundation 20% on-chain vesting lock (Streamflow, immutable), bilingual notice archive, beginner swap guides, and Google Search Console verification.</p>
         </div>
         <div class="card">
-          <span class="status" data-i18n="rm2_s">Phase 2 · Preview Live</span>
+          <span class="status active" data-i18n="rm2_s">Phase 2 · In Progress</span>
           <h3 data-i18n="rm2_t">Security &amp; Creator Tooling</h3>
           <p data-i18n="rm2_p">Live preview: Non-custodial Solana Pay QR &amp; HTML blog tipping button generator on apoppay.org. Upcoming: hardware wallet / Squads multisig review for critical wallets, permanent storage check before metadata lock review, and Solana Blinks-compatible action links.</p>
         </div>
@@ -1417,10 +1423,10 @@
           ch_notice_link: "Full Verification Notice",
           rm_title: "Roadmap",
           rm_sub: "Phased execution plan. Timelines may adjust based on development progress and regulatory review.",
-          rm1_s: "Phase 1 · In Progress",
+          rm1_s: "Phase 1 · Completed",
           rm1_t: "Core Foundation & Transparency",
-          rm1_p: "Completed: Mainnet SPL launch (1T fixed, 0% tax), Mint/Freeze revocation, on-chain metadata and logo sync, Raydium CPMM launch with Burn & Earn permanent lock (50,000 LP), bilingual notice archive, beginner swap guides, and Google Search Console verification. Next: free GeckoTerminal & Solscan profile updates and Foundation 20% on-chain vesting lock (Streamflow PDA).",
-          rm2_s: "Phase 2 · Preview Live",
+          rm1_p: "Completed: Mainnet SPL launch (1T fixed, 0% tax), Mint/Freeze revocation, on-chain metadata and logo sync, Raydium CPMM launch with Burn & Earn permanent lock (50,000 LP), Foundation 20% on-chain vesting lock (Streamflow, immutable), bilingual notice archive, beginner swap guides, and Google Search Console verification.",
+          rm2_s: "Phase 2 · In Progress",
           rm2_t: "Security & Creator Tooling",
           rm2_p: "Live preview: Non-custodial Solana Pay QR & HTML blog tipping button generator on apoppay.org. Upcoming: hardware wallet / Squads multisig review for critical wallets, permanent storage check before metadata lock review, and Solana Blinks-compatible action links.",
           rm3_s: "Phase 3 · Planned",
@@ -1563,10 +1569,10 @@
           ch_notice_link: "상세 검증 공지 보기",
           rm_title: "로드맵",
           rm_sub: "단계별 추진 계획이며 개발 진척도 및 법규 검토 결과에 따라 조정될 수 있습니다.",
-          rm1_s: "1단계 · 진행 중",
+          rm1_s: "1단계 · 완료",
           rm1_t: "기초 구축 및 투명성 확보",
-          rm1_p: "완료: 메인넷 SPL 발행(1조 고정 · 전송세 0%), Mint·Freeze 폐기, 메타데이터 및 로고 동기화, Raydium CPMM 개설 및 Burn & Earn 영구 잠금(50,000 LP), 한영 공지 아카이브 및 초보자 스왑 가이드 구축, Google Search Console 인증. 다음: GeckoTerminal·Solscan 무료 프로필 등록 및 재단 20% 온체인 베스팅 잠금(Streamflow PDA).",
-          rm2_s: "2단계 · 프리뷰 공개",
+          rm1_p: "완료: 메인넷 SPL 발행(1조 개 고정, 전송세 0%), Mint/Freeze 권한 해제, 온체인 메타데이터·로고 동기화, Raydium CPMM 상장 및 Burn & Earn 영구 잠금(50,000 LP), 재단 물량 20% 온체인 베스팅 락업(Streamflow, 취소·양도 불가), 한영 공지 아카이브, 초보자 스왑 가이드 및 Google Search Console 인증 완료.",
+          rm2_s: "2단계 · 진행 중",
           rm2_t: "자산 보안 및 크리에이터 도구",
           rm2_p: "프리뷰 공개: apoppay.org 내 비수탁 Solana Pay QR 및 블로그 HTML 후원 버튼 생성기. 예정: 핵심 지갑 하드웨어 월렛·Squads 멀티시그 보안 검토, 메타데이터 영구 저장 확인 후 고정 검토, Blinks 호환 액션 링크 정비.",
           rm3_s: "3단계 · 예정",
