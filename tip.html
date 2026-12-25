@@ -886,6 +886,26 @@
           if (key === "tip_guide_p") el.innerHTML = dict[key];
           else el.textContent = dict[key];
         });
+
+        const ph = lang === "en"
+          ? {
+              inWallet: "e.g. 54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2",
+              inName: "e.g. APopPay Creator",
+              inAmount: "e.g. 0.05 or leave blank",
+              inMsg: "e.g. Thanks for supporting my content!",
+              vAmount: "Enter amount"
+            }
+          : {
+              inWallet: "예: 54wBW7Y2gCGRdYwd5MS4Ss4YFUejYRhzAyZHUe5DxEJ2",
+              inName: "예: APopPay Creator",
+              inAmount: "예: 0.05 또는 비워두기",
+              inMsg: "예: 유익한 콘텐츠 제작을 응원해 주세요!",
+              vAmount: "직접 입력"
+            };
+        Object.keys(ph).forEach((id) => {
+          if ($(id)) $(id).placeholder = ph[id];
+        });
+
         updateAll();
       }
 
