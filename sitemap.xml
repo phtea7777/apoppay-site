@@ -6,12 +6,16 @@
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
+    <loc>https://apoppay.org/tip.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
     <loc>https://apoppay.org/whitepaper.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://apoppay.org/notice/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
 
   <!-- Notice 1: Support Wallet (KR / EN) -->
@@ -72,5 +76,25 @@
   <url>
     <loc>https://apoppay.org/notice/foundation-vesting-lock-en.html</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+
+  <!-- Notice 7: Creator Tip Link & Widget Guide (KR / EN) -->
+  <url>
+    <loc>https://apoppay.org/notice/creator-tip-guide.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://apoppay.org/notice/creator-tip-guide-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+
+  <!-- Notice 8: Global Non-Custodial Product Checkout Preview (KR / EN) -->
+  <url>
+    <loc>https://apoppay.org/notice/global-checkout-preview.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://apoppay.org/notice/global-checkout-preview-en.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
