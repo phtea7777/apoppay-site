@@ -134,8 +134,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 15px;
-      font-size: 0.88rem;
+      gap: 14px;
+      font-size: 0.86rem;
       white-space: nowrap;
     }
     .nav-links a {
@@ -145,9 +145,14 @@
       white-space: nowrap;
     }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a.nav-highlight {
+      color: #7eeeff;
+      font-weight: 700;
+    }
+    .nav-links a.nav-highlight:hover { color: #ffffff; }
 
-    /* Mobile header quick support button */
-    .mobile-support-btn {
+    /* Mobile header quick buttons */
+    .mobile-quick-btn {
       display: none;
       align-items: center;
       justify-content: center;
@@ -162,7 +167,7 @@
       flex-shrink: 0;
       touch-action: manipulation;
     }
-    .mobile-support-btn:hover { text-decoration: none; background: rgba(34, 211, 238, 0.22); }
+    .mobile-quick-btn:hover { text-decoration: none; background: rgba(34, 211, 238, 0.22); }
 
     .lang-toggle {
       display: inline-flex;
@@ -450,6 +455,65 @@
     .card:hover { border-color: rgba(34, 211, 238, 0.28); background: var(--card-hover); }
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
     .card p { font-size: 0.92rem; color: #c7c7da; }
+
+    /* Global Product Checkout Banner */
+    .checkout-shell {
+      background:
+        linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(139, 92, 246, 0.12) 50%, rgba(255, 46, 147, 0.1)),
+        var(--card);
+      border: 1px solid var(--border-cyan);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+    .checkout-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .checkout-copy {
+      flex: 1;
+      min-width: 260px;
+    }
+    .checkout-copy h2 {
+      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+    .checkout-copy p {
+      color: #d4d4e6;
+      font-size: 0.95rem;
+    }
+    .checkout-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .checkout-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .checkout-mini {
+      background: rgba(9, 6, 20, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .checkout-mini strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #7eeeff;
+      margin-bottom: 4px;
+    }
+    .checkout-mini span {
+      display: block;
+      font-size: 0.84rem;
+      color: #c7c7da;
+    }
 
     /* Support box + QR */
     .support-shell {
@@ -770,12 +834,11 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #c7c7da;
     }
-   .status.active {
+    .status.active {
       background: rgba(255, 46, 147, 0.18);
       border-color: rgba(255, 46, 147, 0.45);
       color: #ff99ca;
     }
-
     .status.done {
       background: rgba(16, 185, 129, 0.18);
       border-color: rgba(16, 185, 129, 0.45);
@@ -814,13 +877,13 @@
     }
     .footer-contact a { font-weight: 700; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1020px) {
       .nav-links { display: none; }
-      .mobile-support-btn { display: inline-flex; }
+      .mobile-quick-btn { display: inline-flex; }
     }
     @media (max-width: 860px) {
       .stats { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .grid-2, .tip-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-2, .tip-grid, .checkout-mini-grid { grid-template-columns: 1fr; }
       .hero { padding-top: 44px; }
     }
     @media (max-width: 760px) {
@@ -834,15 +897,15 @@
     @media (max-width: 640px) {
       .hero-logo-wrap { width: 152px; height: 152px; margin-bottom: 20px; }
       .hero-logo { width: 134px; height: 134px; }
-      .tip-shell, .support-shell { padding: 20px 16px; }
+      .tip-shell, .support-shell, .checkout-shell { padding: 20px 16px; }
     }
     @media (max-width: 480px) {
       .brand-tag { display: none; }
       .brand img { width: 32px; height: 32px; }
       .brand { font-size: 0.98rem; gap: 7px; }
-      .nav-right { gap: 8px; }
+      .nav-right { gap: 6px; }
       .lang-btn { padding: 5px 10px; font-size: 0.74rem; }
-      .mobile-support-btn { padding: 5px 9px; font-size: 0.74rem; }
+      .mobile-quick-btn { padding: 5px 9px; font-size: 0.74rem; }
       .support-wallet-grid { padding: 16px 14px; }
     }
   </style>
@@ -858,6 +921,7 @@
       <div class="nav-right">
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#overview" data-i18n="nav_overview">Overview</a>
+          <a href="/pay.html?lang=en" id="nav-pay" class="nav-highlight" data-i18n="nav_checkout">Checkout</a>
           <a href="#tipping" data-i18n="nav_tipping">Tipping</a>
           <a href="#tokenomics" data-i18n="nav_tokenomics">Tokenomics</a>
           <a href="#onchain" data-i18n="nav_onchain">On-Chain</a>
@@ -866,7 +930,8 @@
           <a href="/notice/" data-i18n="nav_notice">Notice</a>
           <a href="#support" data-i18n="nav_support">Support</a>
         </nav>
-        <a href="#support" class="mobile-support-btn" id="mobile-sup-btn" data-i18n="nav_support_short">Support</a>
+        <a href="/pay.html?lang=en" class="mobile-quick-btn" id="mobile-pay-btn" data-i18n="nav_checkout">Checkout</a>
+        <a href="#support" class="mobile-quick-btn" id="mobile-sup-btn" data-i18n="nav_support_short">Support</a>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" id="btn-en" data-lang="en">EN</button>
           <button type="button" class="lang-btn" id="btn-ko" data-lang="ko">KR</button>
@@ -901,7 +966,8 @@
 
       <div class="cta-row">
         <a class="btn btn-primary" href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer" data-i18n="cta_raydium">Swap on Raydium</a>
-        <a class="btn btn-cyan" id="cta-swap-guide" href="/notice/swap-guide.html" data-i18n="cta_guide">Beginner Swap Guide</a>
+        <a class="btn btn-cyan" id="cta-pay" href="/pay.html?lang=en" data-i18n="cta_pay">Global Product Checkout</a>
+        <a class="btn btn-secondary" id="cta-swap-guide" href="/notice/swap-guide.html" data-i18n="cta_guide">Beginner Swap Guide</a>
         <a class="btn btn-secondary" id="cta-wp" href="whitepaper.html" data-i18n="cta_wp">Read Whitepaper v1.2.1</a>
         <a class="btn btn-secondary" href="/notice/" data-i18n="nav_notice">Notice</a>
         <a class="btn btn-secondary" href="#tipping" data-i18n="cta_tip">Creator Tipping Widget</a>
@@ -963,14 +1029,47 @@
       </div>
     </section>
 
-    <!-- Non-Custodial Tipping Widget & Creator Code Generator -->
+    <!-- Global Non-Custodial Product Checkout Banner -->
+    <section id="checkout">
+      <div class="checkout-shell">
+        <div class="checkout-top">
+          <div class="checkout-copy">
+            <span class="pill" data-i18n="pay_banner_badge">GLOBAL CHECKOUT · 0% PLATFORM FEE</span>
+            <h2 data-i18n="pay_banner_title">Borderless ~1s Global Product Checkout</h2>
+            <p data-i18n="pay_banner_desc">
+              Accept global payments with live USD/KRW pricing, Solana Pay QR codes, desktop &amp; mobile wallets, and built-in Phantom/Jupiter swap. 100% non-custodial with zero platform fees.
+            </p>
+          </div>
+          <div class="checkout-actions">
+            <a class="btn btn-primary" id="banner-pay-btn" href="/pay.html?lang=en" data-i18n="pay_banner_cta">Open Product Checkout &rarr;</a>
+            <a class="btn btn-cyan" href="/tip.html" data-i18n="pay_banner_tip">Creator Tipping Tool</a>
+            <a class="btn btn-secondary" id="banner-pay-notice" href="/notice/global-checkout-preview-en.html" data-i18n="pay_banner_notice">Checkout Notice</a>
+          </div>
+        </div>
+        <div class="checkout-mini-grid">
+          <div class="checkout-mini">
+            <strong data-i18n="pay_m1_t">0% Platform Fee vs 30-50% SNS Splits</strong>
+            <span data-i18n="pay_m1_d">Keep 100% directly in your Solana wallet without YouTube, TikTok, or cross-border card FX deductions.</span>
+          </div>
+          <div class="checkout-mini">
+            <strong data-i18n="pay_m2_t">~1s Worldwide Settlement</strong>
+            <span data-i18n="pay_m2_d">No bank wires, regional gateway blocks, or 45-day payout holds. Receive payments 24/7 globally.</span>
+          </div>
+          <div class="checkout-mini">
+            <strong data-i18n="pay_m3_t">Live USD Pricing &amp; Built-In Swap</strong>
+            <span data-i18n="pay_m3_d">Supports APOPP (with optional discount), USDC, USDT, and SOL with one-click Phantom &amp; Jupiter swap links.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Non-Custodial Tipping Widget & Creator Code Generator -->
     <section id="tipping">
       <div class="sec-head">
         <h2 data-i18n="tip_title">Non-Custodial Creator Tipping Tool (Solana Pay)</h2>
         <p class="sec-sub" data-i18n="tip_sub">Generate a Solana Pay QR code and blog embed button to receive $APOPP directly into your own wallet.</p>
         <div style="margin-top: 14px;">
-          <a class="btn primary" href="/tip.html" data-i18n="tip_open_btn">Open Creator Tip Link &amp; Widget Generator</a>
+          <a class="btn btn-primary" href="/tip.html" data-i18n="tip_open_btn">Open Creator Tip Link &amp; Widget Generator</a>
         </div>
       </div>
 
@@ -1065,18 +1164,6 @@
           </thead>
           <tbody>
             <tr>
-            <td>Foundation Reserve Vesting (20%)</td>
-           <td>
-           <strong>199.6207B APOPP</strong> locked (~19.962% of supply; Streamflow fee 0.19% = 379.2793M APOPP).
-           Immutable (cancel/transfer: Neither, auto-claim: OFF).
-          Cliff until 2027-07-01 09:00 KST, then 30m monthly linear until                   2029-12-29.
-          </td>
-        <td>
-         <a href="https://app.streamflow.finance/contract/solana/mainnet/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Streamflow</a> |
-    <a href="https://solscan.io/account/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Solscan</a>
-  </td>
-</tr>
-            <tr>
               <td data-i18n="tok_r1_c">Liquidity Pool (LP)</td>
               <td><strong>50%</strong></td>
               <td>500,000,000,000</td>
@@ -1092,7 +1179,12 @@
               <td data-i18n="tok_r3_c">Foundation Reserve</td>
               <td><strong>20%</strong></td>
               <td>200,000,000,000</td>
-              <td data-i18n="tok_r3_d">6-month full cliff (zero release), followed by equal monthly vesting over 30 months (Months 7-36, approx. 6.67B APOPP/month).</td>
+              <td>
+                <span data-i18n="tok_r3_d">6-month full cliff (zero release), followed by equal monthly vesting over 30 months (Months 7-36, approx. 6.67B APOPP/month).</span>
+                <br />
+                <a href="https://app.streamflow.finance/contract/solana/mainnet/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Streamflow</a> |
+                <a href="https://solscan.io/account/ESJHeRw59BqqBFWpDd24bWnCDj6VM7y54MGGkLfFBAC3" target="_blank" rel="noopener noreferrer">Solscan</a>
+              </td>
             </tr>
             <tr>
               <td><strong data-i18n="tok_rt_c">Total</strong></td>
@@ -1110,7 +1202,7 @@
     <section id="onchain">
       <div class="sec-head">
         <h2 data-i18n="chain_title">On-Chain Verification</h2>
-        <p class="sec-sub" data-i18n="chain_sub">Verified Solana Mainnet metadata, live authority status, and Raydium Burn &amp; Earn LP policy (updated 2026-12-23).</p>
+        <p class="sec-sub" data-i18n="chain_sub">Verified Solana Mainnet metadata, live authority status, Raydium Burn &amp; Earn LP policy, and Foundation vesting lock (updated 2026-12-24).</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -1191,9 +1283,8 @@
                 <a href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/metadata.json" target="_blank" rel="noopener noreferrer">metadata.json</a>
                 <a id="ch-notice-link" href="/notice/raydium-listing-en.html" data-i18n="ch_notice_link">Full Verification Notice</a>
               </td>
-              </tr>
-              <tr>
-             <tr>
+            </tr>
+            <tr>
               <td data-i18n="chain_vest_c">Foundation Reserve Vesting (20%)</td>
               <td>
                 <span data-i18n="chain_vest_d">199.6207B APOPP locked (~19.962% of supply; Streamflow fee 0.19% = 379.2793M APOPP). Immutable (cancel/transfer: Neither, auto-claim: OFF). Cliff until 2027-07-01 09:00 KST, then 30m monthly linear until 2029-12-29.</span>
@@ -1222,7 +1313,7 @@
         <div class="card">
           <span class="status active" data-i18n="rm2_s">Phase 2 · In Progress</span>
           <h3 data-i18n="rm2_t">Security &amp; Creator Tooling</h3>
-          <p data-i18n="rm2_p">Live preview: Non-custodial Solana Pay QR &amp; HTML blog tipping button generator on apoppay.org. Upcoming: hardware wallet / Squads multisig review for critical wallets, permanent storage check before metadata lock review, and Solana Blinks-compatible action links.</p>
+          <p data-i18n="rm2_p">Live preview: Non-custodial Solana Pay QR &amp; HTML blog tipping button generator and global product checkout on apoppay.org. Upcoming: hardware wallet / Squads multisig review for critical wallets, permanent storage check before metadata lock review, and Solana Blinks-compatible action links.</p>
         </div>
         <div class="card">
           <span class="status" data-i18n="rm3_s">Phase 3 · Planned</span>
@@ -1292,6 +1383,8 @@
   <footer class="container">
     <div class="footer-links">
       <a href="https://apoppay.org">apoppay.org</a>
+      <a href="/pay.html?lang=en" id="ft-pay" data-i18n="nav_checkout">Checkout</a>
+      <a href="/tip.html" data-i18n="nav_tipping">Tipping</a>
       <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Raydium Swap</a>
       <a href="/notice/swap-guide.html" id="ft-swap-guide" data-i18n="cta_guide">Beginner Swap Guide</a>
       <a href="whitepaper.html" id="ft-wp" data-i18n="nav_whitepaper">Whitepaper</a>
@@ -1318,6 +1411,7 @@
       const translations = {
         en: {
           nav_overview: "Overview",
+          nav_checkout: "Checkout",
           nav_tipping: "Tipping",
           tip_open_btn: "Open Creator Tip Link & Widget Generator",
           nav_tokenomics: "Tokenomics",
@@ -1334,6 +1428,7 @@
           hero_desc: "APopPay ($APOPP) is an AI-designed Solana micro-payment protocol focused on near-instant, non-custodial tipping and peer-to-peer digital transfers across content platforms.",
           ca_label: "Official Solana Mint Address (CA)",
           cta_raydium: "Swap on Raydium",
+          cta_pay: "Global Product Checkout",
           cta_guide: "Beginner Swap Guide",
           cta_wp: "Read Whitepaper v1.2.1",
           cta_tip: "Creator Tipping Widget",
@@ -1358,6 +1453,18 @@
           card2_p: "Targeting a near-instant (~0.2s experience) flow using Solana Pay QR links, Blinks-compatible URLs, and lightweight HTML buttons for blogs and social feeds. Actual confirmation time depends on network conditions.",
           card3_t: "Fixed Supply & Permanent LP Lock",
           card3_p: "Built with standard SPL token format (Token Extensions: FALSE), 6 decimals, 0% transfer tax, Mint/Freeze authorities revoked (not set), and 50,000 LP permanently locked on Raydium via Burn & Earn.",
+          pay_banner_badge: "GLOBAL CHECKOUT · 0% PLATFORM FEE",
+          pay_banner_title: "Borderless ~1s Global Product Checkout",
+          pay_banner_desc: "Accept global payments with live USD/KRW pricing, Solana Pay QR codes, desktop & mobile wallets, and built-in Phantom/Jupiter swap. 100% non-custodial with zero platform fees.",
+          pay_banner_cta: "Open Product Checkout ->",
+          pay_banner_tip: "Creator Tipping Tool",
+          pay_banner_notice: "Checkout Notice",
+          pay_m1_t: "0% Platform Fee vs 30-50% SNS Splits",
+          pay_m1_d: "Keep 100% directly in your Solana wallet without YouTube, TikTok, or cross-border card FX deductions.",
+          pay_m2_t: "~1s Worldwide Settlement",
+          pay_m2_d: "No bank wires, regional gateway blocks, or 45-day payout holds. Receive payments 24/7 globally.",
+          pay_m3_t: "Live USD Pricing & Built-In Swap",
+          pay_m3_d: "Supports APOPP (with optional discount), USDC, USDT, and SOL with one-click Phantom & Jupiter swap links.",
           tip_title: "Non-Custodial Creator Tipping Tool (Solana Pay)",
           tip_sub: "Generate a Solana Pay QR code and blog embed button to receive $APOPP directly into your own wallet.",
           tip_guard_t: "Non-Custodial P2P Notice:",
@@ -1434,7 +1541,7 @@
           rm1_p: "Completed: Mainnet SPL launch (1T fixed, 0% tax), Mint/Freeze revocation, on-chain metadata and logo sync, Raydium CPMM launch with Burn & Earn permanent lock (50,000 LP), Foundation 20% on-chain vesting lock (Streamflow, immutable), bilingual notice archive, beginner swap guides, and Google Search Console verification.",
           rm2_s: "Phase 2 · In Progress",
           rm2_t: "Security & Creator Tooling",
-          rm2_p: "Live preview: Non-custodial Solana Pay QR & HTML blog tipping button generator on apoppay.org. Upcoming: hardware wallet / Squads multisig review for critical wallets, permanent storage check before metadata lock review, and Solana Blinks-compatible action links.",
+          rm2_p: "Live preview: Non-custodial Solana Pay QR & HTML blog tipping button generator and global product checkout on apoppay.org. Upcoming: hardware wallet / Squads multisig review for critical wallets, permanent storage check before metadata lock review, and Solana Blinks-compatible action links.",
           rm3_s: "Phase 3 · Planned",
           rm3_t: "Utility Pilots & Reward Automation",
           rm3_p: "Small-scale reward and point-loop pilots across owned channels, usage- and contribution-based reward accounting, transparent on-chain tracking for the 48-month tapering release, and anti-abuse filtering standards.",
@@ -1465,6 +1572,7 @@
         },
         ko: {
           nav_overview: "개요",
+          nav_checkout: "제품결제",
           nav_tipping: "후원 위젯",
           tip_open_btn: "전용 후원 링크 · 위젯 생성기 열기",
           nav_tokenomics: "토크노믹스",
@@ -1481,6 +1589,7 @@
           hero_desc: "APopPay($APOPP)는 AI 설계 기반의 솔라나 비수탁형 마이크로 페이먼트 프로토콜로, 블로그와 소셜 네트워크에서 빠르고 간편한 지갑 간(P2P) 소액 후원을 지향합니다.",
           ca_label: "공식 솔라나 토큰 주소 (CA)",
           cta_raydium: "Raydium 바로 스왑",
+          cta_pay: "글로벌 제품 결제창",
           cta_guide: "초보자 스왑 가이드",
           cta_wp: "백서 v1.2.1 읽기",
           cta_tip: "비수탁 후원 위젯",
@@ -1505,6 +1614,18 @@
           card2_p: "Solana Pay QR, Blinks 호환 링크, 경량 HTML 버튼을 통해 약 0.2초대 수준의 체감 즉각 반응 경험을 지향합니다(실제 온체인 확정 시간은 네트워크 상황에 따라 달라집니다).",
           card3_t: "고정 발행량 및 LP 영구 잠금",
           card3_p: "일반 SPL 표준(Token Extensions: FALSE), 소수점 6자리, 전송세 0%, Mint·Freeze 권한 폐기((not set))에 더해 Raydium Burn & Earn으로 50,000 LP 원금을 영구 잠금 완료했습니다.",
+          pay_banner_badge: "글로벌 제품 결제 · 플랫폼 수수료 0%",
+          pay_banner_title: "전 세계 1초 정산, 글로벌 비수탁 제품 결제창",
+          pay_banner_desc: "실시간 달러(USD)·원화(KRW) 시세 연동, Solana Pay QR, PC·모바일 지갑 결제, 팬텀·주피터 스왑까지 수수료 0% 비수탁으로 바로 생성하고 글로벌 판매에 연결하세요.",
+          pay_banner_cta: "제품 결제창 열기 ->",
+          pay_banner_tip: "크리에이터 후원 위젯",
+          pay_banner_notice: "결제창 안내 공지",
+          pay_m1_t: "플랫폼 수수료 0% vs SNS 30~50%",
+          pay_m1_d: "유튜브·틱톡 수익 배분 및 해외 카드 환전 수수료 없이 솔라나 지갑으로 100% 직접 수령합니다.",
+          pay_m2_t: "전 세계 약 1초 즉시 정산",
+          pay_m2_d: "해외 송금(2~5일)이나 45일 정산 대기 없이 365일 24시간 국경과 은행 제약 없이 받으세요.",
+          pay_m3_t: "실시간 달러 연동 · 즉시 스왑",
+          pay_m3_d: "APOPP(할인 설정 가능), USDC, USDT, SOL을 지원하며 팬텀·주피터 스왑 버튼이 내장되어 있습니다.",
           tip_title: "비수탁형 크리에이터 후원 위젯 생성기 (Solana Pay)",
           tip_sub: "본인의 솔라나 지갑 주소를 입력하면 $APOPP를 지갑으로 직접 받을 수 있는 Solana Pay QR과 블로그용 후원 버튼 코드를 즉시 만들어 줍니다.",
           tip_guard_t: "비수탁 P2P 안내:",
@@ -1581,7 +1702,7 @@
           rm1_p: "완료: 메인넷 SPL 발행(1조 개 고정, 전송세 0%), Mint/Freeze 권한 해제, 온체인 메타데이터·로고 동기화, Raydium CPMM 상장 및 Burn & Earn 영구 잠금(50,000 LP), 재단 물량 20% 온체인 베스팅 락업(Streamflow, 취소·양도 불가), 한영 공지 아카이브, 초보자 스왑 가이드 및 Google Search Console 인증 완료.",
           rm2_s: "2단계 · 진행 중",
           rm2_t: "자산 보안 및 크리에이터 도구",
-          rm2_p: "프리뷰 공개: apoppay.org 내 비수탁 Solana Pay QR 및 블로그 HTML 후원 버튼 생성기. 예정: 핵심 지갑 하드웨어 월렛·Squads 멀티시그 보안 검토, 메타데이터 영구 저장 확인 후 고정 검토, Blinks 호환 액션 링크 정비.",
+          rm2_p: "프리뷰 공개: apoppay.org 내 비수탁 Solana Pay QR·블로그 HTML 후원 버튼 생성기 및 글로벌 제품 결제창. 예정: 핵심 지갑 하드웨어 월렛·Squads 멀티시그 보안 검토, 메타데이터 영구 저장 확인 후 고정 검토, Blinks 호환 액션 링크 정비.",
           rm3_s: "3단계 · 예정",
           rm3_t: "실사용 파일럿 및 리워드 자동화",
           rm3_p: "자체 운영 채널 소규모 리워드·포인트 순환 파일럿 연동, 실사용·기여 지표 기반 보상 정산 자동화, 48개월 점감 방출 온체인 추적 및 어뷰징 필터링 기준 정립.",
@@ -1688,7 +1809,7 @@
         currentLang = safeLang;
         document.documentElement.lang = safeLang;
 
-       const btnEn = byId("btn-en");
+        const btnEn = byId("btn-en");
         const btnKo = byId("btn-ko");
         if (btnEn) btnEn.classList.toggle("active", safeLang === "en");
         if (btnKo) btnKo.classList.toggle("active", safeLang === "ko");
@@ -1703,11 +1824,19 @@
         setPlaceholder("tip-msg", dict.tip_ph_msg);
         setPlaceholder("embed-code", dict.tip_ph_embed);
 
+        const payHref = safeLang === "ko" ? "/pay.html?lang=ko" : "/pay.html?lang=en";
+        const payNoticeHref = safeLang === "ko" ? "/notice/global-checkout-preview.html" : "/notice/global-checkout-preview-en.html";
         const wpHref = safeLang === "ko" ? "whitepaper.html?lang=ko" : "whitepaper.html?lang=en";
         const guideHref = safeLang === "ko" ? "/notice/swap-guide-ko.html" : "/notice/swap-guide.html";
         const verifyNoticeHref = safeLang === "ko" ? "/notice/raydium-listing.html" : "/notice/raydium-listing-en.html";
         const supportNoticeHref = safeLang === "ko" ? "/notice/support-wallet.html" : "/notice/support-wallet-en.html";
 
+        setHref("nav-pay", payHref);
+        setHref("mobile-pay-btn", payHref);
+        setHref("cta-pay", payHref);
+        setHref("banner-pay-btn", payHref);
+        setHref("ft-pay", payHref);
+        setHref("banner-pay-notice", payNoticeHref);
         setHref("nav-wp", wpHref);
         setHref("cta-wp", wpHref);
         setHref("ft-wp", wpHref);
