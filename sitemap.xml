@@ -3,11 +3,15 @@
   <!-- Main & Core Pages -->
   <url>
     <loc>https://apoppay.org/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://apoppay.org/tip.html</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://apoppay.org/pay.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://apoppay.org/whitepaper.html</loc>
