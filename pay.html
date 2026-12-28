@@ -15,9 +15,9 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/logo.png" />
   <meta name="twitter:card" content="summary" />
 
-  <!-- QR Generator, Solana Web3.js, Jupiter Plugin -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/@solana/web3.js@1.95.8/lib/index.iife.min.js"></script>
+  <!-- Non-blocking external libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://unpkg.com/@solana/web3.js@1.95.8/lib/index.iife.min.js" defer></script>
   <script src="https://plugin.jup.ag/plugin-v1.js" defer></script>
 
   <style>
@@ -105,8 +105,8 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 4px 10px;
-      font-size: 0.76rem;
+      padding: 5px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -524,7 +524,7 @@
         <div class="grid-2">
           <div class="field">
             <label for="inWallet" data-i18n="lblWallet">판매자 솔라나(Solana) 수령 지갑 주소 *</label>
-            <input id="inWallet" type="text" placeholder="예: 54wBW... (Solana 공개 주소)" />
+            <input id="inWallet" type="text" data-i18n-placeholder="phWallet" placeholder="예: 54wBW... (Solana 공개 주소)" />
             <div class="hint" data-i18n="hintWallet">결제 대금이 중간 보관 없이 이 지갑으로 직접 입금됩니다.</div>
           </div>
           <div class="field">
@@ -540,7 +540,7 @@
           </div>
           <div class="field">
             <label for="inNote" data-i18n="lblNote">상품 한 줄 설명 (선택)</label>
-            <input id="inNote" type="text" value="결제 완료 후 주문번호와 TXID를 보내주시면 확인 후 발송됩니다." maxlength="120" />
+            <input id="inNote" type="text" data-i18n-placeholder="phNote" value="결제 완료 후 주문번호와 TXID를 보내주시면 확인 후 발송됩니다." maxlength="120" />
           </div>
         </div>
 
@@ -552,17 +552,17 @@
           <div class="field">
             <label for="inCurrency" data-i18n="lblCurrency">기준 통화</label>
             <select id="inCurrency">
-              <option value="USD" selected>USD ($ 달러 기준)</option>
-              <option value="KRW">KRW (₩ 원화 기준)</option>
+              <option value="USD" selected data-i18n="optUsd">USD ($ 달러 기준)</option>
+              <option value="KRW" data-i18n="optKrw">KRW (₩ 원화 기준)</option>
             </select>
           </div>
           <div class="field">
             <label for="inDiscount" data-i18n="lblDiscount">$APOPP 결제 할인 혜택</label>
             <select id="inDiscount">
-              <option value="0">할인 없음 (0%)</option>
-              <option value="5">5% 할인</option>
-              <option value="10" selected>10% 할인 (추천)</option>
-              <option value="15">15% 할인</option>
+              <option value="0" data-i18n="optDisc0">할인 없음 (0%)</option>
+              <option value="5" data-i18n="optDisc5">5% 할인</option>
+              <option value="10" selected data-i18n="optDisc10">10% 할인 (추천)</option>
+              <option value="15" data-i18n="optDisc15">15% 할인</option>
             </select>
           </div>
         </div>
@@ -571,22 +571,22 @@
           <div class="field">
             <label for="inDefaultToken" data-i18n="lblDefaultToken">기본 선택 결제 토큰</label>
             <select id="inDefaultToken">
-              <option value="USDC" selected>USDC (가격 고정 추천)</option>
-              <option value="APOPP">APOPP (할인/소액 결제)</option>
-              <option value="SOL">SOL</option>
-              <option value="USDT">USDT</option>
+              <option value="USDC" selected data-i18n="optTokUsdc">USDC (가격 고정 추천)</option>
+              <option value="APOPP" data-i18n="optTokApopp">APOPP (할인/소액 결제)</option>
+              <option value="SOL" data-i18n="optTokSol">SOL</option>
+              <option value="USDT" data-i18n="optTokUsdt">USDT</option>
             </select>
           </div>
           <div class="field">
             <label for="inContact" data-i18n="lblContact">주문 확인 연락처 (이메일·전화·URL)</label>
-            <input id="inContact" type="text" placeholder="예: contact@example.com 또는 010-0000-0000" />
+            <input id="inContact" type="text" data-i18n-placeholder="phContact" placeholder="예: contact@example.com 또는 010-0000-0000" />
           </div>
           <div class="field">
             <label for="inRefund" data-i18n="lblRefund">환불 기준 안내</label>
             <select id="inRefund">
-              <option value="fiat" selected>결제 시점 법정화폐(USD/KRW) 기준 환불</option>
-              <option value="token">수령한 토큰 원수량 그대로 반환</option>
-              <option value="digital">디지털 상품 특성상 파일 전달 후 환불 불가</option>
+              <option value="fiat" selected data-i18n="optRefFiat">결제 시점 법정화폐(USD/KRW) 기준 환불</option>
+              <option value="token" data-i18n="optRefToken">수령한 토큰 원수량 그대로 반환</option>
+              <option value="digital" data-i18n="optRefDigital">디지털 상품 특성상 파일 전달 후 환불 불가</option>
             </select>
           </div>
         </div>
@@ -659,7 +659,7 @@
           <div class="price-row">
             <div>
               <div style="font-size:0.78rem; color:var(--muted);" data-i18n="lblPayAmount">최종 결제 수량 (실시간 시세 반영)</div>
-              <div class="big-amount" id="coPayAmount">시세 불러오는 중...</div>
+              <div class="big-amount" id="coPayAmount">Loading...</div>
             </div>
             <div style="text-align:right;">
               <div class="fiat-sub" id="coFiatPrimary">$10.00 USD</div>
@@ -668,7 +668,7 @@
           </div>
           <div id="coSlippageNotice" class="status-banner status-warn" style="margin-top:10px; display:none;"></div>
           <div class="rate-bar">
-            <span id="coRateInfo">시세 조회 중...</span>
+            <span id="coRateInfo">Loading...</span>
             <div style="display:flex; align-items:center; gap:8px;">
               <span id="coTimer">120s</span>
               <button type="button" class="copy-mini" onclick="refreshRates(true)" data-i18n="btnRefresh">시세 갱신</button>
@@ -811,6 +811,11 @@
       "https://api.mainnet-beta.solana.com"
     ];
 
+    const DEFAULT_NOTES = {
+      ko: "결제 완료 후 주문번호와 TXID를 보내주시면 확인 후 발송됩니다.",
+      en: "Send your Order ID and TXID after payment for confirmation and delivery."
+    };
+
     let currentLang = "ko";
     let currentToken = "USDC";
     let currentOrderId = generateOrderId();
@@ -839,6 +844,7 @@
 
     const I18N = {
       ko: {
+        pageTitle: "APopPay 글로벌 비수탁 제품 결제창 ($APOPP)",
         navHome: "홈", navNotice: "공지", navTip: "후원", navPay: "제품결제",
         heroBadge: "GLOBAL NON-CUSTODIAL CHECKOUT · 0% PLATFORM FEE",
         heroTitle: "전 세계 1초 정산, APopPay 제품 결제창",
@@ -848,16 +854,32 @@
         builderTitle: "1. 상품 및 수령 지갑 정보 입력",
         builderSub: "개인키 입력 없음 · 공개 지갑 주소만 사용",
         lblWallet: "판매자 솔라나(Solana) 수령 지갑 주소 *",
+        phWallet: "예: 54wBW... (Solana 공개 주소)",
         hintWallet: "결제 대금이 중간 보관 없이 이 지갑으로 직접 입금됩니다.",
         lblMerchant: "판매자 / 브랜드명 *",
         lblItem: "상품명 / 서비스명 *",
         lblNote: "상품 한 줄 설명 (선택)",
+        phNote: "예: 결제 후 주문번호와 TXID를 보내주시면 발송됩니다.",
         lblPrice: "판매 가격 *",
         lblCurrency: "기준 통화",
+        optUsd: "USD ($ 달러 기준)",
+        optKrw: "KRW (₩ 원화 기준)",
         lblDiscount: "$APOPP 결제 할인 혜택",
+        optDisc0: "할인 없음 (0%)",
+        optDisc5: "5% 할인",
+        optDisc10: "10% 할인 (추천)",
+        optDisc15: "15% 할인",
         lblDefaultToken: "기본 선택 결제 토큰",
+        optTokUsdc: "USDC (가격 고정 추천)",
+        optTokApopp: "APOPP (할인/소액 결제)",
+        optTokSol: "SOL",
+        optTokUsdt: "USDT",
         lblContact: "주문 확인 연락처 (이메일·전화·URL)",
+        phContact: "예: contact@example.com 또는 010-0000-0000",
         lblRefund: "환불 기준 안내",
+        optRefFiat: "결제 시점 법정화폐(USD/KRW) 기준 환불",
+        optRefToken: "수령한 토큰 원수량 그대로 반환",
+        optRefDigital: "디지털 상품 특성상 파일 전달 후 환불 불가",
         btnGenerate: "결제 링크 · HTML 버튼 · QR 생성하기",
         btnPreview: "구매자 결제 화면 바로 열기 →",
         outputTitle: "2. 생성된 결제 링크 및 블로그·웹사이트 삽입 코드",
@@ -866,6 +888,7 @@
         btnCopy: "복사", btnCopied: "복사됨!",
         btnCopyHtml: "HTML 코드 복사",
         btnOpenNew: "새 창에서 결제창 테스트 →",
+        embedCta: "APopPay로 글로벌 결제하기 →",
         selectToken: "결제할 토큰을 선택하세요",
         tokApoppSub: "할인 · 소액 결제",
         tokUsdcSub: "달러 고정 ($1)",
@@ -905,6 +928,7 @@
         legal3: "전송 전 반드시 판매자 수령 지갑 주소, 네트워크(Solana Mainnet), 금액 및 공식 CA를 직접 확인하세요. APopPay 운영진은 어떠한 경우에도 먼저 DM을 보내거나 시드구문·개인키를 요구하지 않습니다."
       },
       en: {
+        pageTitle: "APopPay Global Non-Custodial Checkout ($APOPP)",
         navHome: "Home", navNotice: "Notice", navTip: "Tip", navPay: "Checkout",
         heroBadge: "GLOBAL NON-CUSTODIAL CHECKOUT · 0% PLATFORM FEE",
         heroTitle: "Borderless ~1s Global Product Checkout",
@@ -914,16 +938,32 @@
         builderTitle: "1. Product & Receiving Wallet Details",
         builderSub: "Public wallet address only · No private keys",
         lblWallet: "Seller Solana Receiving Address *",
+        phWallet: "e.g. 54wBW... (Solana public address)",
         hintWallet: "Payments go directly wallet-to-wallet with zero custody.",
         lblMerchant: "Merchant / Brand Name *",
         lblItem: "Product / Service Name *",
         lblNote: "Short Note / Delivery Info (Optional)",
+        phNote: "e.g. Send your Order ID and TXID after payment for delivery.",
         lblPrice: "Price *",
         lblCurrency: "Base Currency",
+        optUsd: "USD ($ US Dollar)",
+        optKrw: "KRW (₩ Korean Won)",
         lblDiscount: "$APOPP Payment Discount",
+        optDisc0: "No discount (0%)",
+        optDisc5: "5% OFF",
+        optDisc10: "10% OFF (Recommended)",
+        optDisc15: "15% OFF",
         lblDefaultToken: "Default Payment Token",
+        optTokUsdc: "USDC (USD Pegged)",
+        optTokApopp: "APOPP (Discount / Micro-pay)",
+        optTokSol: "SOL",
+        optTokUsdt: "USDT",
         lblContact: "Order Confirmation Contact (Email / URL)",
+        phContact: "e.g. contact@example.com or Telegram/X handle",
         lblRefund: "Refund Policy Notice",
+        optRefFiat: "Refund based on fiat (USD/KRW) value at checkout",
+        optRefToken: "Refund exact original token quantity received",
+        optRefDigital: "No refunds after digital file delivery",
         btnGenerate: "Generate Link, HTML Button & QR",
         btnPreview: "Open Buyer Checkout Preview →",
         outputTitle: "2. Generated Checkout Link & Embed Code",
@@ -932,6 +972,7 @@
         btnCopy: "Copy", btnCopied: "Copied!",
         btnCopyHtml: "Copy HTML Code",
         btnOpenNew: "Test Checkout in New Tab →",
+        embedCta: "Pay Globally with APopPay →",
         selectToken: "Choose Payment Token",
         tokApoppSub: "Discount & Micro-pay",
         tokUsdcSub: "USD Pegged ($1)",
@@ -960,11 +1001,11 @@
         btnCreateOwn: "Create Your Free Checkout",
         compTitle: "Why Creators & Global Sellers Use APopPay",
         c1Title: "0% Platform Fee",
-        c1Desc: "Skip 30–50% SNS revenue splits and 7–10% cross-border card/FX fees. Only minimal Solana gas (~$0.00025) applies.",
+        c1Desc: "Skip 30-50% SNS revenue splits and 7-10% cross-border card/FX fees. Only minimal Solana gas (~$0.00025) applies.",
         c2Title: "~1s Worldwide Settlement",
-        c2Desc: "No 2–5 business day bank wires or 30–45 day payout holds. Funds settle directly in your wallet 24/7.",
+        c2Desc: "No 2-5 business day bank wires or 30-45 day payout holds. Funds settle directly in your wallet 24/7.",
         c3Title: "No Borders or Bank Gates",
-        c3Desc: "Accept global payments with a Solana address alone—no follower minimums, regional gateway blocks, or payout caps.",
+        c3Desc: "Accept global payments with a Solana address alone without follower minimums, regional gateway blocks, or payout caps.",
         legalTitle: "Non-Custodial Security & Legal Disclaimer",
         legal1: "APopPay Checkout is a free, browser-based non-custodial QR and link generator. It is not a payment gateway (PG), custodial VASP, or remittance intermediary.",
         legal2: "Funds transfer directly from buyer to seller on Solana Mainnet. Sellers are solely responsible for fulfillment, refund policies, tax reporting, and local regulatory compliance.",
@@ -998,8 +1039,14 @@
     function setLang(lang) {
       currentLang = lang === "en" ? "en" : "ko";
       document.documentElement.lang = currentLang;
-      document.getElementById("btnKo").classList.toggle("active", currentLang === "ko");
-      document.getElementById("btnEn").classList.toggle("active", currentLang === "en");
+      document.title = I18N[currentLang].pageTitle;
+
+      try { localStorage.setItem("apoppay_pay_lang", currentLang); } catch (e) {}
+
+      const btnKo = document.getElementById("btnKo");
+      const btnEn = document.getElementById("btnEn");
+      if (btnKo) btnKo.classList.toggle("active", currentLang === "ko");
+      if (btnEn) btnEn.classList.toggle("active", currentLang === "en");
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
@@ -1007,8 +1054,26 @@
           el.textContent = I18N[currentLang][key];
         }
       });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (I18N[currentLang][key]) {
+          el.setAttribute("placeholder", I18N[currentLang][key]);
+        }
+      });
+
+      const noteInput = document.getElementById("inNote");
+      if (noteInput && (noteInput.value === DEFAULT_NOTES.ko || noteInput.value === DEFAULT_NOTES.en)) {
+        noteInput.value = DEFAULT_NOTES[currentLang];
+      }
+
+      if (!document.getElementById("builderOutputCard").classList.contains("hidden") && checkoutState.to) {
+        renderGeneratedOutputs();
+      }
+
       renderCheckoutUI();
     }
+    window.setLang = setLang;
 
     function switchMode(mode) {
       const isCheckout = mode === "checkout";
@@ -1020,6 +1085,7 @@
         renderCheckoutUI();
       }
     }
+    window.switchMode = switchMode;
 
     function readBuilderToState() {
       const wallet = document.getElementById("inWallet").value.trim();
@@ -1063,6 +1129,7 @@
       p.set("price", String(checkoutState.price));
       p.set("currency", checkoutState.currency);
       p.set("token", currentToken);
+      p.set("lang", currentLang);
       if (checkoutState.discount > 0) p.set("discount", String(checkoutState.discount));
       if (checkoutState.note) p.set("note", checkoutState.note);
       if (checkoutState.contact) p.set("contact", checkoutState.contact);
@@ -1078,8 +1145,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    function generateCheckoutAssets() {
-      if (!readBuilderToState()) return;
+    function renderGeneratedOutputs() {
       const url = buildCheckoutUrl();
       const priceLabel = checkoutState.currency === "KRW"
         ? `₩${Number(checkoutState.price).toLocaleString()} KRW`
@@ -1087,12 +1153,13 @@
       const discBadge = checkoutState.discount > 0
         ? ` · APOPP ${checkoutState.discount}% OFF`
         : "";
+      const ctaText = I18N[currentLang].embedCta;
 
       const embedHtml = `<div style="max-width:460px;background:#120d22;border:1px solid #4c2d8f;border-radius:14px;padding:18px 20px;color:#f5f2ff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
   <div style="font-size:12px;color:#22d3ee;font-weight:700;margin-bottom:4px;">${escapeHtml(checkoutState.merchant)} · 0% Fee Solana Pay</div>
   <div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(checkoutState.item)}</div>
   <div style="font-size:15px;font-weight:700;color:#ff8dc4;margin-bottom:14px;">${priceLabel}${discBadge}</div>
-  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:linear-gradient(90deg,#ff2e93,#8b5cf6);color:#ffffff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px;text-decoration:none;">APopPay로 글로벌 결제하기 &rarr;</a>
+  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:linear-gradient(90deg,#ff2e93,#8b5cf6);color:#ffffff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px;text-decoration:none;">${escapeHtml(ctaText)}</a>
   <div style="font-size:11px;color:#b5abd4;margin-top:10px;">APOPP · USDC · USDT · SOL | 100% Non-Custodial</div>
 </div>`;
 
@@ -1100,13 +1167,18 @@
       document.getElementById("outEmbedHtml").value = embedHtml;
       document.getElementById("outTestLink").href = url;
       document.getElementById("builderOutputCard").classList.remove("hidden");
+    }
 
+    function generateCheckoutAssets() {
+      if (!readBuilderToState()) return;
+      renderGeneratedOutputs();
       showBanner("builderStatus", "status-ok",
         currentLang === "ko"
           ? "결제 링크와 무스크립트 블로그 HTML 코드가 생성되었습니다."
           : "Checkout link and zero-JS embed HTML generated successfully."
       );
     }
+    window.generateCheckoutAssets = generateCheckoutAssets;
 
     function openLivePreview() {
       if (!readBuilderToState()) return;
@@ -1114,6 +1186,7 @@
       switchMode("checkout");
       refreshRates(true);
     }
+    window.openLivePreview = openLivePreview;
 
     async function fetchRates() {
       const [apoppRes, solRes, fxRes] = await Promise.allSettled([
@@ -1155,6 +1228,7 @@
       }
       renderCheckoutUI();
     }
+    window.refreshRates = refreshRates;
 
     function startQuoteTimer() {
       if (timerHandle) clearInterval(timerHandle);
@@ -1174,6 +1248,7 @@
       hideBanner("walletTxStatus");
       renderCheckoutUI();
     }
+    window.selectToken = selectToken;
 
     function computeQuote() {
       const fx = marketRates.usdKrw || 1400;
@@ -1204,7 +1279,6 @@
           uriAmount = tokenAmount.toFixed(5);
           displayAmount = Number(uriAmount).toLocaleString(undefined, { maximumFractionDigits: 5 });
         } else {
-          // APOPP
           if (tokenAmount >= 100) {
             uriAmount = String(Math.round(tokenAmount));
             displayAmount = Math.round(tokenAmount).toLocaleString();
@@ -1240,14 +1314,14 @@
     }
 
     function renderCheckoutUI() {
-      if (document.getElementById("checkoutSection").classList.contains("hidden")) return;
+      const checkoutSection = document.getElementById("checkoutSection");
+      if (!checkoutSection || checkoutSection.classList.contains("hidden")) return;
 
       document.getElementById("coMerchant").textContent = checkoutState.merchant;
       document.getElementById("coItem").textContent = checkoutState.item;
       document.getElementById("coOrderBadge").textContent = currentOrderId;
       document.getElementById("coNote").textContent = checkoutState.note || "";
 
-      // Discount badge on APOPP pill
       const discTag = document.getElementById("apoppDiscountTag");
       if (checkoutState.discount > 0) {
         discTag.textContent = `-${checkoutState.discount}%`;
@@ -1256,7 +1330,6 @@
         discTag.classList.add("hidden");
       }
 
-      // Active token pill
       document.querySelectorAll(".token-pill").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-token") === currentToken);
       });
@@ -1274,7 +1347,6 @@
         secEl.textContent = `≈ ₩${quote.finalKrw.toLocaleString()} KRW`;
       }
 
-      // Slippage protection hint for large APOPP orders
       const slipEl = document.getElementById("coSlippageNotice");
       if (currentToken === "APOPP" && marketRates.apoppLiquidityUsd && quote.finalUsd > marketRates.apoppLiquidityUsd * 0.05) {
         slipEl.style.display = "block";
@@ -1290,7 +1362,7 @@
         document.getElementById("coAmountCopyText").textContent = quote.uriAmount;
       } else {
         document.getElementById("coPayAmount").textContent =
-          currentLang === "ko" ? "시세 조회 실패 (갱신 클릭)" : "Quote unavailable (Click refresh)";
+          currentLang === "ko" ? "시세 조회 중 / 갱신 클릭" : "Fetching quote / Click refresh";
         document.getElementById("coAmountCopyText").textContent = "-";
       }
 
@@ -1302,7 +1374,6 @@
       document.getElementById("coWalletText").textContent = checkoutState.to || "-";
       document.getElementById("coOrderCopyText").textContent = currentOrderId;
 
-      // QR & Deep links
       const uri = buildSolanaPayUri(quote);
       const qrEl = document.getElementById("checkoutQr");
       qrEl.innerHTML = "";
@@ -1325,7 +1396,6 @@
         ? `https://solscan.io/account/${checkoutState.to}`
         : "https://solscan.io";
 
-      // Contact & Refund line
       const contactLine = document.getElementById("coContactLine");
       if (checkoutState.contact) {
         contactLine.textContent = currentLang === "ko"
@@ -1374,6 +1444,15 @@
     }
 
     async function payWithBrowserWallet() {
+      if (!window.solanaWeb3) {
+        showBanner("walletTxStatus", "status-warn",
+          currentLang === "ko"
+            ? "솔라나 라이브러리가 아직 로딩 중입니다. 잠시 후 다시 시도하거나 QR 스캔을 이용해 주세요."
+            : "Solana library is still loading. Please retry in a moment or scan the QR code."
+        );
+        return;
+      }
+
       const provider = (window.phantom && window.phantom.solana) || window.solana;
       if (!provider || !provider.isPhantom) {
         showBanner("walletTxStatus", "status-warn",
@@ -1427,7 +1506,6 @@
             ataProgramId
           );
 
-          // Create recipient ATA idempotently (safe if already exists)
           tx.add(new solanaWeb3.TransactionInstruction({
             programId: ataProgramId,
             keys: [
@@ -1441,7 +1519,6 @@
             data: new Uint8Array([1])
           }));
 
-          // SPL Token TransferChecked (instruction 12)
           const rawAmount = uiAmountToRawBigInt(quote.uriAmount, decimals);
           const dataBuf = new ArrayBuffer(10);
           const view = new DataView(dataBuf);
@@ -1461,7 +1538,6 @@
           }));
         }
 
-        // Attach Order ID as on-chain Memo
         tx.add(new solanaWeb3.TransactionInstruction({
           programId: new solanaWeb3.PublicKey(MEMO_PROGRAM_ID),
           keys: [{ pubkey: senderPubkey, isSigner: true, isWritable: false }],
@@ -1492,6 +1568,7 @@
         showBanner("walletTxStatus", "status-err", msg);
       }
     }
+    window.payWithBrowserWallet = payWithBrowserWallet;
 
     function openJupiterModal() {
       if (window.Jupiter && typeof window.Jupiter.init === "function") {
@@ -1505,12 +1582,11 @@
             }
           });
           return;
-        } catch (e) {
-          // Fallback below
-        }
+        } catch (e) {}
       }
       window.open(`https://jup.ag/swap/SOL-${APOPP_CA}`, "_blank", "noopener,noreferrer");
     }
+    window.openJupiterModal = openJupiterModal;
 
     function downloadQrPng() {
       const canvas = document.querySelector("#checkoutQr canvas");
@@ -1527,16 +1603,19 @@
       a.download = `apoppay-checkout-${currentOrderId}.png`;
       a.click();
     }
+    window.downloadQrPng = downloadQrPng;
 
     function copyText(id, btn) {
       const txt = document.getElementById(id).textContent.trim();
       navigator.clipboard.writeText(txt).then(() => flashCopy(btn));
     }
+    window.copyText = copyText;
 
     function copyValue(id, btn) {
       const txt = document.getElementById(id).value.trim();
       navigator.clipboard.writeText(txt).then(() => flashCopy(btn));
     }
+    window.copyValue = copyValue;
 
     function flashCopy(btn) {
       const prev = btn.textContent;
@@ -1556,12 +1635,16 @@
       el.textContent = "";
     }
 
-    // Init from URL query parameters
-    (function init() {
+    document.addEventListener("DOMContentLoaded", function () {
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
+      let savedLang = null;
+      try { savedLang = localStorage.getItem("apoppay_pay_lang"); } catch (e) {}
+
       if (urlLang === "en" || urlLang === "ko") {
         currentLang = urlLang;
+      } else if (savedLang === "en" || savedLang === "ko") {
+        currentLang = savedLang;
       } else {
         currentLang = (navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en";
       }
@@ -1582,7 +1665,6 @@
         const t = (params.get("token") || "USDC").toUpperCase();
         currentToken = TOKENS[t] ? t : "USDC";
 
-        // Focused buyer experience when accessed via seller checkout link
         document.getElementById("modeSwitch").classList.add("hidden");
         document.getElementById("heroSection").classList.add("hidden");
         setLang(currentLang);
@@ -1593,7 +1675,7 @@
         switchMode("builder");
         fetchRates();
       }
-    })();
+    });
   </script>
 </body>
 </html>
