@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Non-Custodial Product Checkout Coming Soon | APopPay ($APOPP)</title>
+  <meta name="description" content="APopPay ($APOPP) is preparing a global non-custodial product checkout with live USD pricing, Solana Pay QR codes, built-in swap options, and 0% platform fees." />
+  <link rel="canonical" href="https://apoppay.org/notice/global-checkout-preview-en.html" />
+  <link rel="alternate" hreflang="ko" href="https://apoppay.org/notice/global-checkout-preview.html" />
+  <link rel="alternate" hreflang="en" href="https://apoppay.org/notice/global-checkout-preview-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://apoppay.org/notice/global-checkout-preview-en.html" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/logo.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Global Non-Custodial Product Checkout Coming Soon | APopPay" />
+  <meta property="og:description" content="Borderless Web3 product checkout on Solana with live USD pricing, QR payment, Phantom swap links, and 0% platform fee." />
+  <meta property="og:url" content="https://apoppay.org/notice/global-checkout-preview-en.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/logo.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <style>
+    :root {
+      --bg: #070510;
+      --surface: #120d22;
+      --surface-soft: #18112d;
+      --border: rgba(139, 92, 246, 0.28);
+      --text: #f3f0ff;
+      --muted: #b7aed6;
+      --pink: #ff2e93;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(255, 46, 147, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 5, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: #fff;
+      font-size: 1.05rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .ticker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 46, 147, 0.16);
+      border: 1px solid rgba(255, 46, 147, 0.45);
+      color: #ff8dc4;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+    .nav-right a.nav-link { color: var(--muted); font-weight: 600; }
+    .nav-right a.nav-link:hover { color: #fff; text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-switch a {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .lang-switch a.active {
+      background: var(--pink);
+      color: #fff;
+    }
+    .lang-switch a:hover { text-decoration: none; }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #d8c8ff;
+      letter-spacing: 0.04em;
+    }
+    .date { color: var(--muted); font-size: 0.88rem; }
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.35;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .summary-box {
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.12), rgba(139, 92, 246, 0.14));
+      border: 1px solid rgba(255, 46, 147, 0.35);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+    .cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .cta-btn:hover { opacity: 0.92; text-decoration: none; }
+    h2 {
+      font-size: 1.2rem;
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 3px solid var(--pink);
+      color: #fff;
+    }
+    p { margin-bottom: 12px; color: #e8e2ff; }
+    ul { margin: 10px 0 16px 20px; }
+    li { margin-bottom: 8px; color: #e8e2ff; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .compare-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .compare-card strong { display: block; color: var(--cyan); margin-bottom: 6px; font-size: 0.95rem; }
+    .compare-card span { font-size: 0.9rem; color: var(--muted); }
+    .ca-box {
+      background: #0b0818;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ca-label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    .ca-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--cyan);
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .copy-btn:hover { background: rgba(34, 211, 238, 0.25); }
+    .notice-box {
+      margin-top: 28px;
+      background: rgba(255, 46, 147, 0.08);
+      border: 1px solid rgba(255, 46, 147, 0.32);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      color: #f6d5e8;
+    }
+    .tags {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--purple);
+    }
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      article { padding: 22px 18px; }
+      h1 { font-size: 1.4rem; }
+      .nav-right { gap: 10px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">APopPay <span class="ticker">$APOPP</span></a>
+      <div class="nav-right">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/notice/">Notice</a>
+        <a class="nav-link" href="/#support">Support</a>
+        <div class="lang-switch" aria-label="Language switch">
+          <a class="active" href="global-checkout-preview-en.html">EN</a>
+          <a href="global-checkout-preview.html">KR</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <a class="back-link" href="/notice/">&larr; Back to Notice Board</a>
+
+    <article>
+      <div class="meta">
+        <span class="badge">PRODUCT PREVIEW</span>
+        <span class="date">2026-12-28</span>
+      </div>
+
+      <h1>Global Non-Custodial Product Checkout Coming Soon</h1>
+
+      <div class="summary-box">
+        <strong>Summary:</strong> Following the launch of our creator tipping widget (<code>tip.html</code>), APopPay is preparing a <strong>global non-custodial product checkout</strong> for creators and independent sellers worldwide. It will combine 0% platform fees, live USD price conversion, Solana Pay QR codes, and built-in swap paths in one lightweight web interface.
+      </div>
+
+      <div class="cta-bar">
+        <div>
+          <strong>Live Utility Available Now</strong><br />
+          <span style="font-size: 0.88rem; color: var(--muted);">Non-custodial Creator Tipping Link &amp; QR Widget Generator</span>
+        </div>
+        <a class="cta-btn" href="https://apoppay.org/tip.html">Try Tipping Widget &rarr;</a>
+      </div>
+
+      <h2>1. Planned Global Checkout Features</h2>
+      <ul>
+        <li><strong>Live USD &amp; Local Currency Conversion:</strong> Sellers set fixed prices in USD (or local fiat reference), and the checkout calculates exact amounts in APOPP, SOL, USDC, or USDT using real-time market feeds.</li>
+        <li><strong>Four Seamless Payment Methods:</strong> Supports Solana Pay QR scanning, mobile wallet deep links, desktop browser wallet direct signing, and manual copy with order memo reference.</li>
+        <li><strong>In-Page &amp; Phantom Swap Integration:</strong> Buyers without APOPP can swap SOL or USDC into APOPP seamlessly via embedded Jupiter routing or Phantom swap deep links.</li>
+        <li><strong>100% Non-Custodial Architecture:</strong> APopPay never holds buyer or seller funds. Payments move directly wallet-to-wallet on Solana Mainnet in approximately 1 second.</li>
+      </ul>
+
+      <h2>2. Why Borderless Solana Checkout Matters</h2>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <strong>0% Platform Fee</strong>
+          <span>Avoid 20% to 50% SNS revenue splits and cross-border card or FX charges. Only minimal Solana network gas applies.</span>
+        </div>
+        <div class="compare-card">
+          <strong>~1 Second Global Settlement</strong>
+          <span>No 2 to 5 business day international wires or 30 to 45 day payout holds. Funds arrive directly in your wallet 24/7.</span>
+        </div>
+        <div class="compare-card">
+          <strong>No Borders or Bank Barriers</strong>
+          <span>Start accepting global payments with a Solana wallet address, without follower thresholds or regional payment gateway blocks.</span>
+        </div>
+      </div>
+
+      <h2>3. Official Contract Address (CA) &amp; Links</h2>
+      <p>Always verify the official Solana Mainnet mint address below before transferring or swapping APOPP.</p>
+
+      <div class="ca-box">
+        <div>
+          <span class="ca-label">APOPP Official Mint Address (Solana Mainnet)</span>
+          <span class="ca-code" id="caValue">2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</span>
+        </div>
+        <button class="copy-btn" type="button" onclick="copyCA(this)">Copy CA</button>
+      </div>
+
+      <ul>
+        <li>Official Website: <a href="https://apoppay.org">https://apoppay.org</a></li>
+        <li>Creator Tipping Tool: <a href="https://apoppay.org/tip.html">https://apoppay.org/tip.html</a></li>
+        <li>Official Notice Archive: <a href="https://apoppay.org/notice/">https://apoppay.org/notice/</a></li>
+        <li>Official X: <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">https://x.com/apoppayorg</a></li>
+      </ul>
+
+      <div class="notice-box">
+        <strong>Security &amp; Disclaimer:</strong> This preview outlines features currently in development; final specifications and release timing may be refined during testing. All APopPay tools are 100% non-custodial. The APopPay team never sends unsolicited DMs first and will never ask for your seed phrase or private key.
+      </div>
+
+      <div class="tags">
+        <span>#APOPP</span>
+        <span>#APopPay</span>
+        <span>#SolanaPay</span>
+        <span>#GlobalPayments</span>
+        <span>#Web3Commerce</span>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 APopPay ($APOPP)</span>
+    <span><a href="https://apoppay.org">apoppay.org</a> &middot; <a href="/notice/">Notice Board</a></span>
+  </footer>
+
+  <script>
+    function copyCA(btn) {
+      const ca = document.getElementById("caValue").textContent.trim();
+      navigator.clipboard.writeText(ca).then(function () {
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = "Copy CA"; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
