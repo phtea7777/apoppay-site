@@ -85,17 +85,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       height: 68px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       color: var(--text);
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       letter-spacing: -0.02em;
       white-space: nowrap;
       flex-shrink: 0;
@@ -103,8 +103,8 @@
     .brand:hover { text-decoration: none; }
 
     .brand img {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border);
@@ -114,9 +114,9 @@
     }
 
     .brand-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(255, 46, 147, 0.16);
       color: #ff8bc2;
@@ -126,7 +126,7 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-shrink: 0;
       position: relative;
       z-index: 60;
@@ -134,8 +134,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 0.86rem;
+      gap: 11px;
+      font-size: 0.84rem;
       white-space: nowrap;
     }
     .nav-links a {
@@ -183,8 +183,8 @@
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 6px 11px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -456,7 +456,7 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
     .card p { font-size: 0.92rem; color: #c7c7da; }
 
-    /* Global Product Checkout Banner */
+    /* Global Product Checkout Banner (Stacked Full-Width Copy + Clean CTA Row) */
     .checkout-shell {
       background:
         linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(139, 92, 246, 0.12) 50%, rgba(255, 46, 147, 0.1)),
@@ -468,15 +468,14 @@
     }
     .checkout-top {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
     }
     .checkout-copy {
-      flex: 1;
-      min-width: 260px;
+      width: 100%;
+      max-width: 780px;
     }
     .checkout-copy h2 {
       margin-top: 10px;
@@ -484,7 +483,7 @@
     }
     .checkout-copy p {
       color: #d4d4e6;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
     .checkout-actions {
       display: flex;
@@ -877,11 +876,13 @@
     }
     .footer-contact a { font-weight: 700; }
 
-    @media (max-width: 1020px) {
-      .nav-links { display: none; }
-      .mobile-quick-btn { display: inline-flex; }
+    @media (max-width: 960px) {
+      .brand-tag { display: none; }
+      .nav-links { gap: 9px; font-size: 0.81rem; }
     }
     @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .mobile-quick-btn { display: inline-flex; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .grid-2, .tip-grid, .checkout-mini-grid { grid-template-columns: 1fr; }
       .hero { padding-top: 44px; }
@@ -900,7 +901,6 @@
       .tip-shell, .support-shell, .checkout-shell { padding: 20px 16px; }
     }
     @media (max-width: 480px) {
-      .brand-tag { display: none; }
       .brand img { width: 32px; height: 32px; }
       .brand { font-size: 0.98rem; gap: 7px; }
       .nav-right { gap: 6px; }
@@ -969,11 +969,6 @@
         <a class="btn btn-cyan" id="cta-pay" href="/pay.html?lang=en" data-i18n="cta_pay">Global Product Checkout</a>
         <a class="btn btn-secondary" id="cta-swap-guide" href="/notice/swap-guide.html" data-i18n="cta_guide">Beginner Swap Guide</a>
         <a class="btn btn-secondary" id="cta-wp" href="whitepaper.html" data-i18n="cta_wp">Read Whitepaper v1.2.1</a>
-        <a class="btn btn-secondary" href="/notice/" data-i18n="nav_notice">Notice</a>
-        <a class="btn btn-secondary" href="#tipping" data-i18n="cta_tip">Creator Tipping Widget</a>
-        <a class="btn btn-secondary" href="#support" data-i18n="cta_support">Support Project</a>
-        <a class="btn btn-secondary" href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer" data-i18n="cta_solscan">View on Solscan</a>
-        <a class="btn btn-secondary" href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer" data-i18n="cta_x">Official X (@apoppayorg)</a>
       </div>
 
       <div class="stats">
@@ -1044,6 +1039,7 @@
             <a class="btn btn-primary" id="banner-pay-btn" href="/pay.html?lang=en" data-i18n="pay_banner_cta">Open Product Checkout &rarr;</a>
             <a class="btn btn-cyan" href="/tip.html" data-i18n="pay_banner_tip">Creator Tipping Tool</a>
             <a class="btn btn-secondary" id="banner-pay-notice" href="/notice/global-checkout-launch-en.html" data-i18n="pay_banner_notice">Checkout Notice</a>
+          </div>
         </div>
         <div class="checkout-mini-grid">
           <div class="checkout-mini">
@@ -1430,10 +1426,6 @@
           cta_pay: "Global Product Checkout",
           cta_guide: "Beginner Swap Guide",
           cta_wp: "Read Whitepaper v1.2.1",
-          cta_tip: "Creator Tipping Widget",
-          cta_support: "Support Project",
-          cta_solscan: "View on Solscan",
-          cta_x: "Official X (@apoppayorg)",
           stat_supply_label: "Fixed Supply (APOPP)",
           stat_auth_val: "Revoked",
           stat_auth_label: "Mint & Freeze Authority",
@@ -1591,10 +1583,6 @@
           cta_pay: "글로벌 제품 결제창",
           cta_guide: "초보자 스왑 가이드",
           cta_wp: "백서 v1.2.1 읽기",
-          cta_tip: "비수탁 후원 위젯",
-          cta_support: "프로젝트 후원",
-          cta_solscan: "Solscan에서 보기",
-          cta_x: "공식 X (@apoppayorg)",
           stat_supply_label: "고정 총 발행량 (APOPP)",
           stat_auth_val: "폐기 완료",
           stat_auth_label: "추가 발행·동결 권한",
