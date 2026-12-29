@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APopPay ($APOPP) Whitepaper v1.2.1 — Solana Micro-Payment Protocol</title>
-  <meta name="description" content="Official APopPay ($APOPP) Whitepaper v1.2.1. AI-designed non-custodial Solana micro-payment protocol. Fixed 1T supply (Mint &amp; Freeze disabled) and Raydium Burn &amp; Earn permanent LP lock policy. Official domain: apoppay.org" />
-  <meta property="og:title" content="APopPay ($APOPP) Whitepaper v1.2.1" />
-  <meta property="og:description" content="AI-designed non-custodial micro-payment protocol on Solana. Fixed 1T supply with Mint &amp; Freeze authorities revoked and Raydium Burn &amp; Earn LP policy." />
+  <title>APopPay ($APOPP) Whitepaper v1.3 — Solana Non-Custodial Checkout &amp; Education Impact Protocol</title>
+  <meta name="description" content="Official APopPay ($APOPP) Whitepaper v1.3. Non-custodial Solana checkout &amp; tipping protocol (0% platform fee). Fixed 1T supply (Mint &amp; Freeze disabled), Raydium 50,000 LP Burn &amp; Earn permanent lock, Streamflow 20% Foundation vesting, and 30% Education Impact Pool." />
+  <meta property="og:title" content="APopPay ($APOPP) Whitepaper v1.3" />
+  <meta property="og:description" content="Non-custodial Solana global checkout &amp; creator tipping protocol with 1T fixed supply, permanent Burn &amp; Earn LP lock, Streamflow vesting, and 30% Education Impact Pool." />
   <meta property="og:url" content="https://apoppay.org/whitepaper.html" />
   <meta property="og:image" content="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
   <meta property="og:type" content="article" />
+  <link rel="canonical" href="https://apoppay.org/whitepaper.html" />
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" />
   <style>
     :root {
@@ -46,6 +47,14 @@
 
     a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #f1f5f9;
+    }
 
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 
@@ -98,7 +107,7 @@
       border: 1px solid rgba(255, 46, 147, 0.35);
     }
 
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .nav-btn {
       display: inline-flex;
       align-items: center;
@@ -196,7 +205,7 @@
       border-radius: 22px;
       padding: 36px 34px;
     }
-    .cover-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+    .cover-top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .cover-logo {
       width: 88px;
       height: 88px;
@@ -205,6 +214,7 @@
       border: 2px solid rgba(255, 46, 147, 0.55);
       box-shadow: 0 0 34px rgba(255, 46, 147, 0.4), 0 0 22px rgba(34, 211, 238, 0.22);
       background: var(--bg-alt);
+      margin-right: 4px;
     }
 
     .pill {
@@ -226,6 +236,11 @@
       color: #ff99ca;
       background: rgba(255, 46, 147, 0.14);
       border-color: rgba(255, 46, 147, 0.42);
+    }
+    .pill-edu {
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.16);
+      border-color: rgba(139, 92, 246, 0.45);
     }
 
     .cover h1 {
@@ -256,11 +271,23 @@
       border: 1px solid rgba(52, 211, 153, 0.36);
       border-left: 4px solid #34d399;
       border-radius: 10px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       font-size: 0.88rem;
       color: #d1fae5;
     }
     .status-callout strong { color: #6ee7b7; }
+
+    .impact-callout {
+      background: rgba(139, 92, 246, 0.11);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      border-left: 4px solid #a78bfa;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+      color: #ede9fe;
+    }
+    .impact-callout strong { color: #c4b5fd; }
 
     .wp-section {
       background: var(--card);
@@ -360,7 +387,7 @@
       background: rgba(255, 255, 255, 0.08);
     }
     .seg-lp { width: 50%; background: linear-gradient(90deg, #ff2e93, #d946ef); }
-    .seg-rw { width: 30%; background: linear-gradient(90deg, #8b5cf6, #3b82f6); }
+    .seg-edu { width: 30%; background: linear-gradient(90deg, #8b5cf6, #3b82f6); }
     .seg-fd { width: 20%; background: linear-gradient(90deg, #06b6d4, #22d3ee); }
 
     .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.85rem; color: var(--text-body); margin-bottom: 16px; }
@@ -397,6 +424,11 @@
       background: rgba(52, 211, 153, 0.14);
       border-color: rgba(52, 211, 153, 0.45);
       color: #6ee7b7;
+    }
+    .badge-edu {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: rgba(139, 92, 246, 0.5);
+      color: #c4b5fd;
     }
 
     .formula-box {
@@ -454,12 +486,13 @@
       .wp-section h2, .wp-section h3, td strong, .meta-v, .kpi-card .val { color: #111827 !important; }
       .wp-section p, .wp-section li, td, .cover-subtitle, .note, .meta-k { color: #374151 !important; }
       th { background: #f3f4f6 !important; color: #111827 !important; }
-      .table-wrap, .meta-box, .kpi-card, .chart-card, .formula-box, .status-callout {
+      .table-wrap, .meta-box, .kpi-card, .chart-card, .formula-box, .status-callout, .impact-callout {
         background: #f9fafb !important;
         border-color: #d1d5db !important;
         color: #111827 !important;
       }
       .sec-num, a, .pill, .badge { color: #1f2937 !important; border-color: #9ca3af !important; }
+      code { background: #f3f4f6 !important; color: #111827 !important; }
       footer { color: #4b5563 !important; border-top-color: #d1d5db !important; }
       * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     }
@@ -480,9 +513,21 @@
           <span class="en">&larr; Home</span>
           <span class="ko">&larr; 홈으로</span>
         </a>
+        <a href="pay.html" id="btn-pay" class="nav-btn">
+          <span class="en">Checkout</span>
+          <span class="ko">결제창</span>
+        </a>
+        <a href="tip.html" id="btn-tip" class="nav-btn">
+          <span class="en">Tip Widget</span>
+          <span class="ko">후원 위젯</span>
+        </a>
+        <a href="notice/" id="btn-notice" class="nav-btn">
+          <span class="en">Notices</span>
+          <span class="ko">공지</span>
+        </a>
         <button type="button" class="nav-btn" onclick="window.print()">
           <span class="en">Print / PDF</span>
-          <span class="ko">인쇄 / PDF 저장</span>
+          <span class="ko">인쇄 / PDF</span>
         </button>
         <div class="lang-toggle" role="group" aria-label="Language toggle">
           <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
@@ -498,22 +543,25 @@
       <ol>
         <li><a href="#s1"><span class="en">1. Executive Summary</span><span class="ko">1. 개요</span></a></li>
         <li><a href="#s2"><span class="en">2. Background &amp; Challenges</span><span class="ko">2. 배경 및 해결 과제</span></a></li>
-        <li><a href="#s3"><span class="en">3. Protocol Architecture</span><span class="ko">3. 솔루션 및 구조</span></a></li>
+        <li><a href="#s3"><span class="en">3. Protocol &amp; Web Tools</span><span class="ko">3. 솔루션 및 웹 도구</span></a></li>
         <li><a href="#s4"><span class="en">4. On-Chain Specifications</span><span class="ko">4. 온체인 기술 사양</span></a></li>
-        <li><a href="#s5"><span class="en">5. Tokenomics</span><span class="ko">5. 토크노믹스</span></a></li>
+        <li><a href="#s5"><span class="en">5. Tokenomics &amp; Education Impact</span><span class="ko">5. 토크노믹스 · 교육 후원</span></a></li>
         <li><a href="#s6"><span class="en">6. Fees &amp; Circular Economy</span><span class="ko">6. 수수료 및 순환 경제</span></a></li>
         <li><a href="#s7"><span class="en">7. Roadmap</span><span class="ko">7. 로드맵</span></a></li>
         <li><a href="#s8"><span class="en">8. Security &amp; Governance</span><span class="ko">8. 보안 및 권한 관리</span></a></li>
         <li><a href="#s9"><span class="en">9. Legal Notice &amp; Disclaimer</span><span class="ko">9. 법적 고지 및 면책</span></a></li>
       </ol>
       <div class="toc-meta">
-        <div><strong>Version:</strong> v1.2.1</div>
-        <div><strong>Date:</strong> 2026-12-21</div>
+        <div><strong>Version:</strong> v1.3</div>
+        <div><strong>Date:</strong> 2026-12-29</div>
         <div><strong>Network:</strong> Solana Mainnet</div>
-        <div><strong>Mint Auth:</strong> (not set)</div>
-        <div><strong>LP Policy:</strong> Burn &amp; Earn</div>
+        <div><strong>Mint / Freeze:</strong> (not set)</div>
+        <div><strong>LP Lock:</strong> 50,000 LP Burn &amp; Earn</div>
+        <div><strong>Reserve:</strong> Streamflow Locked</div>
+        <div><strong>30% Pool:</strong> Education Impact</div>
         <div><strong>Official:</strong> <a href="https://apoppay.org">apoppay.org</a></div>
         <div><strong>X:</strong> <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">@apoppayorg</a></div>
+        <div><strong>Contact:</strong> <a href="mailto:apoppay7@gmail.com">apoppay7@gmail.com</a></div>
       </div>
     </aside>
 
@@ -521,23 +569,24 @@
       <section class="cover" id="top">
         <div class="cover-top">
           <img class="cover-logo" src="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" alt="APopPay Token Logo" />
-          <span class="pill"><span class="en">Whitepaper v1.2.1 · Solana Mainnet</span><span class="ko">백서 v1.2.1 · 솔라나 메인넷</span></span>
-          <span class="pill pill-ok"><span class="en">Mint &amp; Freeze Disabled</span><span class="ko">추가 발행·동결 권한 해제 완료</span></span>
-          <span class="pill pill-burn"><span class="en">LP: Raydium Burn &amp; Earn</span><span class="ko">LP: Raydium Burn &amp; Earn 영구 잠금</span></span>
+          <span class="pill"><span class="en">Whitepaper v1.3 · Solana Mainnet</span><span class="ko">백서 v1.3 · 솔라나 메인넷</span></span>
+          <span class="pill pill-ok"><span class="en">Phase 1 Completed</span><span class="ko">1단계 온체인 구축 완료</span></span>
+          <span class="pill pill-burn"><span class="en">50,000 LP Burn &amp; Earn Locked</span><span class="ko">50,000 LP 영구 잠금 완료</span></span>
+          <span class="pill pill-edu"><span class="en">30% Education Impact Pool</span><span class="ko">30% 개발도상국 교육 후원 풀</span></span>
         </div>
         <h1>
           <span class="en">APopPay ($APOPP) Whitepaper</span>
           <span class="ko">에이팝페이(APopPay, $APOPP) 백서</span>
         </h1>
         <p class="cover-subtitle">
-          <span class="en">AI-Designed Non-Custodial Micro-Payment Protocol on Solana</span>
-          <span class="ko">AI 설계 기반 솔라나(Solana) 비수탁형 마이크로 페이먼트 프로토콜</span>
+          <span class="en">Non-Custodial Solana Global Checkout, Creator Tipping &amp; Education Impact Protocol</span>
+          <span class="ko">솔라나 기반 비수탁 글로벌 결제·크리에이터 후원 및 개발도상국 교육 후원 프로토콜</span>
         </p>
 
         <div class="meta-grid">
           <div class="meta-box">
             <div class="meta-k"><span class="en">Version / Date</span><span class="ko">문서 버전 / 기준일</span></div>
-            <div class="meta-v">v1.2.1 · 2026-12-21</div>
+            <div class="meta-v">v1.3 · 2026-12-29</div>
           </div>
           <div class="meta-box">
             <div class="meta-k"><span class="en">Network / Standard</span><span class="ko">네트워크 / 표준</span></div>
@@ -554,8 +603,8 @@
         </div>
 
         <div class="status-callout">
-          <span class="en"><strong>v1.2.1 Update (2026-12-21):</strong> Official domain <code>apoppay.org</code> is now live with Gabia DNS and HTTPS, and the non-custodial Solana Pay tipping tool preview has been added. The initial liquidity policy has been finalized to Raydium Standard AMM (CPMM) <strong><code>Burn &amp; Earn</code> permanent lock</strong> (100% LP principal non-withdrawable), strictly separating permanently locked LP principal from swap fee yields claimed via Fee Key NFT. Remaining Phase 1 milestones (wallet segregation, Raydium pool launch + <code>Burn &amp; Earn</code>, and Foundation 20% vesting lock) are tracked transparently below.</span>
-          <span class="ko"><strong>v1.2.1 업데이트 (2026-12-21):</strong> 공식 도메인 <code>apoppay.org</code>의 가비아 DNS·HTTPS 정식 연결이 완료되었으며, 비수탁형 Solana Pay 후원 위젯 생성기 프리뷰가 반영되었습니다. 초기 유동성 정책은 Raydium Standard AMM(CPMM) <strong><code>Burn &amp; Earn</code> 영구 잠금</strong>(LP 원금 100% 회수 불가)으로 확정되어, 영구 보존되는 유동성 원금과 Fee Key NFT로 정산되는 거래 수수료 수익분을 명확히 분리했습니다. 남은 1단계 항목(지갑 3분리, Raydium 풀 개설·영구 잠금, 재단 20% 베스팅 잠금)은 진행 예정 상태로 투명하게 구분 표기했습니다.</span>
+          <span class="en"><strong>v1.3 Update (2026-12-29):</strong> All Phase 1 on-chain milestones are now complete—including 3-wallet segregation, Raydium CPMM <code>50,000 LP</code> permanent <code>Burn &amp; Earn</code> lock (2026-12-23), Streamflow non-cancelable Foundation Reserve lock (<code>199.6207B APOPP</code>, 2026-12-24), and verified token profiles on Solana Explorer and Solscan. Global non-custodial web tools (<code>pay.html</code>, <code>tip.html</code>) and the bilingual <code>/notice/</code> archive are live on <code>apoppay.org</code>. Most notably, the 30% allocation (300B APOPP) has been formally repositioned as the <strong>Education Impact Pool</strong>—channeling protocol-owned resources into verified educational sponsorships in developing countries tied to verified active widget adoption, rather than direct installer payouts.</span>
+          <span class="ko"><strong>v1.3 주요 업데이트 (2026-12-29):</strong> 지갑 3분리 예치, Raydium CPMM <code>50,000 LP</code> <code>Burn &amp; Earn</code> 영구 잠금(2026-12-23), 재단 예비비 20% Streamflow 온체인 베스팅 잠금(실락업 <code>199.6207B APOPP</code>, 2026-12-24), Solana Explorer 및 Solscan 프로필·로고 등록까지 <strong>1단계 온체인 기초 구축이 모두 완료</strong>되었습니다. 또한 글로벌 제품 결제창(<code>pay.html</code>), 후원 위젯(<code>tip.html</code>), 한·영 공지 아카이브(<code>/notice/</code>)가 정식 가동되었습니다. 특히 기존 30%(3,000억 개) 물량은 설치자 직접 보상의 어뷰징을 원천 차단하고 실질적 사회적 가치를 만들기 위해, 검증된 활성 설치 채널 수와 연동하여 개발도상국 교육을 지원하는 <strong>교육 후원 풀(Education Impact Pool)</strong>로 공식 전환되었습니다.</span>
         </div>
       </section>
 
@@ -564,29 +613,31 @@
         <div class="sec-num">Section 01</div>
         <h2><span class="en">Executive Summary</span><span class="ko">개요 (Executive Summary)</span></h2>
         <div class="en">
-          <p><strong>APopPay (ticker: APOPP)</strong> is a Solana-based, non-custodial micro-payment protocol designed to streamline small creator tips and peer-to-peer digital transfers across blogs, web content, and social networks.</p>
-          <p>Legacy online tipping and checkout rails impose fixed processing fees, minimum charge thresholds, delayed settlement cycles, and centralized custody—making them poorly suited for lightweight, one-off micropayments. By combining Solana&rsquo;s low transaction fees and fast finality with Solana Pay QR links and Blinks-oriented actions, APopPay aims to enable direct wallet-to-wallet settlement without custodial balances or electronic money deposits.</p>
+          <p><strong>APopPay (ticker: APOPP)</strong> is a Solana-based, 100% non-custodial global checkout and micro-payment protocol built for solo sellers, bloggers, and digital creators across blogs, websites, and social media.</p>
+          <p>Legacy payment gateways and social tipping platforms impose steep percentage cuts (often 20&ndash;50% on creator platforms), cross-border FX fees, merchant approval hurdles, and multi-day settlement delays. APopPay eliminates intermediaries through static, serverless browser tools (<code>pay.html</code> and <code>tip.html</code>) powered by Solana Pay—enabling <strong>0% platform fee</strong>, direct wallet-to-wallet settlement in roughly 1 second without custodial deposits or electronic money accounts.</p>
+          <p>Beyond zero-fee utility, APopPay connects real-world web adoption to social impact: 30% of the fixed supply (<code>300B APOPP</code>) is ring-fenced in the <strong>Education Impact Pool</strong> to fund verified educational sponsorships in developing countries on a 48-month tapering cap schedule linked to verified active widget channels.</p>
         </div>
         <div class="ko">
-          <p><strong>에이팝페이(APopPay, 심볼: APOPP)</strong>는 블로그, 웹 콘텐츠, 소셜 네트워크(SNS) 전반에서 소액 후원과 디지털 전송을 간편하게 처리할 수 있도록 설계된 <strong>솔라나 기반 비수탁형(Non-Custodial) 마이크로 페이먼트 프로토콜</strong>입니다.</p>
-          <p>기존 온라인 후원·결제 시스템은 높은 결제대행(PG) 수수료, 최소 결제 금액 제한, 느린 정산 주기, 중앙화된 자금 보관 구조 때문에 1회성 소액 팁핑(Tipping)에 적합하지 않았습니다. APopPay는 솔라나의 낮은 네트워크 수수료와 빠른 최종성, Solana Pay QR 및 링크 기반 온체인 액션(Blinks) 구조를 결합해 별도 예치나 선불 충전 없이 지갑 간(P2P) 직접 정산되는 초소액 전송 환경을 구현하는 것을 목표로 합니다.</p>
+          <p><strong>에이팝페이(APopPay, 심볼: APOPP)</strong>는 블로그, 웹사이트, SNS에서 활동하는 1인 셀러와 크리에이터를 위해 설계된 <strong>솔라나 기반 100% 비수탁형 글로벌 결제·마이크로 후원 프로토콜</strong>입니다.</p>
+          <p>기존 해외 결제대행(PG)과 대형 SNS 후원 시스템은 높은 수수료(크리에이터 플랫폼 기준 20~50%), 환전 비용, 까다로운 입점 심사, 며칠 이상의 정산 지연이라는 구조적 장벽을 가집니다. APopPay는 별도 서버와 회원가입 없이 브라우저에서 즉시 작동하는 <code>pay.html</code>(글로벌 제품 결제창)과 <code>tip.html</code>(후원 위젯)을 통해 <strong>플랫폼 수수료 0%</strong>, 약 1초 내 지갑 간(P2P) 직접 정산 환경을 제공합니다.</p>
+          <p>나아가 APopPay는 실사용 확산과 사회공헌을 하나로 연결합니다. 총발행량의 30%(3,000억 개)는 설치자 개인에게 돌려주는 단순 에어드랍 대신, 검증된 활성 설치 채널 확산과 연동해 개발도상국 교육을 지원하는 <strong>교육 후원 풀(Education Impact Pool)</strong>로 분리 운영됩니다.</p>
         </div>
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="label"><span class="en">Protocol Scope</span><span class="ko">프로젝트 성격</span></div>
-            <div class="val"><span class="en">AI-designed Solana micro-payment &amp; creator tipping protocol</span><span class="ko">AI 설계 기반 솔라나 마이크로 페이먼트·크리에이터 팁핑 프로토콜</span></div>
+            <div class="label"><span class="en">Core Utility</span><span class="ko">핵심 도구</span></div>
+            <div class="val"><span class="en">0% platform fee global checkout (<code>pay.html</code>) &amp; tipping widget (<code>tip.html</code>)</span><span class="ko">플랫폼 수수료 0% 글로벌 제품 결제창(<code>pay.html</code>) · 후원 위젯(<code>tip.html</code>)</span></div>
           </div>
           <div class="kpi-card">
             <div class="label"><span class="en">Official Channels</span><span class="ko">공식 채널</span></div>
-            <div class="val"><span class="en">apoppay.org &amp; @apoppayorg (apoppay.com is unrelated / third-party held)</span><span class="ko">apoppay.org · @apoppayorg (apoppay.com은 타인 선점·무관)</span></div>
+            <div class="val"><span class="en">apoppay.org · @apoppayorg · apoppay7@gmail.com (apoppay.com unrelated)</span><span class="ko">apoppay.org · @apoppayorg · apoppay7@gmail.com (apoppay.com 무관)</span></div>
           </div>
           <div class="kpi-card">
-            <div class="label"><span class="en">Supply &amp; Authorities</span><span class="ko">발행 총량 및 권한</span></div>
-            <div class="val"><span class="en">Standard SPL · 1T APOPP (6 dec) · Mint &amp; Freeze: (not set)</span><span class="ko">일반 SPL · 총 1조 개 (소수점 6) · Mint·Freeze: (not set)</span></div>
+            <div class="label"><span class="en">Supply &amp; On-Chain Locks</span><span class="ko">공급량 및 온체인 잠금</span></div>
+            <div class="val"><span class="en">1T fixed (Mint/Freeze revoked) · 50,000 LP Burn &amp; Earn · 20% Streamflow locked</span><span class="ko">1조 개 고정(Mint·Freeze 폐기) · 50,000 LP 영구 잠금 · 재단 20% Streamflow 잠금</span></div>
           </div>
           <div class="kpi-card">
-            <div class="label"><span class="en">Core Principles</span><span class="ko">경제 구조 및 원칙</span></div>
-            <div class="val"><span class="en">50% LP (Burn &amp; Earn) / 30% Rewards / 20% Reserve · Non-custodial P2P</span><span class="ko">LP 50%(영구 잠금) · 리워드 30% · 재단 20% · 비수탁 P2P · 전자화폐·수익 보장 배제</span></div>
+            <div class="label"><span class="en">Social Impact &amp; Compliance</span><span class="ko">사회공헌 및 비수탁 원칙</span></div>
+            <div class="val"><span class="en">30% Education Impact Pool (self-funded grants) · Non-custodial P2P · No ROI promises</span><span class="ko">30% 교육 후원 풀(자체 재원 지원) · 비수탁 P2P · 전자화폐·투자수익 보장 배제</span></div>
           </div>
         </div>
       </section>
@@ -596,21 +647,21 @@
         <div class="sec-num">Section 02</div>
         <h2><span class="en">Background &amp; Problem Statement</span><span class="ko">배경 및 해결 과제</span></h2>
         <div class="en">
-          <p>Lightweight appreciation tips and micro-value content unlocks play an expanding role in the creator economy, yet existing payment rails introduce four structural hurdles:</p>
+          <p>Independent digital sellers and global creators face four persistent barriers when accepting cross-border payments and lightweight tips:</p>
           <ul>
-            <li><strong>Fee structures hostile to micro-amounts:</strong> Card processors, mobile checkout services, and platform intermediaries often combine fixed per-transaction fees with high percentage cuts, eroding small tips below a dollar.</li>
-            <li><strong>Platform lock-in and settlement delays:</strong> Closed point systems expose creators to platform policy changes or account suspension risks, while cross-border payouts typically require several business days.</li>
-            <li><strong>Custodial risk and operating overhead:</strong> Holding user funds in pooled wallets or subsidizing network gas introduces security exposure, regulatory complexity, and ongoing operational costs.</li>
-            <li><strong>High UX friction in Web3 payments:</strong> Standard crypto transfers require copying long wallet addresses and selecting networks manually—creating steep drop-off for everyday blog and social media readers.</li>
+            <li><strong>High platform splits and micro-payment friction:</strong> Traditional card processors, cross-border gateways, and social media tipping features often deduct 20&ndash;50% or impose fixed per-transaction minimums that erase small purchases and tips.</li>
+            <li><strong>Platform lock-in, eligibility thresholds, and payout delays:</strong> Creators frequently must meet follower quotas or business registration requirements, remain vulnerable to sudden policy changes, and wait days or weeks for cross-border settlements.</li>
+            <li><strong>Custodial risk and server overhead:</strong> Operating centralized payment wallets or holding user deposits introduces security liabilities, regulatory complexity, and ongoing server costs.</li>
+            <li><strong>Abuse in conventional token incentives:</strong> Direct token-per-install or transaction-cashback rewards routinely attract Sybil spam (empty sites, wash trading, immediate sell-offs), draining liquidity without building real merchant adoption.</li>
           </ul>
         </div>
         <div class="ko">
-          <p>디지털 콘텐츠 생태계에서는 창작자와 독자 사이의 가벼운 감사 표현이나 초소액 정보 후원이 점차 중요해지고 있지만, 기존 결제 인프라는 다음과 같은 구조적 한계를 가집니다.</p>
+          <p>국경 없이 디지털 상품과 콘텐츠를 제공하는 1인 셀러와 크리에이터는 기존 결제·후원 환경에서 다음 네 가지 한계에 직면해 있습니다.</p>
           <ul>
-            <li><strong>소액 결제에 불리한 수수료 구조:</strong> 카드·간편결제·플랫폼 중개 방식은 건당 고정 수수료와 높은 정산 수수료 비율 때문에 수백 원 이하 단위의 초소액 후원에서 실질 수취액이 크게 줄어듭니다.</li>
-            <li><strong>플랫폼 종속과 긴 정산 지연:</strong> 특정 플랫폼 내부 포인트로 후원을 모으는 경우 플랫폼 정책 변경·계정 정지 리스크가 따르며, 국경 간 정산에는 보통 며칠 이상이 소요됩니다.</li>
-            <li><strong>중앙 수탁(Custodial) 및 운영 부담:</strong> 서비스 운영자가 사용자 자금을 임시 보관하거나 트랜잭션 가스비를 대납하는 구조는 해킹·분실·규제 리스크와 운영 비용 부담을 동시에 키웁니다.</li>
-            <li><strong>웹3 송금의 높은 진입장벽:</strong> 기존 암호화폐 송금은 긴 지갑 주소 복사·붙여넣기와 복잡한 네트워크 선택 과정을 요구해 일반 블로그·SNS 독자가 즉시 활용하기 어렵습니다.</li>
+            <li><strong>높은 수수료와 소액 결제 비효율:</strong> 카드 결제망, 해외 결제대행, 대형 SNS 후원 기능은 20~50%에 달하는 수익 배분이나 건당 고정 수수료를 부과해 소액 결제·후원의 실질 수취액을 크게 낮춥니다.</li>
+            <li><strong>입점 장벽과 긴 정산 지연:</strong> 팔로워 조건·사업자 심사·플랫폼 계정 종속 리스크가 따르며, 해외 고객 대금 정산에는 수일에서 수주가 걸립니다.</li>
+            <li><strong>중앙 수탁(Custodial) 및 서버 운영 리스크:</strong> 운영자가 이용자 자금을 임시 보관하거나 서버에서 결제를 중개하는 구조는 해킹·분실 위험, 규제 부담, 고정 인프라 비용을 동시에 키웁니다.</li>
+            <li><strong>기존 토큰 보상의 어뷰징 취약성:</strong> 단순 설치 보상이나 거래 캐시백을 설치자에게 직접 지급하면 깡통 블로그 도배·자전거래·수령 즉시 매도가 발생해 생태계 유동성만 훼손됩니다.</li>
           </ul>
         </div>
       </section>
@@ -618,41 +669,51 @@
       <!-- Section 3 -->
       <section class="wp-section" id="s3">
         <div class="sec-num">Section 03</div>
-        <h2><span class="en">Solution &amp; Protocol Architecture</span><span class="ko">솔루션 및 프로토콜 구조</span></h2>
+        <h2><span class="en">Solution &amp; Serverless Web Tools</span><span class="ko">솔루션 및 무서버 웹 도구 구조</span></h2>
         <div class="en">
-          <p>APopPay abstracts blockchain mechanics behind simple buttons, QR codes, and links while leaving asset custody strictly in users&rsquo; wallets.</p>
-          <h3>3.1 Non-Custodial P2P Direct Settlement (Not Electronic Money)</h3>
+          <p>APopPay runs entirely as static, serverless open web tools hosted on GitHub Pages (<code>apoppay.org</code>), ensuring zero custodial exposure and zero platform fees while simplifying Solana Pay into copy-paste cards and QR codes.</p>
+          <h3>3.1 Non-Custodial P2P Direct Settlement (Not a PG or Electronic Money)</h3>
           <ul>
-            <li>Tips and transfers move directly from the supporter&rsquo;s wallet to the creator&rsquo;s wallet (or a designated on-chain program account).</li>
-            <li>APopPay is strictly a <strong>non-custodial on-chain utility protocol</strong>—not legally an electronic money or prepaid payment instrument. The protocol does not accept fiat deposits, hold user balances, or promise fiat redemption, and senders pay their own Solana network fees by default.</li>
+            <li>Every purchase or tip moves directly from the payer&rsquo;s wallet to the seller&rsquo;s or creator&rsquo;s public Solana wallet.</li>
+            <li>APopPay is strictly a <strong>non-custodial front-end utility protocol</strong>—not a payment gateway (PG), remittance agency, electronic money issuer, or prepaid payment instrument. The protocol never collects fiat deposits, custodies funds, or intermediates settlements. Senders pay standard Solana network gas fees directly (~$0.00025 typical), and sellers bear sole responsibility for order fulfillment, customer support, and local tax/legal compliance.</li>
           </ul>
-          <h3>3.2 Embedded Blog &amp; SNS Tipping (Solana Pay &amp; Blinks-Oriented)</h3>
+          <h3>3.2 Global Product Checkout (<code>apoppay.org/pay.html</code>)</h3>
           <ul>
-            <li>Creators can already generate non-custodial Solana Pay QR codes and HTML tipping buttons directly on <code>apoppay.org</code> for blogs (such as Tistory and independent sites), with Solana Blinks-compatible action links planned in Phase 2.</li>
-            <li>As reflected in the on-chain token metadata, APopPay targets a near-instant (~0.2-second perceived interaction) tipping flow. Actual on-chain confirmation times generally vary from hundreds of milliseconds to a few seconds depending on Solana network congestion.</li>
+            <li><strong>Live USD/KRW Pricing &amp; Multi-Asset Support:</strong> Sellers enter their public Solana wallet, product title, and USD/KRW price. Buyers can settle in <code>APOPP</code> (with an optional seller-configured 0&ndash;15% discount), <code>USDC</code>, <code>USDT</code>, or <code>SOL</code> using real-time market feeds.</li>
+            <li><strong>Flexible Signing &amp; Built-in Swap Access:</strong> Supports Solana Pay QR codes, mobile wallet deep links, desktop Phantom direct signing with on-chain order reference (<code>Memo</code>), manual transfer fallback, and integrated Jupiter/Phantom/Raydium swap entry points.</li>
+            <li><strong>Zero-JS HTML Embed Cards:</strong> Generates clean, script-free HTML checkout cards and downloadable PNG QR codes compatible with Tistory, Blogger, WordPress, Notion embeds, and standalone websites.</li>
           </ul>
-          <h3>3.3 Scalability &amp; Compatibility</h3>
+          <h3>3.3 Creator Tipping Widget (<code>apoppay.org/tip.html</code>)</h3>
           <ul>
-            <li><strong>6-decimal precision:</strong> Pairing a 1-trillion token supply with 6 decimals enables transfers down to <code>0.000001 APOPP</code> for fine-grained tipping and micro-reward accounting.</li>
-            <li><strong>Standard SPL token design:</strong> Avoiding complex transfer hooks or custom token extensions helps maintain broad compatibility across Solana wallets (such as Phantom), DEXs (such as Raydium), and block explorers.</li>
+            <li>Enables any blogger or creator—without follower thresholds or account registration—to generate 0% platform fee Solana Pay tipping links, zero-JS HTML buttons, and PNG QR codes in under a minute.</li>
+          </ul>
+          <h3>3.4 Standard SPL Compatibility &amp; Precision</h3>
+          <ul>
+            <li><strong>6-decimal precision:</strong> Combining a 1-trillion supply with <code>Decimals: 6</code> enables granular micro-settlements down to <code>0.000001 APOPP</code>.</li>
+            <li><strong>Standard SPL design:</strong> Free of custom transfer hooks or transfer taxes (0% transfer fee), maintaining broad compatibility across Phantom, Raydium, Jupiter, Solana Explorer, and Solscan.</li>
           </ul>
         </div>
         <div class="ko">
-          <p>APopPay는 복잡성을 버튼·QR·링크 뒤에 숨기면서 자산 통제권은 사용자 지갑에 남기는 비수탁형 마이크로 페이먼트 아키텍처를 지향합니다.</p>
-          <h3>3.1 비수탁형 P2P 직접 정산 (전자화폐·선불충전 비해당)</h3>
+          <p>APopPay는 GitHub Pages(<code>apoppay.org</code>) 위에서 별도 백엔드 서버 없이 작동하는 정적 비수탁 웹 도구를 제공하여, 수탁 위험과 플랫폼 수수료를 모두 0%로 낮추고 Solana Pay를 복사·붙여넣기 수준의 간편한 UX로 구현합니다.</p>
+          <h3>3.1 비수탁형 P2P 직접 정산 (PG사·송금대행·전자화폐 비해당)</h3>
           <ul>
-            <li>모든 후원·전송은 후원자 지갑에서 창작자 지갑(또는 지정된 온체인 프로그램 계정)으로 <strong>직접 전송</strong>됩니다.</li>
-            <li>APopPay는 법률상 <strong>전자화폐나 선불전자지급수단이 아닌 비수탁형 유틸리티 프로토콜</strong>입니다. 운영 주체는 원화 등 법정화폐를 수취하거나 이용자 잔액을 서버에 보관하지 않으며, 네트워크 수수료(가스비)도 기본적으로 송신자 본인이 부담합니다.</li>
+            <li>모든 결제와 후원은 구매자·후원자 지갑에서 판매자·크리에이터의 공개 솔라나 지갑으로 <strong>직접 전송</strong>됩니다.</li>
+            <li>APopPay는 <strong>결제대행(PG), 해외 송금 대행, 전자화폐, 선불전자지급수단이 아닌 비수탁형 오픈 웹 도구</strong>입니다. 운영 주체는 법정화폐를 수취하거나 이용자 자금을 보관·중개하지 않으며, 네트워크 가스비(통상 ~$0.00025 수준)는 송신자 본인이 부담합니다. 상품 인도, 환불, 세무 및 관련 법규 준수 책임은 판매자 본인에게 있습니다.</li>
           </ul>
-          <h3>3.2 블로그·SNS 임베디드 팁핑 (Solana Pay · Blinks 연동)</h3>
+          <h3>3.2 글로벌 제품 결제창 (<code>apoppay.org/pay.html</code>)</h3>
           <ul>
-            <li>창작자는 <code>apoppay.org</code>의 비수탁 후원 위젯 생성기를 통해 티스토리·독립 블로그용 <strong>Solana Pay QR 및 HTML 후원 버튼</strong>을 바로 생성할 수 있으며, 2단계에서 Solana Blinks 호환 액션 링크를 확장할 계획입니다.</li>
-            <li>토큰 메타데이터에 명시된 대로 약 0.2초대 수준의 체감 즉각 반응·초고속 팁핑 경험을 지향합니다(실제 온체인 확정 시간은 솔라나 네트워크 혼잡도에 따라 일반적으로 수백 밀리초~수 초 수준으로 달라질 수 있습니다).</li>
+            <li><strong>실시간 USD/KRW 시세 연동 및 다중 자산 결제:</strong> 판매자가 공개 솔라나 지갑 주소, 상품명, USD/KRW 가격만 입력하면 실시간 시세에 맞춰 <code>APOPP</code>(판매자 설정 0~15% 할인 옵션 지원), <code>USDC</code>, <code>USDT</code>, <code>SOL</code> 결제를 지원합니다.</li>
+            <li><strong>다중 서명 방식 및 스왑 연계:</strong> Solana Pay QR, 모바일 지갑 연동, PC 팬텀 직접 서명(온체인 주문번호 <code>Memo</code> 기록), 수동 송금 안내 및 Jupiter·Phantom·Raydium 스왑 진입 기능을 내장했습니다.</li>
+            <li><strong>무스크립트(Zero-JS) HTML 결제 카드:</strong> 자바스크립트 없이 티스토리, 구글 블로거, 워드프레스, 독립 사이트에 바로 붙일 수 있는 HTML 결제 카드와 PNG QR 이미지를 즉시 생성합니다.</li>
           </ul>
-          <h3>3.3 다중 계층 확장성</h3>
+          <h3>3.3 크리에이터 후원 위젯 (<code>apoppay.org/tip.html</code>)</h3>
           <ul>
-            <li><strong>소수점 6자리 설계:</strong> 1조 개 공급량과 <code>Decimals: 6</code> 구조로 최소 <code>0.000001 APOPP</code> 단위까지 세분화할 수 있어 마이크로 후원·리워드 정밀 분배에 적합합니다.</li>
-            <li><strong>표준 SPL 호환:</strong> 복잡한 전송 훅이나 특수 확장을 배제한 일반 SPL 표준을 채택해 팬텀(Phantom) 등 주요 솔라나 지갑, Raydium 같은 탈중앙화 거래소(DEX), 블록 탐색기와 높은 호환성을 확보합니다.</li>
+            <li>팔로워 조건이나 회원가입 없이 누구나 1분 만에 플랫폼 수수료 0% Solana Pay 후원 링크, 무스크립트 HTML 버튼, QR 코드를 만들어 블로그와 SNS에 적용할 수 있습니다.</li>
+          </ul>
+          <h3>3.4 표준 SPL 호환성 및 초소액 정밀도</h3>
+          <ul>
+            <li><strong>소수점 6자리 설계:</strong> 총발행량 1조 개와 <code>Decimals: 6</code> 구조로 최소 <code>0.000001 APOPP</code> 단위까지 정밀한 마이크로 결제가 가능합니다.</li>
+            <li><strong>일반 SPL · 전송세 0%:</strong> 복잡한 전송 훅이나 토큰 확장 기능을 배제해 팬텀, Raydium, Jupiter, Solana Explorer, Solscan과 폭넓게 호환됩니다.</li>
           </ul>
         </div>
       </section>
@@ -660,16 +721,16 @@
       <!-- Section 4 -->
       <section class="wp-section" id="s4">
         <div class="sec-num">Section 04</div>
-        <h2><span class="en">On-Chain Technical Specifications</span><span class="ko">온체인 기술 사양 및 검증 정보</span></h2>
-        <p class="en">Live parameters deployed and verified on Solana Mainnet (authority check 2026-12-20; LP policy &amp; domain live status updated 2026-12-21). Every entry can be independently verified on public block explorers.</p>
-        <p class="ko">솔라나 메인넷에 실제 발행·등록 및 권한 검증이 완료된 온체인 사양입니다(2026-12-20 권한 검증 · 2026-12-21 LP 정책 및 도메인 정식 배포 반영). 모든 값은 공개 블록 탐색기에서 직접 확인할 수 있습니다.</p>
+        <h2><span class="en">On-Chain Technical Specifications</span><span class="ko">온체인 기술 사양 및 검증 현황</span></h2>
+        <p class="en">Verified parameters deployed on Solana Mainnet (as of 2026-12-29). All mint, authority, liquidity lock, and vesting records are independently auditable via public block explorers and the official <a href="notice/">/notice/ archive</a>.</p>
+        <p class="ko">2026-12-29 기준 솔라나 메인넷에 배포·검증 완료된 온체인 기술 사양입니다. 모든 권한 폐기, LP 영구 잠금, Streamflow 베스팅 내역은 공개 블록 탐색기 및 공식 <a href="notice/">공지 아카이브(/notice/)</a>에서 누구나 직접 검증할 수 있습니다.</p>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th><span class="en">Parameter</span><span class="ko">항목</span></th>
-                <th><span class="en">On-Chain Value &amp; Status</span><span class="ko">온체인 등록 값 및 상태</span></th>
+                <th><span class="en">On-Chain Value &amp; Verified Status</span><span class="ko">온체인 등록 값 및 검증 상태</span></th>
               </tr>
             </thead>
             <tbody>
@@ -679,7 +740,7 @@
               </tr>
               <tr>
                 <td><strong><span class="en">Network / Standard</span><span class="ko">네트워크 / 토큰 표준</span></strong></td>
-                <td>Solana Mainnet · SPL Standard (<code>Token Extensions: FALSE</code>)</td>
+                <td>Solana Mainnet · Standard SPL (<code>Token Extensions: FALSE</code> · Transfer Tax: <code>0%</code>)</td>
               </tr>
               <tr>
                 <td><strong><span class="en">Token Program</span><span class="ko">토큰 프로그램 ID</span></strong></td>
@@ -704,7 +765,7 @@
                 </td>
               </tr>
               <tr>
-                <td><strong><span class="en">Issuer / Update Authority / Creator</span><span class="ko">발행·권한 지갑</span></strong></td>
+                <td><strong><span class="en">Issuer / Update Authority</span><span class="ko">발행·메타데이터 권한 지갑</span></strong></td>
                 <td>
                   <span class="mono" id="v-auth">HDh6uojznPYfabpGWXQP1xNKpeEGwcCCft5LzwRhrchE</span>
                   <button type="button" class="copy-inline" onclick="copyText('v-auth', this)">Copy</button>
@@ -719,16 +780,12 @@
                 </td>
               </tr>
               <tr>
-                <td><strong><span class="en">Royalty / Creator Share</span><span class="ko">로열티 / 창작자 설정</span></strong></td>
-                <td><code>sellerFeeBasisPoints: 0</code> · <code>verified: 1</code> · <code>share: 100</code></td>
-              </tr>
-              <tr>
                 <td><strong>Mint Authority</strong></td>
                 <td>
                   <span class="badge badge-ok">(not set) · <span class="en">Permanently Revoked</span><span class="ko">영구 폐기 완료</span></span>
                   <div class="note">
-                    <span class="en">Confirmed via <code>spl-token display</code> (2026-12-20). No additional APOPP tokens can be minted. Auditable on Solscan via the <code>SetAuthority</code> transaction.</span>
-                    <span class="ko">2026-12-20 <code>spl-token display</code> 조회로 영구 폐기 확인. 향후 추가 발행이 불가능하며, Solscan 내 <code>SetAuthority</code> 트랜잭션으로 검증할 수 있습니다.</span>
+                    <span class="en">Verified 2026-12-20. No additional APOPP tokens can ever be minted.</span>
+                    <span class="ko">2026-12-20 검증 완료. 향후 추가 발행이 원천 불가능합니다.</span>
                   </div>
                 </td>
               </tr>
@@ -736,59 +793,95 @@
                 <td><strong>Freeze Authority</strong></td>
                 <td>
                   <span class="badge badge-ok">(not set) · <span class="en">Disabled</span><span class="ko">미설정</span></span>
-                  <span class="en">Confirmed via <code>spl-token display</code> (2026-12-20).</span>
-                  <span class="ko">2026-12-20 <code>spl-token display</code> 조회로 미설정 확인.</span>
+                  <span class="en">Verified 2026-12-20. Holder accounts cannot be arbitrarily frozen.</span>
+                  <span class="ko">2026-12-20 검증 완료. 보유자 계정 임의 동결 불가.</span>
                 </td>
               </tr>
               <tr>
-                <td><strong><span class="en">LP Lock Policy</span><span class="ko">LP 잠금 정책</span></strong></td>
+                <td><strong><span class="en">LP Lock Status (50%)</span><span class="ko">LP 영구 잠금 현황 (50%)</span></strong></td>
                 <td>
-                  <span class="badge badge-active">Raydium Burn &amp; Earn</span>
-                  <span class="en">Standard AMM (CPMM) <code>APOPP-SOL</code> pool · 100% initial LP permanent lock (principal non-withdrawable); Pool ID, lock Tx, and Fee Key NFT address to be published upon pool launch.</span>
-                  <span class="ko">Standard AMM(CPMM) <code>APOPP-SOL</code> 풀 · 초기 LP 100% 영구 잠금(원금 회수 불가). 풀 개설 직후 Pool ID, 잠금 Tx, Fee Key NFT 주소를 공개합니다.</span>
+                  <span class="badge badge-ok"><span class="en">Completed · 50,000 LP Locked</span><span class="ko">완료 · 50,000 LP 영구 잠금</span></span>
+                  <div style="margin-top:6px;">
+                    <span class="en"><strong>Raydium CPMM Vault Authority:</strong> </span>
+                    <span class="ko"><strong>Raydium CPMM 볼트 권한 주소:</strong> </span>
+                    <span class="mono" id="v-lp">GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL</span>
+                    <button type="button" class="copy-inline" onclick="copyText('v-lp', this)">Copy</button>
+                    <a href="https://solscan.io/account/GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-size:0.8rem;">Solscan &nearr;</a>
+                  </div>
+                  <div class="note">
+                    <span class="en">Completed 2026-12-23 on Raydium Standard AMM (CPMM) <code>APOPP-SOL</code> pool via <strong><code>Burn &amp; Earn</code></strong> (100% initial LP principal permanently non-withdrawable; 0.21% LP swap fee yield claimable via Fee Key NFT). The address above is Raydium&rsquo;s official CPMM Vault Authority holding the locked pool reserves; detailed Pool ID &amp; Tx records are archived on <a href="index.html">apoppay.org</a> and <a href="notice/">/notice/</a>.</span>
+                    <span class="ko">2026-12-23 Raydium Standard AMM(CPMM) <code>APOPP-SOL</code> 풀 개설 및 <strong><code>Burn &amp; Earn</code></strong> 영구 잠금 완료(초기 LP 원금 100% 회수 불가, 0.21% 거래 수수료만 Fee Key NFT로 분리 수령). 위 주소는 솔스캔 홀더 목록에 표시되는 Raydium 공식 CPMM 볼트 권한 주소이며, 세부 Pool ID·트랜잭션은 <a href="index.html">메인 검증표</a> 및 <a href="notice/">공지 아카이브</a>에서 확인할 수 있습니다.</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span class="en">Education Impact Pool (30%)</span><span class="ko">교육 후원 풀 보관 (30%)</span></strong></td>
+                <td>
+                  <span class="badge badge-edu"><span class="en">Segregated Vault Active</span><span class="ko">독립 전용 지갑 분리 완료</span></span>
+                  <div style="margin-top:6px;">
+                    <span class="mono" id="v-edu">Hb29NpdvNXGkQTFecuThLBgwYm26e4uSsjiEEvep4awN</span>
+                    <button type="button" class="copy-inline" onclick="copyText('v-edu', this)">Copy</button>
+                    <a href="https://solscan.io/account/Hb29NpdvNXGkQTFecuThLBgwYm26e4uSsjiEEvep4awN" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-size:0.8rem;">Solscan &nearr;</a>
+                  </div>
+                  <div class="note">
+                    <span class="en"><code>300,000,000,000 APOPP</code> held in a dedicated, role-separated non-custodial Phantom vault wallet strictly isolated from issuer and daily-use wallets.</span>
+                    <span class="ko"><code>300,000,000,000 APOPP</code> 전량을 발행자·일상 지갑과 분리된 독립 전용 팬텀 금고 지갑에 보관 중입니다.</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span class="en">Foundation Reserve (20%)</span><span class="ko">재단 예비비 베스팅 (20%)</span></strong></td>
+                <td>
+                  <span class="badge badge-ok"><span class="en">Completed · Streamflow Locked</span><span class="ko">완료 · Streamflow 락업</span></span>
+                  <div style="margin-top:6px;">
+                    <span class="en"><strong>Streamflow Locked Holder Account:</strong> </span>
+                    <span class="ko"><strong>Streamflow 락업 보관 주소:</strong> </span>
+                    <span class="mono" id="v-res">4wsoNjHmwc6iQH9FTmmXuKxBbTXftCfSFeZhhLLkjGdK</span>
+                    <button type="button" class="copy-inline" onclick="copyText('v-res', this)">Copy</button>
+                    <a href="https://solscan.io/account/4wsoNjHmwc6iQH9FTmmXuKxBbTXftCfSFeZhhLLkjGdK" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-size:0.8rem;">Solscan &nearr;</a>
+                  </div>
+                  <div class="note">
+                    <span class="en">Locked 2026-12-24 via Streamflow on-chain vesting (<code>199.6207B APOPP</code> net locked after 0.19% Streamflow protocol fee; non-cancelable &amp; non-transferable). Full cliff until <strong>2027-07-01</strong>, followed by 30-month equal monthly linear release.</span>
+                    <span class="ko">2026-12-24 Streamflow 온체인 베스팅 잠금 완료(프로토콜 수수료 0.19% 차감 후 실락업 <code>199.6207B APOPP</code>, 취소·양도 불가). <strong>2027-07-01</strong>까지 완전 잠금(Cliff) 후 30개월간 매월 균등 해제.</span>
+                  </div>
                 </td>
               </tr>
               <tr>
                 <td><strong>Metadata Mutability (<code>isMutable</code>)</strong></td>
                 <td>
                   <code>1</code>
-                  <span class="en">(Mutable — lock status to be reviewed once official domain assets stabilize.)</span>
-                  <span class="ko">(수정 가능 — 공식 도메인 자산 안정화 후 잠금 여부 검토 예정)</span>
+                  <span class="en">(Retained during early growth in case permanent storage migration such as Arweave/IPFS is adopted; final lock decision will be publicly announced.)</span>
+                  <span class="ko">(초기 성장기 중 Arweave/IPFS 등 영구 스토리지 이전 필요에 대비해 유지 중이며, 최종 잠금 시 공식 공지 예정)</span>
                 </td>
               </tr>
               <tr>
-                <td><strong><span class="en">Metadata Flags</span><span class="ko">부가 메타데이터 플래그</span></strong></td>
-                <td><code>primarySaleHappened: 0</code> · <code>editionNonce: 255</code></td>
-              </tr>
-              <tr>
-                <td><strong><span class="en">Official Channels</span><span class="ko">공식 웹사이트 / X</span></strong></td>
+                <td><strong><span class="en">Explorer &amp; Profile Status</span><span class="ko">블록 탐색기 프로필 등록</span></strong></td>
                 <td>
-                  <a href="https://apoppay.org">https://apoppay.org</a> ·
-                  <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">https://x.com/apoppayorg</a>
-                </td>
-              </tr>
-              <tr>
-                <td><strong><span class="en">Public Asset Repository</span><span class="ko">공개 자산 저장소</span></strong></td>
-                <td><a href="https://github.com/phtea7777/apopp-assets" target="_blank" rel="noopener noreferrer">https://github.com/phtea7777/apopp-assets</a> (Public, <code>main</code>)</td>
-              </tr>
-              <tr>
-                <td><strong>Metadata URI</strong></td>
-                <td>
-                  <a class="mono" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/metadata.json" target="_blank" rel="noopener noreferrer">https://raw.githubusercontent.com/phtea7777/apopp-assets/main/metadata.json</a>
+                  <span class="badge badge-ok"><span class="en">Solana Explorer &amp; Solscan Verified</span><span class="ko">Solana Explorer · Solscan 등록 완료</span></span>
                   <div class="note">
-                    <span class="en">Verified synced with <code>https://apoppay.org</code> and <code>https://x.com/apoppayorg</code>.</span>
-                    <span class="ko"><code>https://apoppay.org</code> 및 <code>https://x.com/apoppayorg</code> 주소 반영 확인 완료.</span>
+                    <span class="en">512&times;512 PNG logo (408 KB) and official metadata/links verified live on both Solana Explorer and Solscan.</span>
+                    <span class="ko">512&times;512 PNG 로고(408 KB) 및 공식 링크·메타데이터가 Solana Explorer와 Solscan 양쪽에 모두 정상 반영 완료되었습니다.</span>
                   </div>
                 </td>
               </tr>
               <tr>
-                <td><strong>Logo URI</strong></td>
+                <td><strong><span class="en">Official Channels &amp; Tools</span><span class="ko">공식 웹 · 도구 · 채널</span></strong></td>
                 <td>
-                  <a class="mono" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" target="_blank" rel="noopener noreferrer">https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png</a>
-                  <div class="note">
-                    <span class="en">Optimized 512&times;512 PNG (408 KB / 418,413 bytes). Verified rendering on Solana Explorer; third-party indexer caches (e.g., Solscan) may take time to refresh.</span>
-                    <span class="ko">경량화 512&times;512 PNG (408 KB / 418,413 bytes). Solana Explorer 정상 표시 확인 완료(Solscan 등 일부 탐색기는 캐시 반영까지 시간이 걸릴 수 있음).</span>
+                  <div class="link-row">
+                    <a href="https://apoppay.org">apoppay.org</a>
+                    <a href="https://apoppay.org/pay.html">pay.html</a>
+                    <a href="https://apoppay.org/tip.html">tip.html</a>
+                    <a href="https://apoppay.org/notice/">/notice/</a>
+                    <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">@apoppayorg &nearr;</a>
+                    <a href="mailto:apoppay7@gmail.com">apoppay7@gmail.com</a>
                   </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Metadata &amp; Logo URI</strong></td>
+                <td>
+                  <div><a class="mono" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/metadata.json" target="_blank" rel="noopener noreferrer">.../apopp-assets/main/metadata.json &nearr;</a></div>
+                  <div><a class="mono" href="https://raw.githubusercontent.com/phtea7777/apopp-assets/main/apopp-logo.png" target="_blank" rel="noopener noreferrer">.../apopp-assets/main/apopp-logo.png &nearr;</a></div>
                 </td>
               </tr>
               <tr>
@@ -803,37 +896,36 @@
                 <td>
                   <div class="link-row">
                     <a href="https://explorer.solana.com/address/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solana Explorer &nearr;</a>
-                    <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solscan Token Page &nearr;</a>
+                    <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solscan Token &nearr;</a>
+                    <a href="https://solscan.io/account/Hb29NpdvNXGkQTFecuThLBgwYm26e4uSsjiEEvep4awN" target="_blank" rel="noopener noreferrer">Education Vault (30%) &nearr;</a>
+                    <a href="https://solscan.io/account/4wsoNjHmwc6iQH9FTmmXuKxBbTXftCfSFeZhhLLkjGdK" target="_blank" rel="noopener noreferrer">Reserve Lock (20%) &nearr;</a>
                     <a href="https://solscan.io/tx/3fYpEPWmhfMiFNsdpZuYsSo7eo1eZ6UYQtshtzPL2whKvFX1S5QQb2CgKdtFHc5jcsxFPyoyevjTvq6VYBPFGcEs" target="_blank" rel="noopener noreferrer">Metadata Tx &nearr;</a>
+                    <a href="https://github.com/phtea7777/apopp-assets" target="_blank" rel="noopener noreferrer">GitHub Assets &nearr;</a>
                   </div>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="note">
-          <span class="en">Hosting Note: Off-chain metadata and logo assets are served via high-availability GitHub Raw URLs. The official website (<code>https://apoppay.org</code>) is live on GitHub Pages with verified Gabia DNS records and HTTPS enforcement.</span>
-          <span class="ko">참고: 메타데이터 및 로고 자산은 가용성이 높은 공개 GitHub Raw URL로 호스팅 중이며, 공식 웹사이트(<code>https://apoppay.org</code>)는 가비아 DNS 및 HTTPS 검증을 마쳐 GitHub Pages에서 정식 운영 중입니다.</span>
-        </p>
       </section>
 
       <!-- Section 5 -->
       <section class="wp-section" id="s5">
         <div class="sec-num">Section 05</div>
-        <h2><span class="en">Tokenomics</span><span class="ko">토크노믹스 (Tokenomics)</span></h2>
-        <p class="en">APOPP has a permanently fixed total supply of <strong>1,000,000,000,000 (1 trillion) tokens</strong> following the revocation of <code>Mint authority</code> (<code>(not set)</code>).</p>
-        <p class="ko">APOPP의 총 발행량은 <strong>1조 개(1,000,000,000,000 APOPP)</strong>로, <code>Mint authority</code> 영구 폐기(<code>(not set)</code>) 완료에 따라 공급 상한이 영구 고정되었습니다.</p>
+        <h2><span class="en">Tokenomics &amp; Education Impact Pool</span><span class="ko">토크노믹스 및 교육 후원 풀 (Tokenomics)</span></h2>
+        <p class="en">APOPP has a permanently fixed supply of <strong>1,000,000,000,000 (1 trillion) tokens</strong> enforced on-chain via revoked <code>Mint authority</code> (<code>(not set)</code>).</p>
+        <p class="ko">APOPP의 총 발행량은 <code>Mint authority</code> 영구 폐기(<code>(not set)</code>)에 따라 <strong>1조 개(1,000,000,000,000 APOPP)</strong>로 영구 고정되어 있습니다.</p>
 
         <h3><span class="en">5.1 Allocation Summary</span><span class="ko">5.1 물량 배분 요약</span></h3>
         <div class="alloc-bar" aria-hidden="true">
           <div class="seg-lp"></div>
-          <div class="seg-rw"></div>
+          <div class="seg-edu"></div>
           <div class="seg-fd"></div>
         </div>
         <div class="legend">
-          <span><i class="dot" style="background:#ff2e93;"></i><span class="en">50% Liquidity Pool (500B · Burn &amp; Earn)</span><span class="ko">50% 유동성 풀 (5,000억 · Burn &amp; Earn 영구 잠금)</span></span>
-          <span><i class="dot" style="background:#8b5cf6;"></i><span class="en">30% Reward Pool (300B)</span><span class="ko">30% 리워드 풀 (3,000억)</span></span>
-          <span><i class="dot" style="background:#22d3ee;"></i><span class="en">20% Foundation Reserve (200B)</span><span class="ko">20% 재단 예비비 (2,000억)</span></span>
+          <span><i class="dot" style="background:#ff2e93;"></i><span class="en">50% Liquidity Pool (500B · Burn &amp; Earn Locked)</span><span class="ko">50% 유동성 풀 (5,000억 · Burn &amp; Earn 영구 잠금)</span></span>
+          <span><i class="dot" style="background:#8b5cf6;"></i><span class="en">30% Education Impact Pool (300B · 48m Tapering Cap)</span><span class="ko">30% 교육 후원 풀 (3,000억 · 48개월 점감 한도)</span></span>
+          <span><i class="dot" style="background:#22d3ee;"></i><span class="en">20% Foundation Reserve (200B · Streamflow Locked)</span><span class="ko">20% 재단 예비비 (2,000억 · Streamflow 잠금)</span></span>
         </div>
 
         <div class="table-wrap">
@@ -843,7 +935,7 @@
                 <th><span class="en">Category</span><span class="ko">구분</span></th>
                 <th><span class="en">Share</span><span class="ko">비중</span></th>
                 <th><span class="en">Allocation (APOPP)</span><span class="ko">배정 수량 (APOPP)</span></th>
-                <th><span class="en">Lockup &amp; Release Structure</span><span class="ko">잠금·해제 구조 및 용도</span></th>
+                <th><span class="en">Lockup &amp; Operating Purpose</span><span class="ko">잠금 구조 및 운영 목적</span></th>
               </tr>
             </thead>
             <tbody>
@@ -852,26 +944,26 @@
                 <td><strong>50%</strong></td>
                 <td>500,000,000,000</td>
                 <td>
-                  <span class="en">Raydium Standard AMM (CPMM) <code>APOPP-SOL</code> initial pool &middot; <strong>100% LP tokens permanently locked via <code>Burn &amp; Earn</code> (principal non-withdrawable)</strong>; only swap fee yields claimed via Fee Key NFT may be separated for operations.</span>
-                  <span class="ko">Raydium Standard AMM(CPMM) <code>APOPP-SOL</code> 초기 유동성 공급 &middot; <strong><code>Burn &amp; Earn</code>으로 LP 토큰 100% 영구 잠금(원금 회수 불가)</strong>. Fee Key NFT로 정산되는 거래 수수료 수익분만 운영 재원으로 분리 활용.</span>
+                  <span class="en"><strong>Completed (2026-12-23):</strong> Raydium CPMM <code>APOPP-SOL</code> initial pool &middot; <strong>50,000 LP tokens (100%) permanently locked via <code>Burn &amp; Earn</code></strong> (principal non-withdrawable). Only 0.21% LP swap fee yield claimed via Fee Key NFT is separated for operations and impact support.</span>
+                  <span class="ko"><strong>완료 (2026-12-23):</strong> Raydium CPMM <code>APOPP-SOL</code> 초기 풀 개설 및 <strong>50,000 LP 토큰 100% <code>Burn &amp; Earn</code> 영구 잠금</strong>(원금 회수 불가). Fee Key NFT로 정산되는 0.21% 거래 수수료만 운영 및 교육 후원 보조 재원으로 분리 활용.</span>
                 </td>
               </tr>
               <tr>
-                <td><strong><span class="en">Reward Pool (Ecosystem)</span><span class="ko">리워드 풀 (Ecosystem)</span></strong></td>
+                <td><strong><span class="en">Education Impact Pool</span><span class="ko">교육 후원 풀 (Education Impact)</span></strong></td>
                 <td><strong>30%</strong></td>
                 <td>300,000,000,000</td>
                 <td>
-                  <span class="en"><strong>48-month tapering release</strong> tied to usage and contributions; Month 49+ transitions to fee-recycled rewards.</span>
-                  <span class="ko"><strong>48개월간 점감 방출</strong> · 실사용·기여 기반 보상, 49개월 차부터 수수료 순환 재원 전환.</span>
+                  <span class="en"><strong>Self-funded educational sponsorship pool for developing countries.</strong> Governed by a <strong>48-month 4:3:2:1 tapering monthly cap</strong> tied to verified active widget channels (<code>pay.html</code> / <code>tip.html</code>), transitioning to fee-recycled support from Month 49 onward. Held in a segregated vault wallet.</span>
+                  <span class="ko"><strong>개발도상국 교육 지원 전용 자체 재원 풀.</strong> 검증된 활성 결제·후원 위젯(<code>pay.html</code>·<code>tip.html</code>) 설치 채널 수와 연동하여 <strong>48개월 4:3:2:1 점감 월 상한제</strong>로 배정하며, 49개월 차부터는 수수료 재투입 구조로 전환. 독립 전용 지갑에 분리 보관 중.</span>
                 </td>
               </tr>
               <tr>
                 <td><strong><span class="en">Foundation Reserve (Ops)</span><span class="ko">재단 예비비 (Operations)</span></strong></td>
                 <td><strong>20%</strong></td>
-                <td>200,000,000,000</td>
+                <td>200,000,000,000<br><span class="note">(Net locked: 199.6207B)</span></td>
                 <td>
-                  <span class="en"><strong>6-month full cliff</strong> (zero release), then equal monthly vesting over <strong>30 months (Months 7&ndash;36)</strong>.</span>
-                  <span class="ko"><strong>6개월 완전 잠금(Cliff)</strong> 후 <strong>7~36개월 차(30개월간) 매달 균등 해제</strong>.</span>
+                  <span class="en"><strong>Completed (2026-12-24):</strong> Locked via <strong>Streamflow</strong> (non-cancelable, non-transferable; 0.19% protocol fee deducted). <strong>Full cliff until 2027-07-01</strong> (zero release), then equal monthly vesting over <strong>30 months</strong> (~6.654B APOPP/mo).</span>
+                  <span class="ko"><strong>완료 (2026-12-24):</strong> <strong>Streamflow</strong> 온체인 베스팅 잠금 완료(취소·양도 불가, 프로토콜 수수료 0.19% 차감 후 실락업 199.6207B). <strong>2027-07-01까지 완전 잠금(Cliff)</strong> 후 <strong>30개월간 매달 균등 해제</strong>(월 약 66.54억 개).</span>
                 </td>
               </tr>
               <tr>
@@ -879,130 +971,167 @@
                 <td><strong>100%</strong></td>
                 <td><strong>1,000,000,000,000</strong></td>
                 <td>
-                  <span class="en">Fixed supply cap enforced (<code>Mint authority: (not set)</code>).</span>
-                  <span class="ko">고정 발행량 확정 (<code>Mint authority: (not set)</code>)</span>
+                  <span class="en">Fixed supply cap enforced on-chain (<code>Mint authority: (not set)</code>).</span>
+                  <span class="ko">고정 총발행량 온체인 확정 (<code>Mint authority: (not set)</code>)</span>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="chart-card">
-          <div class="chart-title">
-            <span class="en">Release &amp; Permanent Lockup Horizon (Months 1 &ndash; 49+)</span>
-            <span class="ko">구간별 영구 잠금 및 방출 일정 타임라인 (1 ~ 49개월 차 이후)</span>
-          </div>
-          <svg viewBox="0 0 760 156" role="img" aria-label="Tokenomics permanent lockup and release timeline across 49+ months">
-            <line x1="150" y1="22" x2="730" y2="22" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
-            <text x="150" y="14" fill="#9e9eb8" font-size="11">M1</text>
-            <text x="210" y="14" fill="#9e9eb8" font-size="11">M6</text>
-            <text x="275" y="14" fill="#9e9eb8" font-size="11">M12</text>
-            <text x="515" y="14" fill="#9e9eb8" font-size="11">M36</text>
-            <text x="635" y="14" fill="#9e9eb8" font-size="11">M48</text>
-            <text x="692" y="14" fill="#9e9eb8" font-size="11">M49+</text>
-            <line x1="150" y1="22" x2="150" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
-            <line x1="218" y1="22" x2="218" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
-            <line x1="286" y1="22" x2="286" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
-            <line x1="526" y1="22" x2="526" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
-            <line x1="646" y1="22" x2="646" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
-            <text x="8" y="54" fill="#f8fafc" font-size="12" font-weight="700">LP Pool (50%)</text>
-            <rect x="150" y="38" width="580" height="24" rx="6" fill="url(#lpGrad)"/>
-            <defs>
-              <linearGradient id="lpGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#ff2e93"/>
-                <stop offset="100%" stop-color="#c026d3"/>
-              </linearGradient>
-            </defs>
-            <text x="440" y="54" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">Permanent LP Lock — Raydium Burn &amp; Earn (Principal Non-Withdrawable · Fee Key NFT Yield Only)</text>
-            <text x="8" y="92" fill="#f8fafc" font-size="12" font-weight="700">Rewards (30%)</text>
-            <rect x="150" y="76" width="496" height="24" rx="6" fill="#8b5cf6"/>
-            <text x="398" y="92" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">48-Month Tapering Release (Usage-Based)</text>
-            <rect x="650" y="76" width="80" height="24" rx="6" fill="rgba(139,92,246,0.38)" stroke="#a78bfa" stroke-width="1"/>
-            <text x="690" y="92" fill="#e9ddff" font-size="9.5" font-weight="700" text-anchor="middle">Fee Loop</text>
-            <text x="8" y="130" fill="#f8fafc" font-size="12" font-weight="700">Reserve (20%)</text>
-            <rect x="150" y="114" width="68" height="24" rx="6" fill="rgba(34,211,238,0.16)" stroke="#22d3ee" stroke-dasharray="4,2"/>
-            <text x="184" y="130" fill="#7eeeff" font-size="10" font-weight="700" text-anchor="middle">Cliff</text>
-            <rect x="222" y="114" width="304" height="24" rx="6" fill="#06b6d4"/>
-            <text x="374" y="130" fill="#041016" font-size="10.5" font-weight="700" text-anchor="middle">30m Equal Vesting (~6.67B / mo)</text>
-            <text x="538" y="130" fill="#9e9eb8" font-size="10">Fully Vested (M36)</text>
-          </svg>
+        <div class="impact-callout">
+          <span class="en"><strong>Why Education Impact Instead of Direct Installer Payouts?</strong> Paying tokens directly to widget installers incentivizes empty-site Sybil spam and immediate post-payout sell-offs. By tying verified active channel adoption to <strong>protocol-funded educational sponsorships in developing countries</strong>, APopPay removes install-and-dump abuse while giving creators and sellers a transparent, mission-driven reason to adopt 0% fee checkout and tipping tools.</span>
+          <span class="ko"><strong>왜 설치자 직접 보상 대신 ‘교육 후원 풀’인가?</strong> 위젯 설치자에게 토큰을 직접 지급하는 구조는 깡통 블로그 도배와 수령 즉시 매도(먹튀)를 유발하기 쉽습니다. 에이팝페이는 검증된 활성 채널 확산을 <strong>개발도상국 교육 후원</strong>으로 연결함으로써 어뷰징 동기를 원천 차단하고, 크리에이터와 판매자가 수수료 0% 도구를 자발적으로 도입할 수 있는 투명한 공익적 명분을 제공합니다.</span>
         </div>
 
-        <h3><span class="en">5.2 Phased Vesting &amp; Release Schedule</span><span class="ko">5.2 구간별 방출 및 베스팅 일정</span></h3>
+        <h3><span class="en">5.2 Education Impact Pool: 4 : 3 : 2 : 1 Tapering Cap Principle</span><span class="ko">5.2 교육 후원 풀 4 : 3 : 2 : 1 점감 월 상한 원칙</span></h3>
+        <div class="en">
+          <p>The 300B APOPP Education Impact Pool operates under a strict <strong>maximum monthly cap (not forced emission)</strong>. Any unused monthly quota automatically rolls over and remains preserved inside the segregated vault wallet.</p>
+        </div>
+        <div class="ko">
+          <p>3,000억 APOPP 규모의 교육 후원 풀은 매달 정해진 물량을 억지로 소진하는 방식이 아니라 <strong>‘월 최대 배정 한도(Cap)’ 원칙</strong>으로 운영됩니다. 실제 검증된 설치 채널과 시장 유동성 기준에 따라 집행하고 남은 미소진 물량은 지갑에 자동 이월·보존됩니다.</p>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th><span class="en">Period</span><span class="ko">기간</span></th>
-                <th><span class="en">Liquidity Pool (50%)</span><span class="ko">유동성 풀 (50%)</span></th>
-                <th><span class="en">Reward Pool (30%)</span><span class="ko">리워드 풀 (30%)</span></th>
-                <th><span class="en">Foundation Reserve (20%)</span><span class="ko">재단 예비비 (20%)</span></th>
+                <th><span class="en">Horizon</span><span class="ko">구간</span></th>
+                <th><span class="en">Annual Share</span><span class="ko">연차 비중</span></th>
+                <th><span class="en">Annual Allocation Cap</span><span class="ko">연간 배정 한도</span></th>
+                <th><span class="en">Monthly Max Cap</span><span class="ko">월 최대 한도 (Cap)</span></th>
+                <th><span class="en">Execution Policy</span><span class="ko">집행 원칙</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong><span class="en">Months 1&ndash;6</span><span class="ko">1~6개월 차</span></strong></td>
-                <td><span class="en"><strong>Permanent lock (<code>Burn &amp; Earn</code>)</strong>; principal non-withdrawable, swap fees claimable via Fee Key NFT</span><span class="ko"><strong>영구 잠금 (<code>Burn &amp; Earn</code>)</strong> · 원금 회수 불가, Fee Key NFT로 거래 수수료만 분리 수령 가능</span></td>
-                <td><span class="en">Usage/contribution-based tapering release</span><span class="ko">실사용·기여 기반 점감 방출</span></td>
-                <td><strong><span class="en">Full cliff (0 unlocked)</span><span class="ko">완전 잠금(Cliff) — 해제 물량 0</span></strong></td>
+                <td><strong><span class="en">Year 1 (M1&ndash;M12)</span><span class="ko">1년 차 (1~12개월)</span></strong></td>
+                <td><strong>40%</strong></td>
+                <td>120,000,000,000 APOPP</td>
+                <td>10,000,000,000 / mo</td>
+                <td><span class="en">Pilot verification &amp; initial NGO partnership onboarding</span><span class="ko">활성 채널 검증 체계 구축 및 초기 교육 기관 파트너십 개시</span></td>
               </tr>
               <tr>
-                <td><strong><span class="en">Months 7&ndash;12</span><span class="ko">7~12개월 차</span></strong></td>
-                <td><span class="en">Permanent LP lock continues (swap fee yield via Fee Key NFT only)</span><span class="ko">LP 원금 영구 잠금 유지 (거래 수수료 수익분만 분리 정산)</span></td>
-                <td><span class="en">Usage/contribution-based tapering release</span><span class="ko">실사용·기여 기반 점감 방출</span></td>
-                <td><span class="en">Equal monthly release (~6.67B APOPP/mo, ~0.67% of supply)</span><span class="ko">매달 균등 해제 (월 약 66.67억 개, 전체의 약 0.67%)</span></td>
+                <td><strong><span class="en">Year 2 (M13&ndash;M24)</span><span class="ko">2년 차 (13~24개월)</span></strong></td>
+                <td><strong>30%</strong></td>
+                <td>90,000,000,000 APOPP</td>
+                <td>7,500,000,000 / mo</td>
+                <td><span class="en">Quarterly sponsorship scaling aligned with active adoption</span><span class="ko">활성 설치 채널 확산에 맞춘 분기별 교육 후원 확대</span></td>
               </tr>
               <tr>
-                <td><strong><span class="en">Months 13&ndash;36</span><span class="ko">13~36개월 차</span></strong></td>
-                <td><span class="en">Permanent LP lock continues (core liquidity preserved in market)</span><span class="ko">LP 원금 영구 잠금 유지 (시장 기초 유동성 영구 보존)</span></td>
-                <td><span class="en">Usage/contribution-based tapering release</span><span class="ko">실사용·기여 기반 점감 방출</span></td>
-                <td><span class="en">Equal monthly release (100% vested at end of Month 36)</span><span class="ko">매달 균등 해제 (36개월 차 종료 시 전량 해제 완료)</span></td>
+                <td><strong><span class="en">Year 3 (M25&ndash;M36)</span><span class="ko">3년 차 (25~36개월)</span></strong></td>
+                <td><strong>20%</strong></td>
+                <td>60,000,000,000 APOPP</td>
+                <td>5,000,000,000 / mo</td>
+                <td><span class="en">Tapering cap with growing fee-based supplemental support</span><span class="ko">한도 점감 및 프로토콜 수수료 보조 재원 비중 확대</span></td>
               </tr>
               <tr>
-                <td><strong><span class="en">Months 37&ndash;48</span><span class="ko">37~48개월 차</span></strong></td>
-                <td><span class="en">Permanent LP lock continues</span><span class="ko">LP 원금 영구 잠금 유지</span></td>
-                <td><span class="en">Final tapering phase (ends at Month 48)</span><span class="ko">잔여 리워드 풀 점감 방출 (48개월 차 종료 예정)</span></td>
-                <td><span class="en">No new vesting</span><span class="ko">신규 베스팅 없음</span></td>
+                <td><strong><span class="en">Year 4 (M37&ndash;M48)</span><span class="ko">4년 차 (37~48개월)</span></strong></td>
+                <td><strong>10%</strong></td>
+                <td>30,000,000,000 APOPP</td>
+                <td>2,500,000,000 / mo</td>
+                <td><span class="en">Soft landing toward Month 49+ fee-recycled sustainability</span><span class="ko">49개월 차 이후 수수료 재순환 구조로 연착륙</span></td>
               </tr>
               <tr>
-                <td><strong><span class="en">Month 49+</span><span class="ko">49개월 차 이후</span></strong></td>
-                <td><span class="en">Permanent LP lock continues</span><span class="ko">LP 원금 영구 잠금 유지</span></td>
-                <td><strong><span class="en">Trading &amp; widget fees recycled into reward pool</span><span class="ko">거래·위젯 수수료 재투입 기반 장기 순환 구조</span></strong></td>
-                <td><span class="en">No new vesting</span><span class="ko">신규 베스팅 없음</span></td>
+                <td><strong><span class="en">Total / Rollover</span><span class="ko">합계 / 이월</span></strong></td>
+                <td><strong>100%</strong></td>
+                <td><strong>300,000,000,000 APOPP</strong></td>
+                <td><strong><span class="en">Unspent rolls over</span><span class="ko">미소진분 자동 이월</span></strong></td>
+                <td><span class="en">All quarterly Impact Reports &amp; receipts published on <code>/notice/</code></span><span class="ko">분기별 후원 리포트·영수증·TXID를 <code>/notice/</code>에 투명 공개</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <div class="en">
+          <ul>
+            <li><strong>Active Channel Verification (Anti-Sybil):</strong> Allocations are triggered per verified, actively maintained unique blog, website, or creator channel integrating <code>pay.html</code> or <code>tip.html</code>—never by raw page/button spam counts.</li>
+            <li><strong>Liquidity-First Execution Safeguards:</strong> To avoid price shock on the Raydium <code>APOPP-SOL</code> pool during early liquidity stages, APopPay prioritizes (1) verified educational NGOs/scholarships capable of receiving USDC/SOL directly, (2) utilizing LP swap fee yields (0.21%) and voluntary support inflows first, and (3) enforcing strict volume-based conversion caps if any <code>APOPP</code> conversion is required.</li>
+            <li><strong>Self-Funded Grants (Not Public Fundraising):</strong> Educational disbursements are protocol-owned sponsorships funded from APopPay&rsquo;s designated reserves and operational fee yields—not public donation solicitation. Official receipts and TXIDs are published on <code>/notice/</code> while strictly protecting minor beneficiaries&rsquo; personal privacy.</li>
+          </ul>
+        </div>
+        <div class="ko">
+          <ul>
+            <li><strong>활성 채널 검증 (어뷰징 차단):</strong> 단순 페이지·버튼 복사 갯수가 아니라 정상 운영 중인 고유 도메인·블로그·크리에이터 채널 1곳당 기준으로 설치를 집계해 깡통 사이트 도배를 차단합니다.</li>
+            <li><strong>유동성 보호 우선 집행 원칙:</strong> 초기 얇은 유동성 구간에서 <code>APOPP-SOL</code> 풀에 매도 충격을 주지 않기 위해, ① 블록체인(USDC/SOL 등) 직접 수령이 가능한 검증된 글로벌 교육 기관·장학 프로그램을 우선 검토하고, ② 초기에는 LP 거래 수수료(0.21%)와 자발적 후원 유입분을 우선 투입하며, ③ <code>APOPP</code> 본체 전환이 필요할 경우 최근 거래량 대비 소수 비율 상한을 엄격히 적용합니다.</li>
+            <li><strong>자체 재원 지원 (외부 모금 비해당):</strong> 본 프로그램은 불특정 다수 대상의 기부금 모집이 아닌 프로토콜 보유 재원 기반의 자체 교육 후원·장학 지원입니다. 분기별 집행 시 공식 기관 영수증과 온체인 TXID를 <code>/notice/</code>에 공개하며, 미성년 수혜자의 개인정보와 초상권은 철저히 보호합니다.</li>
+          </ul>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">
+            <span class="en">On-Chain Lockup &amp; Release Horizon (Months 1 &ndash; 49+)</span>
+            <span class="ko">온체인 영구 잠금 및 구간별 운영 타임라인 (1 ~ 49개월 차 이후)</span>
+          </div>
+          <svg viewBox="0 0 760 156" role="img" aria-label="Tokenomics permanent lockup and release timeline across 49+ months">
+            <defs>
+              <linearGradient id="lpGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff2e93"/>
+                <stop offset="100%" stop-color="#c026d3"/>
+              </linearGradient>
+              <linearGradient id="eduGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+            <line x1="158" y1="22" x2="736" y2="22" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+            <text x="158" y="14" fill="#9e9eb8" font-size="11">M1</text>
+            <text x="218" y="14" fill="#9e9eb8" font-size="11">M6</text>
+            <text x="282" y="14" fill="#9e9eb8" font-size="11">M12</text>
+            <text x="518" y="14" fill="#9e9eb8" font-size="11">M36</text>
+            <text x="638" y="14" fill="#9e9eb8" font-size="11">M48</text>
+            <text x="694" y="14" fill="#9e9eb8" font-size="11">M49+</text>
+            <line x1="158" y1="22" x2="158" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
+            <line x1="224" y1="22" x2="224" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
+            <line x1="292" y1="22" x2="292" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
+            <line x1="528" y1="22" x2="528" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
+            <line x1="648" y1="22" x2="648" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
+            <text x="6" y="54" fill="#f8fafc" font-size="11.5" font-weight="700">LP Pool (50%)</text>
+            <rect x="158" y="38" width="578" height="24" rx="6" fill="url(#lpGrad)"/>
+            <text x="447" y="54" fill="#ffffff" font-size="10.2" font-weight="700" text-anchor="middle">Permanent Lock Completed — 50,000 LP Burn &amp; Earn (0.21% Fee Key NFT Yield Only)</text>
+            <text x="6" y="92" fill="#f8fafc" font-size="11.5" font-weight="700">Education (30%)</text>
+            <rect x="158" y="76" width="490" height="24" rx="6" fill="url(#eduGrad)"/>
+            <text x="403" y="92" fill="#ffffff" font-size="10.2" font-weight="700" text-anchor="middle">48-Month Tapering Cap (4:3:2:1 · Active Channel Linked)</text>
+            <rect x="652" y="76" width="84" height="24" rx="6" fill="rgba(139,92,246,0.38)" stroke="#a78bfa" stroke-width="1"/>
+            <text x="694" y="92" fill="#e9ddff" font-size="9.5" font-weight="700" text-anchor="middle">Fee Loop</text>
+            <text x="6" y="130" fill="#f8fafc" font-size="11.5" font-weight="700">Reserve (20%)</text>
+            <rect x="158" y="114" width="66" height="24" rx="6" fill="rgba(34,211,238,0.16)" stroke="#22d3ee" stroke-dasharray="4,2"/>
+            <text x="191" y="130" fill="#7eeeff" font-size="9.5" font-weight="700" text-anchor="middle">Cliff</text>
+            <rect x="228" y="114" width="300" height="24" rx="6" fill="#06b6d4"/>
+            <text x="378" y="130" fill="#041016" font-size="10.2" font-weight="700" text-anchor="middle">Streamflow 30m Equal (~6.65B / mo)</text>
+            <text x="538" y="130" fill="#9e9eb8" font-size="10">Vested (M36)</text>
+          </svg>
+        </div>
+
         <div class="formula-box">
-          Foundation Reserve Monthly Vesting = 200,000,000,000 &divide; 30 = 6,666,666,666.67 APOPP / month (Months 7&ndash;36)
+          Foundation Reserve Streamflow Vesting = 199,620,700,000 &divide; 30 &approx; 6,654,023,333 APOPP / month (Starts 2027-07-01, 30 months)
         </div>
         <p class="note">
-          <span class="en">Note: Final decimal rounding will be set upon deployment of the vesting contract. Detailed annual/monthly decay rates for the 48-month reward pool and contribution metrics will be released in Phase 2&ndash;3 operational documentation.</span>
-          <span class="ko">소수점 이하 처리 방식은 실제 베스팅 컨트랙트 배포 시 확정하며, 리워드 풀 48개월 점감 방출의 세부 연차별·월차별 감쇄 비율과 기여도 산정 지표는 2~3단계 운영 문서에서 별도 공개할 예정입니다.</span>
+          <span class="en">Note: Detailed active-channel eligibility criteria, quarterly sponsorship schedules, and verified recipient NGOs are published transparently in <a href="notice/">apoppay.org/notice/</a> prior to each disbursement cycle.</span>
+          <span class="ko">참고: 활성 채널 세부 인정 기준, 분기별 후원 집행 일정 및 검증된 수령 교육 기관 목록은 각 집행 회차 전후로 <a href="notice/">apoppay.org/notice/</a> 공지 아카이브에 투명하게 공개됩니다.</span>
         </p>
       </section>
 
       <!-- Section 6 -->
       <section class="wp-section" id="s6">
         <div class="sec-num">Section 06</div>
-        <h2><span class="en">Fees &amp; Long-Term Circular Economy</span><span class="ko">수수료 및 장기 순환 경제</span></h2>
+        <h2><span class="en">Fees &amp; Sustainable Circular Economy</span><span class="ko">수수료 및 지속 가능한 순환 경제</span></h2>
         <div class="en">
-          <p>APopPay strictly distinguishes <strong>immutable market liquidity principal</strong> from <strong>protocol swap fee yield</strong>, tying real usage back into sustainable operations without withdrawing base liquidity.</p>
+          <p>APopPay keeps core checkout and tipping tools at <strong>0% platform fee</strong> while cleanly separating immutable market liquidity principal from sustainable protocol yield.</p>
           <ul>
-            <li><strong>Permanent LP Principal vs. Swap Fee Separation (<code>Burn &amp; Earn</code>):</strong> Immediately after launching the Raydium Standard AMM (CPMM) <code>APOPP-SOL</code> pool, 100% of initial LP tokens are permanently locked via Raydium&rsquo;s native <code>Burn &amp; Earn</code> mechanism. The core liquidity principal can never be withdrawn, while accumulated swap fee yields—claimed via the on-chain Fee Key NFT—may be transparently allocated to server/infrastructure maintenance and strictly <strong>non-custodial</strong> ecosystem or user gas fee sponsorship (without holding user deposits). Actual fee yields depend entirely on market trading volume.</li>
-            <li><strong>Mid-Term Operational Runway (Months 7&ndash;36):</strong> Alongside LP swap fee yields, the Foundation Reserve (20% &middot; 200B APOPP) unlocks linearly over 30 months following its 6-month full cliff to fund ongoing development, audits, and ecosystem infrastructure under on-chain transparency.</li>
-            <li><strong>Mature Circular Loop (Month 49 onward):</strong> After the initial 48-month reward pool tapers down, a portion or all of protocol trading and tipping widget fees are designed to recycle back into the reward pool—supporting ongoing participation without minting new tokens.</li>
-            <li><strong>Parameter Transparency:</strong> Exact widget fee rates, allocation splits, and whether any buyback or burn mechanisms are introduced will be announced separately following legal, technical, and community review.</li>
+            <li><strong>Permanent LP Principal vs. 0.21% Swap Fee Yield (<code>Burn &amp; Earn</code>):</strong> All 50,000 initial LP tokens in the Raydium CPMM <code>APOPP-SOL</code> pool are permanently locked. Core liquidity can never be withdrawn, while accumulated LP swap fee yields (0.21% of swap volume, claimed via the on-chain Fee Key NFT) support infrastructure maintenance, security, and early-stage developing-country educational sponsorships without selling locked liquidity.</li>
+            <li><strong>Mid-Term Operational Runway (From 2027-07-01):</strong> Following its 6-month Streamflow cliff, the Foundation Reserve (<code>199.6207B APOPP</code> net locked) vests linearly over 30 months to fund ongoing tool engineering, audits, and ecosystem maintenance under full on-chain visibility.</li>
+            <li><strong>Voluntary Support &amp; Non-Intrusive Referrals:</strong> Voluntary community contributions to the designated support wallet and optional third-party wallet/swap referral integrations (always disclosed transparently alongside user benefits) provide supplementary infrastructure funding without adding platform fees to P2P checkouts.</li>
+            <li><strong>Mature Circular Loop (Month 49 onward):</strong> After the initial 48-month Education Impact Pool schedule concludes, protocol trading fees and any future optional service fees are designed to recycle back into the Education Impact Pool—sustaining long-term educational support with zero new token inflation.</li>
           </ul>
         </div>
         <div class="ko">
-          <p>APopPay는 <strong>영구 보존되는 시장 유동성 원금(LP)</strong>과 <strong>거래에서 발생하는 수수료 부산물(Swap Fee)</strong>을 명확히 분리하여, 유동성 원금을 훼손하지 않으면서 지속 가능한 운영 재원을 확보하는 구조를 지향합니다.</p>
+          <p>APopPay는 핵심 결제창(<code>pay.html</code>)과 후원 위젯(<code>tip.html</code>)의 <strong>플랫폼 수수료 0% 원칙</strong>을 유지하면서, 영구 보존되는 유동성 원금과 지속 가능한 운영·후원 재원을 명확히 분리합니다.</p>
           <ul>
-            <li><strong>LP 원금 영구 잠금과 거래 수수료 분리 (<code>Burn &amp; Earn</code>):</strong> Raydium Standard AMM(CPMM) <code>APOPP-SOL</code> 풀 개설 직후, 초기 LP 토큰 100%를 Raydium 공식 <code>Burn &amp; Earn</code> 메커니즘으로 <strong>영구 잠금(원금 회수 불가)</strong>합니다. 유동성 원금은 시장 인프라로 영구 보존되며, 발급된 온체인 <strong>Fee Key NFT</strong>를 통해 정산되는 <strong>거래 수수료 수익분</strong>에 한해 초기·중장기 서버 인프라 유지보수 및 이용자 자금을 보관하지 않는 <strong>비수탁 방식의 생태계·유저 네트워크 수수료 보조(Fee Sponsorship)</strong> 재원으로 투명하게 활용합니다(실제 수수료 규모는 시장 거래량에 따라 달라집니다).</li>
-            <li><strong>중기 운영 재원 (7~36개월 차):</strong> 재단 예비비 2,000억 개(20%)는 6개월 완전 잠금(Cliff) 종료 후 30개월간 매달 균등 해제되어 LP 거래 수수료와 함께 투명한 온체인 기록 하에 개발·보안·인프라 운영 재원으로 활용됩니다.</li>
-            <li><strong>성숙기 순환 구조 (49개월 차 이후):</strong> 리워드 풀의 초기 48개월 점감 방출이 마무리된 이후에는 프로토콜 내 거래 수수료와 팁핑 위젯 수수료의 일부 또는 전부를 리워드 풀에 재투입하여, 추가 토큰 발행 없이도 생태계 보상이 유지되는 장기 순환 구조를 지향합니다.</li>
-            <li><strong>단순성 및 투명성 유지:</strong> 위젯 수수료율, 수수료 분배 비율 등 세부 파라미터는 법적·기술적 검토와 커뮤니티 피드백을 거쳐 공식 문서로 별도 고지합니다.</li>
+            <li><strong>LP 원금 영구 잠금과 0.21% 거래 수수료 분리 (<code>Burn &amp; Earn</code>):</strong> Raydium CPMM <code>APOPP-SOL</code> 풀의 초기 <code>50,000 LP</code>는 영구 잠금되어 원금을 회수할 수 없습니다. 대신 온체인 <strong>Fee Key NFT</strong>로 정산되는 거래 수수료 수익분(거래량의 0.21%)은 인프라 유지보수와 초기 개발도상국 교육 후원 보조 재원으로 투명하게 활용됩니다(실제 규모는 시장 거래량에 비례).</li>
+            <li><strong>중기 운영 재원 (2027-07-01 이후):</strong> Streamflow에 잠긴 재단 예비비(실락업 <code>199.6207B APOPP</code>)는 6개월 완전 잠금 종료 후 30개월간 매달 균등 해제되어 투명한 온체인 기록 하에 도구 고도화·보안·생태계 운영 재원으로 쓰입니다.</li>
+            <li><strong>자발적 후원 및 비침해형 보조 재원:</strong> 후원 전용 지갑 유입분 및 이용자 추가 부담이 없는 공식 지갑 레퍼럴·부가 편의 기능 등은 기본 P2P 결제 수수료 0% 원칙을 해치지 않는 선에서 투명한 고지 하에 운영 재원을 보강합니다.</li>
+            <li><strong>성숙기 순환 구조 (49개월 차 이후):</strong> 초기 48개월 교육 후원 풀 일정이 마무리된 이후에는 프로토콜 거래 수수료 및 추후 검토되는 부가 서비스 수익의 일부 또는 전부를 교육 후원 풀에 재투입하여, 추가 발행 없이도 교육 지원이 지속되는 장기 순환 구조를 지향합니다.</li>
           </ul>
         </div>
       </section>
@@ -1027,64 +1156,60 @@
                 <td><strong><span class="en">Core Foundation</span><span class="ko">기초 구축</span></strong></td>
                 <td>
                   <span class="en">
-                    &bull; [Done] Devnet testing &amp; Solana Mainnet 1T APOPP minting<br>
-                    &bull; [Done] On-chain metadata registration &amp; <code>metadata.json</code> URL sync<br>
-                    &bull; [Done] 512&times;512 PNG logo (408 KB) verified on Solana Explorer<br>
-                    &bull; [Done] Permanent <code>Mint authority</code> revocation (<code>(not set)</code>)<br>
-                    &bull; [Done] Public DNS &amp; HTTPS launch of <code>https://apoppay.org</code><br>
-                    &bull; [Pending] Segregated LP/Reward/Reserve wallet transfers (50/30/20%) &amp; offline backup<br>
-                    &bull; [Pending] Raydium CPMM <code>APOPP-SOL</code> pool creation &amp; <code>Burn &amp; Earn</code> permanent LP lock<br>
-                    &bull; [Pending] Foundation 20% on-chain vesting lock (6m cliff + 30m linear) &amp; <code>@apoppayorg</code> pinned thread
+                    &bull; [Done] Solana Mainnet 1T APOPP minting &amp; permanent <code>Mint</code> / <code>Freeze</code> revocation<br>
+                    &bull; [Done] On-chain metadata sync, 512&times;512 logo &amp; profile verification on Solana Explorer &amp; Solscan<br>
+                    &bull; [Done] Official domain <code>https://apoppay.org</code> DNS/HTTPS launch &amp; Search Console indexing<br>
+                    &bull; [Done] 3-wallet segregation (50% LP / 30% Education Impact / 20% Reserve)<br>
+                    &bull; [Done] Raydium CPMM <code>APOPP-SOL</code> pool launch &amp; <code>50,000 LP</code> <code>Burn &amp; Earn</code> permanent lock (2026-12-23)<br>
+                    &bull; [Done] Foundation 20% Streamflow lock (<code>199.6207B APOPP</code>, cliff to 2027-07-01, 2026-12-24)
                   </span>
                   <span class="ko">
-                    &bull; [완료] 솔라나 Devnet 테스트 및 메인넷 <code>APOPP</code> 1조 개 발행<br>
-                    &bull; [완료] 온체인 메타데이터 등록 및 <code>metadata.json</code> 주소 동기화<br>
-                    &bull; [완료] 512&times;512 PNG 로고(408 KB) 교체 및 Solana Explorer 표시 확인<br>
-                    &bull; [완료] <code>Mint authority</code> 영구 폐기(<code>(not set)</code>)<br>
-                    &bull; [완료] 공식 도메인(<code>https://apoppay.org</code>) DNS·HTTPS 정식 배포<br>
-                    &bull; [대기] LP·리워드·재단 지갑 3분리 예치(50/30/20%) 및 오프라인 백업<br>
-                    &bull; [대기] Raydium CPMM <code>APOPP-SOL</code> 풀 개설 및 <code>Burn &amp; Earn</code> LP 영구 잠금<br>
-                    &bull; [대기] 재단 20% 온체인 베스팅 잠금(6개월 Cliff + 30개월 균등) 및 <code>@apoppayorg</code> 공지
+                    &bull; [완료] 솔라나 메인넷 1조 개 발행 및 <code>Mint</code>·<code>Freeze</code> 권한 영구 폐기<br>
+                    &bull; [완료] 온체인 메타데이터 동기화 및 Solana Explorer · Solscan 프로필·로고 등록<br>
+                    &bull; [완료] 공식 도메인 <code>https://apoppay.org</code> DNS·HTTPS 배포 및 검색엔진 색인 연동<br>
+                    &bull; [완료] 지갑 3분리 구축 (LP 50% · 교육 후원 풀 30% · 재단 예비비 20%)<br>
+                    &bull; [완료] Raydium CPMM <code>APOPP-SOL</code> 풀 개설 및 <code>50,000 LP</code> <code>Burn &amp; Earn</code> 영구 잠금 (2026-12-23)<br>
+                    &bull; [완료] 재단 예비비 20% Streamflow 온체인 락업 (실락업 <code>199.6207B</code> · 2027-07-01 Cliff, 2026-12-24)
                   </span>
                 </td>
                 <td>
-                  <span class="badge badge-active"><span class="en">In Progress</span><span class="ko">진행 중</span></span>
+                  <span class="badge badge-ok"><span class="en">Completed</span><span class="ko">완료</span></span>
                   <div class="note">
-                    <span class="en">On-chain core &amp; site live; distribution, LP Burn &amp; Earn &amp; vesting pending.</span>
-                    <span class="ko">온체인·사이트 완료; 지갑 분리·LP 영구 잠금·베스팅 대기</span>
+                    <span class="en">100% of core on-chain milestones verified.</span>
+                    <span class="ko">1단계 온체인 기초 구축 100% 완료</span>
                   </div>
                 </td>
               </tr>
               <tr>
                 <td><strong><span class="en">Phase 2</span><span class="ko">2단계</span></strong></td>
-                <td><strong><span class="en">Creator Tooling</span><span class="ko">크리에이터 도구 확장</span></strong></td>
+                <td><strong><span class="en">Global Checkout &amp; Tooling</span><span class="ko">결제·후원 도구 확산</span></strong></td>
                 <td>
                   <span class="en">
-                    &bull; [Preview Live] Non-custodial Solana Pay QR &amp; HTML blog tipping button generator on <code>apoppay.org</code><br>
-                    &bull; Solana Blinks-compatible action links &amp; lightweight blog embed enhancements<br>
-                    &bull; Pilot live micro-tipping tests on initial creator channels &amp; multilingual onboarding guides
+                    &bull; [Done] Launch of global checkout (<code>pay.html</code>), tipping widget (<code>tip.html</code>), and bilingual <code>/notice/</code><br>
+                    &bull; [In Progress] Live $1 end-to-end checkout tests &amp; creator/seller pilot onboarding<br>
+                    &bull; [Planned] Solana Blinks action links, multilingual install tutorials &amp; verified channel registry
                   </span>
                   <span class="ko">
-                    &bull; [프리뷰 공개] <code>apoppay.org</code> 비수탁 Solana Pay QR 및 블로그 HTML 후원 버튼 생성기<br>
-                    &bull; Solana Blinks 호환 액션 링크 및 블로그 임베드 도구 고도화<br>
-                    &bull; 1호 파일럿 블로그·SNS 실소액 전송 테스트 및 다국어 온보딩 가이드 정비
+                    &bull; [완료] 글로벌 제품 결제창(<code>pay.html</code>), 후원 위젯(<code>tip.html</code>), 한·영 공지(<code>/notice/</code>) 정식 배포<br>
+                    &bull; [진행 중] 실전 $1 결제 검증 및 1호 셀러·크리에이터 파일럿 온보딩<br>
+                    &bull; [예정] Solana Blinks 액션 링크, 다국어 설치 가이드 및 활성 채널 검증 등록 체계
                   </span>
                 </td>
-                <td><span class="badge"><span class="en">Preview Live</span><span class="ko">프리뷰 공개</span></span></td>
+                <td><span class="badge badge-active"><span class="en">In Progress</span><span class="ko">진행 중</span></span></td>
               </tr>
               <tr>
                 <td><strong><span class="en">Phase 3</span><span class="ko">3단계</span></strong></td>
-                <td><strong><span class="en">Reward Automation</span><span class="ko">리워드 자동화</span></strong></td>
+                <td><strong><span class="en">Education Impact Operations</span><span class="ko">교육 후원 풀 가동</span></strong></td>
                 <td>
                   <span class="en">
-                    &bull; Automated usage &amp; contribution-based reward distribution<br>
-                    &bull; Transparent on-chain dashboard tracking the 48-month tapering release<br>
-                    &bull; Anti-abuse filtering rules (wash tipping / bot activity)
+                    &bull; Verified active-channel counting &amp; anti-Sybil review workflow<br>
+                    &bull; Quarterly developing-country educational sponsorships under 4:3:2:1 caps &amp; liquidity safeguards<br>
+                    &bull; Public Education Impact Reports (channel count, recipient NGO, official receipts &amp; TXIDs) on <code>/notice/</code>
                   </span>
                   <span class="ko">
-                    &bull; 실사용·기여 지표 기반 리워드 정산·분배 자동화<br>
-                    &bull; 48개월 점감 방출 투명 대시보드(온체인 지갑 추적) 구축<br>
-                    &bull; 어뷰징(자전 거래·가짜 클릭) 필터링 기준 정립
+                    &bull; 활성 설치 채널 검증 및 어뷰징(깡통 사이트) 필터링 체계 가동<br>
+                    &bull; 4:3:2:1 점감 한도 및 유동성 보호 원칙 기반 분기별 개발도상국 교육 후원 집행<br>
+                    &bull; <code>/notice/</code> 내 교육 후원 리포트(설치 채널 수·수령 기관·영수증·TXID) 정기 공개
                   </span>
                 </td>
                 <td><span class="badge"><span class="en">Planned</span><span class="ko">예정</span></span></td>
@@ -1094,14 +1219,14 @@
                 <td><strong><span class="en">Long-Term Circulation</span><span class="ko">장기 순환 구조</span></strong></td>
                 <td>
                   <span class="en">
-                    &bull; Month 49+ recycling of trading &amp; widget fees into rewards<br>
-                    &bull; Expanded blog platform &amp; community partner integrations<br>
-                    &bull; Final governance review of metadata immutability (<code>isMutable</code>)
+                    &bull; Month 49+ recycling of trading &amp; optional service fees into Education Impact Pool<br>
+                    &bull; Expanded e-commerce, blog platform &amp; educational partner integrations<br>
+                    &bull; Permanent metadata storage review (Arweave/IPFS) &amp; final <code>isMutable</code> governance lock decision
                   </span>
                   <span class="ko">
-                    &bull; 49개월 차 이후 거래·위젯 수수료의 리워드 풀 재투입 가동<br>
-                    &bull; 외부 블로그 플랫폼·커뮤니티 파트너십 연동 확대<br>
-                    &bull; 프로토콜 거버넌스 및 <code>isMutable</code> 최종 잠금 여부 확정
+                    &bull; 49개월 차 이후 거래·부가 수수료의 교육 후원 풀 재투입 가동<br>
+                    &bull; 외부 블로그·이커머스·교육 파트너십 연동 확대<br>
+                    &bull; 메타데이터 영구 저장소(Arweave/IPFS) 전환 및 <code>isMutable</code> 최종 잠금 여부 확정
                   </span>
                 </td>
                 <td><span class="badge"><span class="en">Planned</span><span class="ko">예정</span></span></td>
@@ -1110,8 +1235,8 @@
           </table>
         </div>
         <p class="note">
-          <span class="en">Timelines and sequencing may be adjusted based on engineering progress, Solana ecosystem conditions, and regulatory review.</span>
-          <span class="ko">세부 일정과 우선순위는 개발 진척도, 솔라나 생태계 환경, 관련 법규 검토 결과에 따라 조정될 수 있습니다.</span>
+          <span class="en">Timelines and sequencing may be adjusted based on engineering progress, Solana ecosystem liquidity conditions, and legal/regulatory review.</span>
+          <span class="ko">세부 일정과 우선순위는 개발 진척도, 솔라나 생태계 유동성 환경 및 관련 법규 검토 결과에 따라 조정될 수 있습니다.</span>
         </p>
       </section>
 
@@ -1121,34 +1246,32 @@
         <h2><span class="en">Security, Transparency &amp; Authority Management</span><span class="ko">보안, 투명성 및 권한 관리</span></h2>
         <div class="en">
           <ul>
-            <li><strong>Role-Separated Wallets &amp; Offline Backup:</strong> LP (50%), Reward Pool (30%), and Foundation Reserve (20%) wallets are created with independent recovery phrases and backed up offline to eliminate single-wallet compromise exposure.</li>
-            <li><strong>Permanent LP Lock (<code>Burn &amp; Earn</code>) &amp; Fee Key NFT Security:</strong> Locking 100% of initial LP tokens through Raydium <code>Burn &amp; Earn</code> permanently prevents liquidity principal withdrawal. The resulting Fee Key NFT (which grants swap fee claim rights) is safeguarded via offline key backup and never exposed to unverified dApp signatures.</li>
-            <li><strong>On-Chain Verifiability:</strong> Key mint, authority revocation (<code>SetAuthority</code>), wallet segregation, <code>Burn &amp; Earn</code> lock, and Foundation vesting transactions are publicly auditable via Solana Explorer and Solscan.</li>
-            <li><strong>Anti-Phishing &amp; Lookalike Warning:</strong> The sole official domain is <strong><code>apoppay.org</code></strong> and the official X handle is <strong><code>@apoppayorg</code></strong>. Users should ignore unrelated domains such as <code>apoppay.com</code> and verify the official mint address (<code>2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</code>) directly before signing any transaction.</li>
-            <li><strong>Authority Policies (Verified 2026-12-20):</strong>
+            <li><strong>Strict 3-Wallet Segregation &amp; Vault Hygiene:</strong> LP (50%, permanently locked), Education Impact Pool (30%, dedicated Phantom vault), and Foundation Reserve (20%, Streamflow locked) are strictly isolated from daily operational wallets and never connected to unverified dApps. Multi-signature (e.g., Squads) or staggered on-chain locks for Years 2&ndash;4 of the Education Impact Pool may be adopted as adoption scales.</li>
+            <li><strong>Permanent LP Lock &amp; Fee Key NFT Protection:</strong> Raydium <code>Burn &amp; Earn</code> permanently locks all 50,000 initial LP tokens. The Fee Key NFT holding swap fee claim rights is backed up offline under strict access control.</li>
+            <li><strong>On-Chain Verifiability &amp; Notice Archive:</strong> Authority revocations, LP permanent lock, Streamflow vesting, and all future Education Impact disbursements are documented publicly via Solana Explorer, Solscan, and <a href="notice/">apoppay.org/notice/</a>.</li>
+            <li><strong>Anti-Phishing &amp; No-DM Policy:</strong> The sole official domain is <strong><code>apoppay.org</code></strong>, the official X handle is <strong><code>@apoppayorg</code></strong>, and the official email is <strong><code>apoppay7@gmail.com</code></strong>. <strong>APopPay operators never DM users first</strong> and never request private keys or seed phrases. Ignore lookalike domains such as <code>apoppay.com</code> and always verify CA <code>2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</code>.</li>
+            <li><strong>Verified Authority Policies:</strong>
               <ul>
-                <li><code>Mint authority</code>: <strong><code>(not set)</code> — permanently revoked</strong> via <code>mint --disable</code>; no additional APOPP tokens can be minted.</li>
-                <li><code>Freeze authority</code>: <strong><code>(not set)</code> — disabled</strong>; holder accounts cannot be arbitrarily frozen.</li>
-                <li><code>isMutable</code>: Kept at <code>1</code> (mutable) during early stabilization in case metadata asset hosting paths must migrate; lock decision will be announced once finalized.</li>
+                <li><code>Mint authority</code>: <strong><code>(not set)</code> — permanently revoked</strong>; supply fixed at 1T APOPP.</li>
+                <li><code>Freeze authority</code>: <strong><code>(not set)</code> — disabled</strong>; holder accounts cannot be frozen.</li>
+                <li><code>isMutable</code>: Currently <code>1</code> to permit future migration to immutable storage (Arweave/IPFS); any lock change will be announced on <code>/notice/</code>.</li>
               </ul>
             </li>
-            <li><strong>Non-Custodial Principle:</strong> Official web widgets and landing pages do not request private keys or seed phrases; transaction approvals occur inside the user&rsquo;s wallet app.</li>
           </ul>
         </div>
         <div class="ko">
           <ul>
-            <li><strong>지갑 역할 분리 및 오프라인 백업:</strong> LP(50%), 리워드 풀(30%), 재단 예비비(20%) 지갑은 서로 다른 독립 복구 구문으로 분리 생성하고 오프라인에 백업해 단일 지갑 유출 위험을 차단합니다.</li>
-            <li><strong>LP 영구 잠금(<code>Burn &amp; Earn</code>) 및 Fee Key NFT 보안:</strong> 초기 LP 토큰 100%를 Raydium <code>Burn &amp; Earn</code>으로 영구 잠금해 유동성 원금 철수 가능성을 원천 차단합니다. 거래 수수료 수령 권한을 갖는 Fee Key NFT 보유 지갑은 오프라인 백업과 미검증 dApp 서명 금지 원칙으로 엄격히 관리합니다.</li>
-            <li><strong>온체인 검증 가능성:</strong> 발행, 권한 폐기(<code>SetAuthority</code>), 지갑 3분리, <code>Burn &amp; Earn</code> 영구 잠금, 재단 베스팅 트랜잭션과 각 풀의 잔고는 Solana Explorer 및 Solscan 등 공개 블록 탐색기로 검증할 수 있습니다.</li>
-            <li><strong>사칭·유사 도메인 주의:</strong> 본 프로젝트의 유일한 공식 도메인은 <strong><code>apoppay.org</code></strong>이며 공식 X 계정은 <strong><code>@apoppayorg</code></strong>입니다. <code>apoppay.com</code> 등 유사 도메인으로 인한 혼동을 방지하기 위해 이용자는 공식 토큰 주소(<code>2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</code>)를 직접 대조해야 합니다.</li>
-            <li><strong>발행·동결 권한 정책 (2026-12-20 확인 기준):</strong>
+            <li><strong>지갑 3분리 및 금고 보안 원칙:</strong> LP(50%, 영구 잠금 완료), 교육 후원 풀(30%, 전용 팬텀 금고 지갑), 재단 예비비(20%, Streamflow 락업 완료)는 일상·테스트 지갑과 철저히 분리되어 있으며 미검증 dApp 연결을 금지합니다. 생태계 확장 단계에 따라 교육 후원 풀 2~4년 차 물량의 멀티시그(Squads) 또는 연차별 온체인 잠금 추가를 검토할 수 있습니다.</li>
+            <li><strong>LP 영구 잠금 및 Fee Key NFT 보호:</strong> 초기 <code>50,000 LP</code> 전량이 Raydium <code>Burn &amp; Earn</code>으로 영구 잠금되어 원금 철수가 불가능하며, 거래 수수료 수령 권한을 갖는 Fee Key NFT 지갑은 오프라인 백업으로 엄격히 보호합니다.</li>
+            <li><strong>온체인 검증 및 공지 아카이브:</strong> 권한 폐기, LP 영구 잠금, Streamflow 베스팅 및 향후 모든 교육 후원 집행 리포트는 Solana Explorer, Solscan, <a href="notice/">apoppay.org/notice/</a>를 통해 상시 검증할 수 있습니다.</li>
+            <li><strong>사칭·피싱 방지 및 선 DM 금지 원칙:</strong> 유일한 공식 도메인은 <strong><code>apoppay.org</code></strong>, 공식 X 계정은 <strong><code>@apoppayorg</code></strong>, 공식 이메일은 <strong><code>apoppay7@gmail.com</code></strong>입니다. <strong>운영진은 절대 먼저 DM을 보내지 않으며</strong> 비밀키·복구 구문을 요구하지 않습니다. <code>apoppay.com</code> 등 유사 도메인에 주의하고 반드시 공식 CA(<code>2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd</code>)를 확인하세요.</li>
+            <li><strong>검증된 권한 정책:</strong>
               <ul>
-                <li><code>Mint authority</code>(추가 발행 권한): <strong><code>(not set)</code> — 영구 폐기 완료</strong>. 총량 1조 개 상한이 고정되었습니다.</li>
-                <li><code>Freeze authority</code>(계정 동결 권한): <strong><code>(not set)</code> — 미설정</strong>. 특정 보유자의 자산 이동을 임의로 동결할 수 없습니다.</li>
-                <li><code>isMutable</code>(메타데이터 수정 권한): 현재 <code>1</code>(수정 가능)로 유지해 초기 자산 호스팅 경로 이전이 필요한 경우 유연하게 대응하고, 최종 확정 시 잠금 여부를 공지합니다.</li>
+                <li><code>Mint authority</code>(추가 발행 권한): <strong><code>(not set)</code> — 영구 폐기 완료</strong> (1조 개 고정).</li>
+                <li><code>Freeze authority</code>(계정 동결 권한): <strong><code>(not set)</code> — 미설정</strong> (임의 동결 불가).</li>
+                <li><code>isMutable</code>(메타데이터 수정 권한): 향후 영구 스토리지(Arweave/IPFS) 이전 가능성을 위해 현재 <code>1</code> 유지 중이며, 최종 잠금 시 <code>/notice/</code>로 사전 공지합니다.</li>
               </ul>
             </li>
-            <li><strong>비수탁 원칙:</strong> 공식 웹 위젯 및 랜딩 페이지는 이용자의 비밀키나 복구 구문을 요구하지 않으며, 모든 서명은 사용자 지갑 앱 내부에서 직접 승인하는 구조를 따릅니다.</li>
           </ul>
         </div>
       </section>
@@ -1159,20 +1282,20 @@
         <h2><span class="en">Legal Notice &amp; Risk Disclaimer</span><span class="ko">법적 고지 및 위험 안내 (Legal Notice &amp; Disclaimer)</span></h2>
         <div class="en">
           <ol class="clauses">
-            <li><strong>Informational Purpose Only:</strong> This whitepaper describes the technical design and planned architecture of APopPay (APOPP) for informational purposes only. Nothing herein constitutes an offer to sell, solicitation to buy, or investment, financial, legal, or tax advice in any jurisdiction.</li>
-            <li><strong>Not Electronic Money &amp; No Return Promises:</strong> APOPP is a non-custodial utility protocol token—<strong>not electronic money, a prepaid electronic payment instrument, or a financial investment product</strong> under applicable financial regulations. Project operators provide <strong>no promise of fiat/KRW conversion, principal protection, buyback obligations, or fixed financial returns.</strong></li>
-            <li><strong>Market, Technical &amp; Regulatory Risk:</strong> Digital assets carry substantial volatility and liquidity risk. Solana network outages, third-party RPC/DEX/hosting disruptions, software bugs, smart contract vulnerabilities, and evolving digital asset laws or tax regimes may alter functionality or suspend services.</li>
-            <li><strong>User Responsibility:</strong> Because non-custodial transactions are typically irreversible, users bear responsibility for safeguarding private keys/seed phrases, avoiding phishing domains, verifying recipient addresses, and reviewing transaction prompts before signing.</li>
-            <li><strong>Forward-Looking Statements &amp; Updates:</strong> Roadmaps, widget fee parameters, vesting execution tools, and hosting configurations described herein remain subject to change following technical and legal review. Updates will be posted via official channels.</li>
+            <li><strong>Informational Purpose Only:</strong> This whitepaper describes the technical architecture and operational policy of APopPay (APOPP) strictly for informational purposes. Nothing herein constitutes an offer to sell, solicitation to buy, or investment, financial, legal, or tax advice in any jurisdiction.</li>
+            <li><strong>Non-Custodial Tool — Not a PG, Remittance Agency, or Financial Product:</strong> APopPay provides open, serverless front-end web tools (<code>pay.html</code>, <code>tip.html</code>) for direct wallet-to-wallet Solana transfers. APOPP is <strong>not electronic money, a prepaid payment instrument, a payment gateway (PG), a remittance service, or a financial investment product</strong>. Project operators provide <strong>no promise of fiat/KRW conversion, principal protection, buyback obligations, or investment returns.</strong></li>
+            <li><strong>Self-Funded Education Sponsorship (Not Public Donation Solicitation):</strong> The Education Impact Pool represents protocol-owned token reserves earmarked for educational sponsorships in developing countries. APopPay does not solicit public charitable donations or issue tax-deductible donation receipts to token holders or tool users. Execution scale, partner organizations, and schedules remain subject to liquidity safeguards and applicable laws.</li>
+            <li><strong>Market, Technical &amp; Regulatory Risk:</strong> Digital assets carry substantial price volatility and liquidity risk. Solana network disruptions, third-party RPC/DEX/price-feed/hosting outages, smart contract bugs, and evolving digital asset or tax regulations may alter or suspend tool availability.</li>
+            <li><strong>User &amp; Seller Responsibility:</strong> Because non-custodial on-chain transfers are irreversible, users bear full responsibility for wallet security, phishing verification, and transaction review. Sellers using <code>pay.html</code> bear sole responsibility for product delivery, refunds, pricing accuracy, and local legal/tax compliance.</li>
           </ol>
         </div>
         <div class="ko">
           <ol class="clauses">
-            <li><strong>정보 제공 목적 및 투자 권유 배제:</strong> 본 백서는 APopPay(APOPP) 프로토콜의 기술적 설계와 운영 계획을 설명하기 위한 정보 제공 문서이며, 어떠한 관할권에서도 증권·금융투자상품의 매수·매도 권유나 투자·법률·세무 자문으로 해석되지 않습니다.</li>
-            <li><strong>전자화폐 비해당 및 원화 환전·수익 보장 배제:</strong> APOPP는 비수탁형 디지털 프로토콜 유틸리티 토큰이며, 관련 법령상 <strong>전자화폐·선불전자지급수단·금융투자상품에 해당하지 않습니다.</strong> 프로젝트 운영 주체는 <strong>법정화폐(원화 등) 환전 보장, 원금 보전, 바이백 의무, 확정 수익률을 제공하지 않습니다.</strong></li>
-            <li><strong>시장·기술·규제 위험:</strong> 디지털 자산은 높은 가격 변동성과 유동성 위험을 수반하며, 솔라나 네트워크 장애, 외부 RPC·DEX·호스팅 서비스 중단, 소프트웨어 버그, 스마트 컨트랙트 취약점, 각국의 가상자산 관련 법령·세제 변경 등으로 인해 기능 변경이나 서비스 중단이 발생할 수 있습니다.</li>
-            <li><strong>사용자 책임:</strong> 지갑 비밀키·복구 구문 분실, 피싱 사이트 접속, 오송금, 비정상 거래 서명 등으로 발생하는 손실은 비수탁형 구조상 복구가 어렵거나 불가능할 수 있으므로 사용자 본인이 보안 관리 책임을 집니다.</li>
-            <li><strong>변경 가능성:</strong> 본 문서에 포함된 로드맵, 위젯 수수료 모델, 베스팅 세부 실행 방식, 호스팅 경로 등은 프로젝트 진행 상황 및 법적 검토 결과에 따라 사전 고지 후 변경·업데이트될 수 있습니다.</li>
+            <li><strong>정보 제공 목적 및 투자 권유 배제:</strong> 본 백서는 APopPay(APOPP) 프로토콜의 기술 구조와 운영 정책을 설명하기 위한 정보 제공 문서이며, 어떠한 관할권에서도 금융투자상품의 매수·매도 권유나 투자·법률·세무 자문으로 해석되지 않습니다.</li>
+            <li><strong>비수탁 오픈 도구 — PG·송금대행·전자화폐 비해당:</strong> APopPay는 지갑 간(P2P) 직접 전송을 지원하는 무서버 프론트엔드 도구(<code>pay.html</code>·<code>tip.html</code>)입니다. APOPP는 관련 법령상 <strong>결제대행(PG), 해외 송금 대행, 전자화폐, 선불전자지급수단, 금융투자상품에 해당하지 않으며</strong>, 운영 주체는 <strong>법정화폐(원화 등) 환전 보장, 원금 보전, 바이백 의무, 투자 수익률을 제공하지 않습니다.</strong></li>
+            <li><strong>자체 재원 교육 후원 (외부 기부금 모금 비해당):</strong> 교육 후원 풀(Education Impact Pool)은 프로토콜이 보유한 자체 물량과 수수료 수익분을 개발도상국 교육 지원에 집행하는 자체 장학·후원 프로그램입니다. 이용자나 토큰 보유자로부터 외부 기부금을 모집하거나 기부금 영수증을 발급하지 않으며, 실제 집행 규모와 일정은 시장 유동성 보호 기준 및 관련 법규 검토에 따라 조정될 수 있습니다.</li>
+            <li><strong>시장·기술·규제 위험:</strong> 디지털 자산은 높은 가격 변동성과 유동성 위험을 수반하며, 솔라나 네트워크 장애, 외부 RPC·DEX·시세 API·호스팅 중단, 소프트웨어 오류, 각국 가상자산 법령·세제 변경 등으로 기능이 변경되거나 중단될 수 있습니다.</li>
+            <li><strong>이용자 및 판매자 책임:</strong> 비수탁 온체인 전송은 되돌릴 수 없으므로 지갑 비밀키 관리, 사칭 도메인 확인, 서명 전 주소 대조 책임은 이용자 본인에게 있습니다. <code>pay.html</code>을 사용하는 판매자는 상품 인도, 환불, 가격 확인 및 현지 세무·법적 준수 책임을 단독으로 부담합니다.</li>
           </ol>
         </div>
       </section>
@@ -1183,14 +1306,17 @@
     <div class="container">
       <div class="footer-links">
         <a href="index.html" id="ft-home">Home (apoppay.org)</a>
+        <a href="pay.html" id="ft-pay">Checkout (pay.html)</a>
+        <a href="tip.html" id="ft-tip">Tip Widget (tip.html)</a>
+        <a href="notice/" id="ft-notice">Notices (/notice/)</a>
         <a href="https://x.com/apoppayorg" target="_blank" rel="noopener noreferrer">@apoppayorg</a>
         <a href="https://explorer.solana.com/address/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solana Explorer</a>
         <a href="https://solscan.io/token/2iJd6TYA1Kk2wen27qKVxDpyN4bbScNyRh4gm6rZUGWd" target="_blank" rel="noopener noreferrer">Solscan</a>
-        <a href="https://github.com/phtea7777/apopp-assets" target="_blank" rel="noopener noreferrer">GitHub Assets</a>
+        <a href="mailto:apoppay7@gmail.com">apoppay7@gmail.com</a>
       </div>
       <div>
-        <span class="en">&copy; 2026 APopPay Protocol ($APOPP). Whitepaper v1.2.1 &middot; Updated 2026-12-21.</span>
-        <span class="ko">&copy; 2026 APopPay Protocol ($APOPP). 백서 v1.2.1 &middot; 기준일 2026-12-21.</span>
+        <span class="en">&copy; 2026 APopPay Protocol ($APOPP). Whitepaper v1.3 &middot; Updated 2026-12-29. We never DM first.</span>
+        <span class="ko">&copy; 2026 APopPay Protocol ($APOPP). 백서 v1.3 &middot; 기준일 2026-12-29. 운영진은 먼저 DM하지 않습니다.</span>
       </div>
     </div>
   </footer>
@@ -1203,12 +1329,16 @@
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
       document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
       document.title = lang === "ko"
-        ? "에이팝페이(APopPay, $APOPP) 백서 v1.2.1 — 솔라나 마이크로 페이먼트 프로토콜"
-        : "APopPay ($APOPP) Whitepaper v1.2.1 — Solana Micro-Payment Protocol";
-      const homeHref = lang === "ko" ? "index.html?lang=ko" : "index.html?lang=en";
-      document.getElementById("brand-home").href = homeHref;
-      document.getElementById("btn-home").href = homeHref;
-      document.getElementById("ft-home").href = homeHref;
+        ? "에이팝페이(APopPay, $APOPP) 백서 v1.3 — 솔라나 비수탁 글로벌 결제 · 교육 후원 프로토콜"
+        : "APopPay ($APOPP) Whitepaper v1.3 — Solana Non-Custodial Checkout & Education Impact Protocol";
+      const suffix = lang === "ko" ? "?lang=ko" : "?lang=en";
+      document.getElementById("brand-home").href = "index.html" + suffix;
+      document.getElementById("btn-home").href = "index.html" + suffix;
+      document.getElementById("ft-home").href = "index.html" + suffix;
+      document.getElementById("btn-pay").href = "pay.html" + suffix;
+      document.getElementById("ft-pay").href = "pay.html" + suffix;
+      document.getElementById("btn-tip").href = "tip.html" + suffix;
+      document.getElementById("ft-tip").href = "tip.html" + suffix;
       try { localStorage.setItem("apopp_wp_lang", lang); } catch (e) {}
     }
 
